@@ -1251,6 +1251,18 @@ table.tab.at-scen th{text-transform:none;letter-spacing:0;font-size:.78rem;hyphe
 .bo-konk h2{margin-top:0} .bo-tavle{margin:6px 0 10px;overflow-x:auto} .bo-tavle tr.bo-mitt td{background:var(--aksent-lys);font-weight:700}
 .bo-lagvelger{display:flex;flex-direction:column;gap:4px;flex:1 1 260px} .bo-navnevalg{display:flex;flex-wrap:wrap;gap:8px} .bo-navnevalg select{border:1px solid var(--linje);background:var(--flate);color:var(--tekst);border-radius:8px;padding:10px 12px;font:inherit;min-height:44px}
 
+/* 2.36.0: grafvalg, kakediagram og varmekart i kalkulatorene (kapittel 10) */
+.grafvalg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.grafvalg button{border:1.5px solid var(--linje);background:var(--flate);border-radius:999px;padding:6px 13px;font:inherit;font-size:.86rem;color:var(--tekst);cursor:pointer;min-height:36px}
+.grafvalg button:hover{border-color:var(--aksent)}
+.grafvalg button.aktiv{background:var(--aksent);border-color:var(--aksent);color:#fff;font-weight:650}
+.kake-del{cursor:pointer;transition:opacity .15s;outline:none}
+.varmekart td,.varmekart th{text-align:right;padding:7px 9px;font-variant-numeric:tabular-nums;font-size:.86rem;white-space:nowrap}
+.varmekart td.pos{background:rgba(31,138,60,.18)} .varmekart td.neg{background:rgba(201,52,47,.18)}
+.varmekart td.her{outline:2px solid var(--tekst);outline-offset:-2px;font-weight:700}
+.kalk-forklar{font-size:.9rem;color:var(--tekst2);margin:8px 0 0}
+.g-kort .figur{margin:8px 0}
+
 </style>
 </head>
 <body>
@@ -3375,7 +3387,7 @@ LOM.muntlig = {
 
 
 /* Fillista til «Filer til kapitlet». Skrives av pensum_publiser.py — ikke rediger for hånd.
-   Kilde: LOM_Pensum_2026_v4, v5 og v6 (v6: presentasjon, arbeidsbok og sammendrag der kapitlet finnes), speilet 28.11.2026 08:45. Lenkene er relative til index.html på GitHub Pages. */
+   Kilde: LOM_Pensum_2026_v4, v5 og v6 (v6: presentasjon, arbeidsbok og sammendrag der kapitlet finnes), speilet 03.12.2026 08:36. Lenkene er relative til index.html på GitHub Pages. */
 window.LOM = window.LOM || {};
 LOM.filer = {
  "ok01": [
@@ -4092,6 +4104,20 @@ LOM.filer = {
    "fil": "pensum/ok10/OK10_Investeringsanalyse_Regneark_Investering.xlsx",
    "dato": "12.11.2026",
    "kb": 29
+  },
+  {
+   "type": "tema",
+   "navn": "OK10_Tema_Prosjekt_Kraftverk_Arbeidsbok.xlsx",
+   "fil": "pensum/ok10/OK10_Tema_Prosjekt_Kraftverk_Arbeidsbok.xlsx",
+   "dato": "03.12.2026",
+   "kb": 36
+  },
+  {
+   "type": "tema",
+   "navn": "OK10_Tema_Prosjekt_Kraftverk_KI-veileder.pdf",
+   "fil": "pensum/ok10/OK10_Tema_Prosjekt_Kraftverk_KI-veileder.pdf",
+   "dato": "03.12.2026",
+   "kb": 88
   }
  ],
  "ma01": [
@@ -20399,7 +20425,7 @@ window.LOM = window.LOM || {};
 LOM.oppsett = {
   tittel: "Teknisk kommunikasjon og ledelse (LØM)",
   undertittel: "Øve- og læringsapp · emne 10TE13I · Fagskolen Oslo, Avdeling Elkraft",
-  versjon: "2.35.0 · 28. november 2026",   // 2.35.0: OK01-temaet «Starte egen elektrobedrift» følger Fjell Elektro AS med tallene fra kapittel 5, 6, 8 og 9 (resultatbudsjett, kapitalbehov, direkte og indirekte kostnader, kr per fakturert time), og bokas begreper er rettet i regneark, veiledning, forretningsplanmal og presentasjon; 2.34.2: arbeidsbøker for alle 30 kapitler, presentasjonenes delkapittelområder rettet i OK03, OK07, OK09, OL14, OL15 og OL16 (nye filnavn), og henvisninger til boka rettet i presentasjonene; 2.34.1: presentasjonene viser ikke lenger interne kildekoder (S1, P5, K3), og MA05 skiller byggherrer og totalentreprenører fra næringskunder; 2.34.0: V12-materiellet har ny, samordnet struktur og navngiving (mapper og filer følger bokas kapitteltittel og underkapitler), nye og mer grafiske sammendrag, og V12-arbeidsbøker for OK05, MA05 og MA06; 2.33.1: oppgavelysbildene i V12-presentasjonene peker på riktig arbeidsboksfane (M1 Midt, M1 Slutt osv.) i stedet for oppgave 1A–3C; 2.33.0: layoutretting i alle V12-presentasjoner (tall-, visste- og saken-lysbilder flyter ikke lenger over bunntekst og logo) og V12-sammendrag for 29 kapitler; 2.32.0: V12-presentasjoner for økt 1–3 i alle 30 kapitler (Nordlys Elektro AS, tall med opphav, én tanke per lysbilde, Dagens spørsmål og fremdriftslinje); arbeidsbøker og sammendrag er foreløpig uendret utenom kapittel 5; 2.31.0: kapittel 5 har V12-presentasjoner for økt 1–3 (Nordlys, tall med opphav, én tanke per lysbilde), arbeidsbok med Nordlys-fanene og nytt sammendrag; 2.30.1: lagnavn i Breakout velges fra en fast liste pluss nummer, så ingen personnavn kan havne på lagtavla; 2.30.0: ny øvelse «Breakout», seks rom med låser på tvers av fagene, fra montør til konserndirektør, bygd for lag på tre rundt én skjerm, med lagkonkurranse på klassekode (motor/breakout.js, tabellen lom_breakout); 2.29.0: Ukens drift har en sjette sak, hasteoppdraget fra kapittel 7, med en kort video laget med Google Genie 4 (forsøk); 2.28.1: kapittel 7 regner prisdifferensiering og rabatt med bokas selvkost per time, 797 kr (Økonomistyring 5.2.1), så 890 kr gir 93 kr over selvkost; 2.28.0: «Se og lytt» øverst i hvert kapittel med videospilleliste og podkast; videoene kodet om til yuv420p så de spilles i nettleseren; 2.27.13: serielån og annuitetslån sagt likt i app, lysbilder, øktark og sammendrag; tallforklaringer i hele setninger; 2.27.12: kapittel 6 økt 1, lysbilde 10 regnet i fire steg; 2.27.11: kapittel 6 økt 1 og 2 forklarer hvert tall i regnestykkene på lysbildet; 2.27.10: kapittel 4 viser hvor hvert tall i regnestykkene kommer fra, bransjetallet fra NHO Elektro er tatt ut; 2.27.9: kapittel 6 økt 1, lysbilde 14–15 viser hvor hvert tall kommer fra; 2.27.8: øvingshefte og regneark i kapittel 6 med Fjell Elektro som eksempel; 2.27.7: kapittel 6 med Fjell Elektro som eksempel overalt, rettede sammendrag; 2.27.6: hjelpeteksten på videoknappen uten «prøveversjon»; 2.27.5: videosiden uten prøvemerket; 2.27.4: videoer OK01, OK02, MA01, MA02, OL11 og OL12; 2.27.3: videoer OK10, MA09, OL19 og OL20; 2.27.2: samme innhold som 2.27.1, publisert på nytt fordi GitHub Pages-utrullingen av 2.27.1 ble stående i kø; 2.27.1: videoer OK08, OK09, MA08 og OL15; 2.27.0: Ukens drift (#/drift, motor/drift.js), en ukentlig driftssimulator med fem saker fra OK04, OK05, OK07, OL17 og MA06, nye merker og spillkroner; videoer MA03, MA06 og MA07; 2.26.4: videoene flyttet til eget repo lom-video (GitHub Pages), service worker lar dem strømme; 2.26.3: videoer OL17 og OL18; 2.26.2: videoer OK04, OK06 og OL16; 2.26.1: videoer OK03 og OK07 (hele kapitlet), studieplanene synket fra planleggeren 13.11 med fulle boknavn; 2.26.0: Video-knapp i topplinja og på forsiden, videoside #/video (prøveversjon) med Glenns tre OK05-videoer; 2.25.5: podkast OK04 økt 3 med 36,4 %; 2.25.4: bransjens egenkapitalandel 36,4 % (ok04, OK04 M3, faktaarket), OL20-regnearket og -heftet med tariffens overtid, OL15 1B, MA06/MA09 v6-arbeidsbøker arkivert; 2.25.3: podkasten komplett (91), 11 episoder fra v10-øktarkene; 2.25.0: kø 12.11 (OK06/OK01 materialandel, OK05 økt 1–2, bunntekst, hefter, pensumkart) og fire funn: ok09 varekostnad og skattetrekk, ma07 direkte materialkostnad, ok07 sats 640 forklart; 2.23.1: kvalitetssikring, sju rettinger i kap. 4, 11, 14, 18, 19; 2.23.0: OK05 arbeidstimer 2026/2027, ferie med og uten tariffavtale og fra 60 år, ny kalkulator Arbeidstimer; 2.22.2: fasit MA06 A3 c (50 600), OK07 B2 e (20 ladere), OL13 (13,1 %), MA08 (tredje P); OK02-vedleggene rettet; 2.22.1: OK02 språk- og konsistensretting, læringsmålsoverskrift, forfatterinitialer; 2.22.0: Innspill-knapp (meld feil, tilbakemelding, forslag) til lom_innspill;   // 2.20.0: appinnhold versjon 10 i 29 kapitler (bokas mål og begreper) og kalkulatoren i kap. 5 etter augustløsningen; 2.19.1: MA04 tro mot boka
+  versjon: "2.36.0 · 3. desember 2026",   // 2.36.0: kapittel 10 er mer grafisk og interaktivt: Se og regn har fire kalkulatorer (pengenes tidsverdi, investeringskalkulatoren med tre eksempler og fem figurer, ny kraftverkskalkulator og den avanserte), med kakediagram, følsomhetsdiagram, nåverdiprofil og varmekart; grunnkortene, flervalgene og regneoppgavene har fått figurer; arbeidsboka til Prosjekt Kraftverk har fått diagrammer; 2.35.1: kapittel 10 har temaet «Prosjekt Kraftverk (2EKA og 2EKB): investeringsanalysen» med arbeidsbok og KI-veileder; 2.35.0: OK01-temaet «Starte egen elektrobedrift» følger Fjell Elektro AS med tallene fra kapittel 5, 6, 8 og 9 (resultatbudsjett, kapitalbehov, direkte og indirekte kostnader, kr per fakturert time), og bokas begreper er rettet i regneark, veiledning, forretningsplanmal og presentasjon; 2.34.2: arbeidsbøker for alle 30 kapitler, presentasjonenes delkapittelområder rettet i OK03, OK07, OK09, OL14, OL15 og OL16 (nye filnavn), og henvisninger til boka rettet i presentasjonene; 2.34.1: presentasjonene viser ikke lenger interne kildekoder (S1, P5, K3), og MA05 skiller byggherrer og totalentreprenører fra næringskunder; 2.34.0: V12-materiellet har ny, samordnet struktur og navngiving (mapper og filer følger bokas kapitteltittel og underkapitler), nye og mer grafiske sammendrag, og V12-arbeidsbøker for OK05, MA05 og MA06; 2.33.1: oppgavelysbildene i V12-presentasjonene peker på riktig arbeidsboksfane (M1 Midt, M1 Slutt osv.) i stedet for oppgave 1A–3C; 2.33.0: layoutretting i alle V12-presentasjoner (tall-, visste- og saken-lysbilder flyter ikke lenger over bunntekst og logo) og V12-sammendrag for 29 kapitler; 2.32.0: V12-presentasjoner for økt 1–3 i alle 30 kapitler (Nordlys Elektro AS, tall med opphav, én tanke per lysbilde, Dagens spørsmål og fremdriftslinje); arbeidsbøker og sammendrag er foreløpig uendret utenom kapittel 5; 2.31.0: kapittel 5 har V12-presentasjoner for økt 1–3 (Nordlys, tall med opphav, én tanke per lysbilde), arbeidsbok med Nordlys-fanene og nytt sammendrag; 2.30.1: lagnavn i Breakout velges fra en fast liste pluss nummer, så ingen personnavn kan havne på lagtavla; 2.30.0: ny øvelse «Breakout», seks rom med låser på tvers av fagene, fra montør til konserndirektør, bygd for lag på tre rundt én skjerm, med lagkonkurranse på klassekode (motor/breakout.js, tabellen lom_breakout); 2.29.0: Ukens drift har en sjette sak, hasteoppdraget fra kapittel 7, med en kort video laget med Google Genie 4 (forsøk); 2.28.1: kapittel 7 regner prisdifferensiering og rabatt med bokas selvkost per time, 797 kr (Økonomistyring 5.2.1), så 890 kr gir 93 kr over selvkost; 2.28.0: «Se og lytt» øverst i hvert kapittel med videospilleliste og podkast; videoene kodet om til yuv420p så de spilles i nettleseren; 2.27.13: serielån og annuitetslån sagt likt i app, lysbilder, øktark og sammendrag; tallforklaringer i hele setninger; 2.27.12: kapittel 6 økt 1, lysbilde 10 regnet i fire steg; 2.27.11: kapittel 6 økt 1 og 2 forklarer hvert tall i regnestykkene på lysbildet; 2.27.10: kapittel 4 viser hvor hvert tall i regnestykkene kommer fra, bransjetallet fra NHO Elektro er tatt ut; 2.27.9: kapittel 6 økt 1, lysbilde 14–15 viser hvor hvert tall kommer fra; 2.27.8: øvingshefte og regneark i kapittel 6 med Fjell Elektro som eksempel; 2.27.7: kapittel 6 med Fjell Elektro som eksempel overalt, rettede sammendrag; 2.27.6: hjelpeteksten på videoknappen uten «prøveversjon»; 2.27.5: videosiden uten prøvemerket; 2.27.4: videoer OK01, OK02, MA01, MA02, OL11 og OL12; 2.27.3: videoer OK10, MA09, OL19 og OL20; 2.27.2: samme innhold som 2.27.1, publisert på nytt fordi GitHub Pages-utrullingen av 2.27.1 ble stående i kø; 2.27.1: videoer OK08, OK09, MA08 og OL15; 2.27.0: Ukens drift (#/drift, motor/drift.js), en ukentlig driftssimulator med fem saker fra OK04, OK05, OK07, OL17 og MA06, nye merker og spillkroner; videoer MA03, MA06 og MA07; 2.26.4: videoene flyttet til eget repo lom-video (GitHub Pages), service worker lar dem strømme; 2.26.3: videoer OL17 og OL18; 2.26.2: videoer OK04, OK06 og OL16; 2.26.1: videoer OK03 og OK07 (hele kapitlet), studieplanene synket fra planleggeren 13.11 med fulle boknavn; 2.26.0: Video-knapp i topplinja og på forsiden, videoside #/video (prøveversjon) med Glenns tre OK05-videoer; 2.25.5: podkast OK04 økt 3 med 36,4 %; 2.25.4: bransjens egenkapitalandel 36,4 % (ok04, OK04 M3, faktaarket), OL20-regnearket og -heftet med tariffens overtid, OL15 1B, MA06/MA09 v6-arbeidsbøker arkivert; 2.25.3: podkasten komplett (91), 11 episoder fra v10-øktarkene; 2.25.0: kø 12.11 (OK06/OK01 materialandel, OK05 økt 1–2, bunntekst, hefter, pensumkart) og fire funn: ok09 varekostnad og skattetrekk, ma07 direkte materialkostnad, ok07 sats 640 forklart; 2.23.1: kvalitetssikring, sju rettinger i kap. 4, 11, 14, 18, 19; 2.23.0: OK05 arbeidstimer 2026/2027, ferie med og uten tariffavtale og fra 60 år, ny kalkulator Arbeidstimer; 2.22.2: fasit MA06 A3 c (50 600), OK07 B2 e (20 ladere), OL13 (13,1 %), MA08 (tredje P); OK02-vedleggene rettet; 2.22.1: OK02 språk- og konsistensretting, læringsmålsoverskrift, forfatterinitialer; 2.22.0: Innspill-knapp (meld feil, tilbakemelding, forslag) til lom_innspill;   // 2.20.0: appinnhold versjon 10 i 29 kapitler (bokas mål og begreper) og kalkulatoren i kap. 5 etter augustløsningen; 2.19.1: MA04 tro mot boka
   nettadresse: "https://truthseeker1968.github.io/lom-app/",   // nettutgaven (GitHub Pages) — brukes i lenker fra nedlastet fil
 
   // Anonym bruksstatistikk (Supabase, insert-only). Tom url = av. Teller kun fra nettadresse, aldri fra nedlastet fil.
@@ -43975,14 +44001,101 @@ LOM.innhold.ok10 = {
     "kunne drøfte risiko i nåverdimodellen"
   ],
   grunn: [
-    {"overskrift": "Kontantstrømmen: pengene inn og ut, år for år", "hva": "En investering er noe du betaler for i dag og tjener på i flere år. Analysen starter med kontantstrømmen. Den viser hva som går inn og ut av kassa hvert år. År 0 er kjøpsdagen. Der står kjøpesummen med minus. Boka kaller det kontantstrømmen og setter den opp i tabell 10.1.", "hvem": "Lederen som legger saken fram når noen vil kjøpe dyrt utstyr.", "hvorfor": "Alt annet i kapitlet regnes ut fra disse tallene. Bruk alltid nettoen: det som kommer inn, minus det som går ut.", "eksempel": "Termograferingsutstyret koster 480 000 kroner i dag. Det gir 260 000 mer inn og 90 000 mer ut hvert år. Netto 170 000 kroner i året i fire år. Så er det verdiløst.", "husk": "Avskrivninger står ikke i kontantstrømmen. Pengene gikk ut i år 0."},
-    {"overskrift": "Tilbakebetalingstid: hvor fort er pengene tilbake?", "hva": "Del kjøpesummen på det investeringen gir hvert år. Da får du antall år før pengene er tilbake. Ledelsen setter en grense. Er tiden kortere enn grensen, passerer investeringen. Boka kaller det tilbakebetalingsmetoden (10.1).", "hvem": "Styret og daglig leder som vil vite hvor lenge pengene er bundet.", "hvorfor": "Metoden er enkel å regne og lett å forklare. At den også sier noe om risiko, er vår lesning, ikke bokas ord. Men den ser ikke det som skjer etter at pengene er tilbake. Og den tar ikke hensyn til når pengene kommer.", "eksempel": "480 000 delt på 170 000 er 2,82 år. Ledelsen krever under 3 år, så utstyret passerer. Et anlegg som gir det samme i sju år, har nøyaktig samme tid. Men det er mye mer verdt.", "husk": "Tilbakebetalingstiden sier hvor fort, ikke om investeringen lønner seg."},
-    {"overskrift": "En krone i dag er mer verdt enn en krone om fire år", "hva": "En krone du har i dag, kan settes i arbeid. I banken, i en servicebil eller i en montør til. Derfor er penger som kommer senere, mindre verdt. Å regne dem om til dagens kroner kalles å diskontere. Boka kaller det pengenes tidsverdi (10.2).", "hvem": "Kalkulatøren som sammenlikner penger fra ulike år.", "hvorfor": "Investeringen koster penger i dag og gir penger i flere år. Skal du sammenlikne, må alt regnes om til samme dag: kjøpsdagen.", "eksempel": "170 000 kroner om fire år, med et krav på 10 prosent. 1,10 i fjerde er 1,4641. 170 000 delt på 1,4641 er 116 112 kroner i dag.", "husk": "Del beløpet på 1 pluss kravet, opphøyd i antall år."},
-    {"overskrift": "Nåverdien: alt regnet om til kjøpsdagen", "hva": "Regn hver innbetaling om til dagens kroner. Legg dem sammen. Trekk fra kjøpesummen. Det som står igjen, er nåverdien. Er den positiv, er investeringen lønnsom. Boka kaller det nåverdimetoden (10.2).", "hvem": "Den som skal anbefale ja eller nei til en investering.", "hvorfor": "Fire ganger 170 000 er 680 000. Det ser ut som 200 000 i pluss. Men da legger du sammen kroner fra ulike år, og det går ikke.", "eksempel": "Med et krav på 10 prosent er de fire innbetalingene verdt 538 877 kroner i dag. Minus 480 000 gir en nåverdi på 58 877 kroner. Positiv, altså lønnsom.", "husk": "Kjøpesummen i år 0 skal aldri diskonteres. Den er allerede i dagens kroner."},
-    {"overskrift": "Avkastningskravet avgjør svaret", "hva": "Avkastningskravet er hvor mye bedriften minst vil tjene på pengene. Det kalles også kalkulasjonsrente. Læreboka bygger det av to deler. Det du kunne fått uten risiko, pluss et påslag for risikoen i akkurat denne investeringen. Boka: k = risikofri avkastning + risikotillegg (10.2).", "hvem": "Eierne og styret, som bestemmer kravet.", "hvorfor": "Kravet avgjør om svaret blir ja eller nei. Boka sier at renten her ikke er styringsrenten eller bankenes utlånsrente (10.2). At lånerenta er gulvet for kravet, er vår lesning: dekker investeringen bare renta, får eierne ingenting for risikoen.", "eksempel": "Med et krav på 10 prosent er nåverdien 58 877 kroner: kjøp. Med 16 prosent er den minus 4 309 kroner: la være. Samme utstyr, samme tall, motsatt svar.", "husk": "Det er kravet som avgjør om investeringen lønner seg."},
-    {"overskrift": "Internrenten: hva investeringen gir selv", "hva": "Internrenten er investeringens egen avkastning i prosent. Det er den renten som gir nåverdi null. Er internrenten høyere enn kravet, lønner investeringen seg. Boka kaller det internrentemetoden (10.3).", "hvem": "Rådgivende konsulent som skal sammenlikne to forslag.", "hvorfor": "Prosenten er lett å sammenlikne med kravet. Men skal du velge mellom to lønnsomme investeringer, avgjør nåverdien. En krone som blir til to, gir 100 prosent, men bare én krone i fortjeneste.", "eksempel": "For termograferingsutstyret er internrenten 15,55 prosent. Den er over kravet på 10 og under kravet på 16. Derfor snur svaret mellom de to kravene.", "husk": "Velger du mellom to lønnsomme, avgjør nåverdien. Det er kronene du lever av."},
-    {"overskrift": "Lager, sunk cost og det som ikke står i tabellen", "hva": "Penger bundet i lager og kundefordringer hører med i kontantstrømmen. De står med minus i år 0 og pluss i siste år. Penger som alt er brukt, for eksempel på å utrede saken, skal aldri med. Læreboka kaller det kapitalbinding i omløpsmidler og sunk cost (tabell 10.1 og 10.4): gjort er gjort.", "hvem": "Faglig ansvarlig som vet hva kalkylen mangler.", "hvorfor": "Pengene i kundefordringene kommer tilbake, men de har ligget døde i flere år. Det koster. Og det du ikke kan regne på, er fortsatt ekte: kompetanse og jobber dere kan si ja til.", "eksempel": "30 000 kroner i kundefordringer senker nåverdien fra 58 877 til 49 368 kroner: 30 000 tilbake om fire år er bare 30 000 / 1,4641 = 20 490 verdt i dag, og 30 000 − 20 490 = 9 510. Tilbakebetalingstiden blir 3,00 år, akkurat på kravet.", "husk": "Regn nåverdien først. Spør så hva det uregnede må være verdt for at svaret snur (vårt råd, ikke bokas ord)."}
+    {"overskrift": "Kontantstrømmen: pengene inn og ut, år for år", "hva": "En investering er noe du betaler for i dag og tjener på i flere år. Analysen starter med kontantstrømmen. Den viser hva som går inn og ut av kassa hvert år. År 0 er kjøpsdagen. Der står kjøpesummen med minus. Boka kaller det kontantstrømmen og setter den opp i tabell 10.1.", "hvem": "Lederen som legger saken fram når noen vil kjøpe dyrt utstyr.", "hvorfor": "Alt annet i kapitlet regnes ut fra disse tallene. Bruk alltid nettoen: det som kommer inn, minus det som går ut.", "eksempel": "Termograferingsutstyret koster 480 000 kroner i dag. Det gir 260 000 mer inn og 90 000 mer ut hvert år. Netto 170 000 kroner i året i fire år. Så er det verdiløst.", "husk": "Avskrivninger står ikke i kontantstrømmen. Pengene gikk ut i år 0.", "figur": {"type": "kontantstrom", "ks": [-480000, 170000, 170000, 170000, 170000], "tekst": "Termograferingsutstyret: 480 000 kroner ut på kjøpsdagen, deretter 170 000 kroner inn hvert år i fire år."}},
+    {"overskrift": "Tilbakebetalingstid: hvor fort er pengene tilbake?", "hva": "Del kjøpesummen på det investeringen gir hvert år. Da får du antall år før pengene er tilbake. Ledelsen setter en grense. Er tiden kortere enn grensen, passerer investeringen. Boka kaller det tilbakebetalingsmetoden (10.1).", "hvem": "Styret og daglig leder som vil vite hvor lenge pengene er bundet.", "hvorfor": "Metoden er enkel å regne og lett å forklare. At den også sier noe om risiko, er vår lesning, ikke bokas ord. Men den ser ikke det som skjer etter at pengene er tilbake. Og den tar ikke hensyn til når pengene kommer.", "eksempel": "480 000 delt på 170 000 er 2,82 år. Ledelsen krever under 3 år, så utstyret passerer. Et anlegg som gir det samme i sju år, har nøyaktig samme tid. Men det er mye mer verdt.", "husk": "Tilbakebetalingstiden sier hvor fort, ikke om investeringen lønner seg.", "figur": {"type": "akkumulert", "ks": [-480000, 170000, 170000, 170000, 170000], "tekst": "Summen av kontantstrømmen fra år 0. Linja krysser null etter 2,82 år. Da er de 480 000 kronene tilbake."}},
+    {"overskrift": "En krone i dag er mer verdt enn en krone om fire år", "hva": "En krone du har i dag, kan settes i arbeid. I banken, i en servicebil eller i en montør til. Derfor er penger som kommer senere, mindre verdt. Å regne dem om til dagens kroner kalles å diskontere. Boka kaller det pengenes tidsverdi (10.2).", "hvem": "Kalkulatøren som sammenlikner penger fra ulike år.", "hvorfor": "Investeringen koster penger i dag og gir penger i flere år. Skal du sammenlikne, må alt regnes om til samme dag: kjøpsdagen.", "eksempel": "170 000 kroner om fire år, med et krav på 10 prosent. 1,10 i fjerde er 1,4641. 170 000 delt på 1,4641 er 116 112 kroner i dag.", "husk": "Del beløpet på 1 pluss kravet, opphøyd i antall år.", "figur": {"type": "soyler", "data": [{"navn": "I dag", "verdi": 170000, "farge": "var(--serie3)"}, {"navn": "Om 1 år", "verdi": 154545}, {"navn": "Om 2 år", "verdi": 140496}, {"navn": "Om 3 år", "verdi": 127724}, {"navn": "Om 4 år", "verdi": 116112, "farge": "var(--serie2)"}], "tekst": "Hva 170 000 kroner er verdt i dag ved 10 % avkastningskrav, etter hvor lenge du må vente på dem."}},
+    {"overskrift": "Nåverdien: alt regnet om til kjøpsdagen", "hva": "Regn hver innbetaling om til dagens kroner. Legg dem sammen. Trekk fra kjøpesummen. Det som står igjen, er nåverdien. Er den positiv, er investeringen lønnsom. Boka kaller det nåverdimetoden (10.2).", "hvem": "Den som skal anbefale ja eller nei til en investering.", "hvorfor": "Fire ganger 170 000 er 680 000. Det ser ut som 200 000 i pluss. Men da legger du sammen kroner fra ulike år, og det går ikke.", "eksempel": "Med et krav på 10 prosent er de fire innbetalingene verdt 538 877 kroner i dag. Minus 480 000 gir en nåverdi på 58 877 kroner. Positiv, altså lønnsom.", "husk": "Kjøpesummen i år 0 skal aldri diskonteres. Den er allerede i dagens kroner.", "figur": {"type": "kake", "data": [{"navn": "År 1", "verdi": 154545}, {"navn": "År 2", "verdi": 140496}, {"navn": "År 3", "verdi": 127724}, {"navn": "År 4", "verdi": 116112}], "midt": ["Verdt i dag", "538 877 kr"], "tekst": "De fire innbetalingsoverskuddene regnet om til dagens kroner ved 10 %. Til sammen 538 877 kroner. Minus kjøpesummen på 480 000 gir nåverdien 58 877 kroner."}},
+    {"overskrift": "Avkastningskravet avgjør svaret", "hva": "Avkastningskravet er hvor mye bedriften minst vil tjene på pengene. Det kalles også kalkulasjonsrente. Læreboka bygger det av to deler. Det du kunne fått uten risiko, pluss et påslag for risikoen i akkurat denne investeringen. Boka: k = risikofri avkastning + risikotillegg (10.2).", "hvem": "Eierne og styret, som bestemmer kravet.", "hvorfor": "Kravet avgjør om svaret blir ja eller nei. Boka sier at renten her ikke er styringsrenten eller bankenes utlånsrente (10.2). At lånerenta er gulvet for kravet, er vår lesning: dekker investeringen bare renta, får eierne ingenting for risikoen.", "eksempel": "Med et krav på 10 prosent er nåverdien 58 877 kroner: kjøp. Med 16 prosent er den minus 4 309 kroner: la være. Samme utstyr, samme tall, motsatt svar.", "husk": "Det er kravet som avgjør om investeringen lønner seg.", "figur": {"type": "profil", "ks": [-480000, 170000, 170000, 170000, 170000], "krav": [10, 16], "visIr": false, "maks": 25, "tekst": "Samme kontantstrøm, ulike avkastningskrav. Ved 10 % er nåverdien positiv, ved 16 % er den negativ."}},
+    {"overskrift": "Internrenten: hva investeringen gir selv", "hva": "Internrenten er investeringens egen avkastning i prosent. Det er den renten som gir nåverdi null. Er internrenten høyere enn kravet, lønner investeringen seg. Boka kaller det internrentemetoden (10.3).", "hvem": "Rådgivende konsulent som skal sammenlikne to forslag.", "hvorfor": "Prosenten er lett å sammenlikne med kravet. Men skal du velge mellom to lønnsomme investeringer, avgjør nåverdien. En krone som blir til to, gir 100 prosent, men bare én krone i fortjeneste.", "eksempel": "For termograferingsutstyret er internrenten 15,55 prosent. Den er over kravet på 10 og under kravet på 16. Derfor snur svaret mellom de to kravene.", "husk": "Velger du mellom to lønnsomme, avgjør nåverdien. Det er kronene du lever av.", "figur": {"type": "profil", "ks": [-480000, 170000, 170000, 170000, 170000], "krav": [], "maks": 25, "tekst": "Der kurven krysser null, ligger internrenten: 15,55 %. Krav under den gir positiv nåverdi, krav over gir negativ."}},
+    {"overskrift": "Lager, sunk cost og det som ikke står i tabellen", "hva": "Penger bundet i lager og kundefordringer hører med i kontantstrømmen. De står med minus i år 0 og pluss i siste år. Penger som alt er brukt, for eksempel på å utrede saken, skal aldri med. Læreboka kaller det kapitalbinding i omløpsmidler og sunk cost (tabell 10.1 og 10.4): gjort er gjort.", "hvem": "Faglig ansvarlig som vet hva kalkylen mangler.", "hvorfor": "Pengene i kundefordringene kommer tilbake, men de har ligget døde i flere år. Det koster. Og det du ikke kan regne på, er fortsatt ekte: kompetanse og jobber dere kan si ja til.", "eksempel": "30 000 kroner i kundefordringer senker nåverdien fra 58 877 til 49 368 kroner: 30 000 tilbake om fire år er bare 30 000 / 1,4641 = 20 490 verdt i dag, og 30 000 − 20 490 = 9 510. Tilbakebetalingstiden blir 3,00 år, akkurat på kravet.", "husk": "Regn nåverdien først. Spør så hva det uregnede må være verdt for at svaret snur (vårt råd, ikke bokas ord).", "figur": {"type": "kontantstrom", "ks": [-510000, 170000, 170000, 170000, 200000], "tekst": "Med 30 000 kroner bundet i kundefordringer: 510 000 kroner ut i år 0, og 30 000 kroner tilbake sammen med innbetalingsoverskuddet i år 4."}}
   ],
+
+  tema: {
+    "tittel": "Prosjekt Kraftverk (2EKA og 2EKB): investeringsanalysen",
+    "ingress": "Byggherren Vasslia Kraft AS vil vite om småkraftverket lønner seg. Dere er rådgivende ingeniør elektro (RIE), og LØM-delen er beslutningsgrunnlaget: en kontantstrømmodell, tilbakebetalingstid, nåverdi og internrente, og en begrunnet anbefaling. Alt står i dette kapitlet. Temaet viser hvordan dere bruker det på kraftverket, uten å gi svaret.",
+    "trinn": [
+      {
+        "navn": "Forutsetningene",
+        "hva": "Investeringsutgift, årsproduksjon, kraftpris, årlige utbetalinger, analyseperiode, restverdi og avkastningskrav, hvert tall med kilde",
+        "hvor": "Innledningen til kapittel 10; underlaget i prosjektet"
+      },
+      {
+        "navn": "Kontantstrømmen",
+        "hva": "Inn og ut år for år, investeringsutgiften i år 0 med minus",
+        "hvor": "Innledningen, tabell 10.1"
+      },
+      {
+        "navn": "Tilbakebetalingstid",
+        "hva": "Antall år før investeringen er betalt tilbake, mot byggherrens grense",
+        "hvor": "10.1"
+      },
+      {
+        "navn": "Nåverdi",
+        "hva": "Hele kontantstrømmen regnet om til i dag med avkastningskravet",
+        "hvor": "10.2"
+      },
+      {
+        "navn": "Internrente",
+        "hva": "Investeringens egen avkastning, sammenlignet med kravet",
+        "hvor": "10.3"
+      },
+      {
+        "navn": "Anbefalingen",
+        "hva": "Ja eller nei til byggherren, og hva som skal til før rådet snur",
+        "hvor": "10.4"
+      }
+    ],
+    "bolker": [
+      {
+        "overskrift": "Oppdraget, ordrett",
+        "ref": "Prosjektoppgaven Prosjekt – Vannkraftverk 2026–27 og oppstartspresentasjonen 30.11.2026",
+        "avsnitt": [
+          "«Utarbeide en kontantstrømmodell for investeringen, samt gjøre de nødvendige beregninger vedr. nåverdi-, internrente- og payback-metoden, og begrunne hvorvidt investeringen bør gjennomføres eller ikke.» Payback-metoden er det boka kaller tilbakebetalingsmetoden.",
+          "Oppstartspresentasjonen sier at lønnsomheten skal regnes ut fra deres egen energiproduksjon, forventet kraftpris og en byggekostnad basert på nøkkeltall fra Norges vassdrags- og energidirektorat (NVE), framskrevet til 2027."
+        ]
+      },
+      {
+        "overskrift": "Tallene og hvor de kommer fra",
+        "ref": "Underlaget i prosjektmappen på Teams",
+        "avsnitt": [
+          "Årsproduksjonen henter dere fra egen dimensjonering: høydene, tilsiget og varighetskurven står i «Plasseringer div info Vasslia kraftverk», og formlene i «Energiekvivalent kraftverkprosjekt». Økonomien skal gjelde samme kraftverk som resten av rapporten.",
+          "NVEs «Veileder i planlegging, bygging og drift av små kraftverk» (2010) har i kapittel 6 og 7 erfaringstall for kostnader, drift, levetid og rente. Tallene er fra 2010. Oppdater dem eller begrunn dem, skriv hvilket år prisene gjelder, og si om analysen er før eller etter skatt.",
+          "Avkastningskravet og byggherrens grense for tilbakebetalingstid avklarer dere i møtet med byggherren innen 08.01.2027. Får dere ikke svar, velger dere selv og begrunner valget."
+        ]
+      },
+      {
+        "overskrift": "Arbeidsboka",
+        "ref": "OK10_Tema_Prosjekt_Kraftverk_Arbeidsbok.xlsx under Filer til temaet",
+        "avsnitt": [
+          "Regn først bokas eksempel (Saltimport AS) i fanen «Øving Saltimport». Får dere 2,8 år, om lag 120 780 kroner og 17,26 %, er metoden riktig. Fyll så inn de gule cellene i «Forutsetninger». Arket regner kontantstrømmen, de tre metodene og en følsomhetstabell, viser tallene som diagrammer i fanen «Diagrammer», og sier fra hvis nåverdi og internrente peker hver sin vei.",
+          "Under Se og regn ligger kalkulatoren «Kraftverk: fra kilowattimer til nåverdi». Der kan dere kontrollere arbeidsboka og se i et følsomhetsdiagram hvilke forutsetninger som betyr mest. Tallene som står der fra start, er et oppdiktet eksempel og ikke Vasslia."
+        ]
+      },
+      {
+        "overskrift": "Vanlige feil",
+        "ref": "Kapittel 10, avsnitt 10.1–10.4",
+        "avsnitt": [
+          "Investeringsutgiften står med pluss. Avskrivninger er lagt inn som utbetaling, men det er investeringsutgiften i år 0 som er pengestrømmen. Penger som allerede er brukt, er tatt med (10.4). Restverdien er glemt. Tilbakebetalingstiden brukes som bevis på lønnsomhet (10.1). Bare svarene vises, ikke kontantstrømmen år for år. Øre og kroner blandes."
+        ]
+      },
+      {
+        "overskrift": "KI som veileder",
+        "ref": "OK10_Tema_Prosjekt_Kraftverk_KI-veileder.pdf under Filer til temaet",
+        "avsnitt": [
+          "PDF-en har en ferdig tekst (prompt) dere kan lime inn i en KI-tjeneste. Den gjør KI-en til en veileder som stiller spørsmål, sjekker metoden og peker til boka, men ikke regner ut svaret for dere.",
+          "Prosjektoppgaven tillater KI som sparringspartner og til språkhjelp. Det er ikke lov å mate inn hele rapporten for å få den regenerert eller rettet opp, og all bruk skal dokumenteres etter APA 7th."
+        ]
+      },
+      {
+        "overskrift": "Frister",
+        "ref": "Prosjektoppgaven",
+        "avsnitt": [
+          "Prosjektplan og fremdriftsplan 09.12.2026 kl. 23:59. Møte med byggherre innen 08.01.2027. Prosjekteringsrapport 24.01.2027 kl. 23:59, maksimalt 5000 ord pluss vedlegg. Presentasjon på engelsk 25.01.2027. Refleksjonsnotat 26.01.2027 kl. 23:59. Flervalgstest 27.01.2027 kl. 08:00–09:00, og individuelle fagsamtaler 27.–29.01.2027. Alle i teamet må kunne forklare hvert tall."
+        ]
+      }
+    ],
+    "kilde": "Hjertnes, F. og Skorpen, B.: Økonomistyring for LØM-emnet, kapittel 10. Fagskolen Oslo: Prosjekt – Vannkraftverk 2026–27 og oppstartspresentasjonen 30.11.2026. NVE (2010): Veileder i planlegging, bygging og drift av små kraftverk."
+  },
 
   krok: {
     tittel: "Samme utstyr, to svar",
@@ -44067,11 +44180,11 @@ LOM.innhold.ok10 = {
     { navn: "Nåverdi med annuitetsfaktor (like beløp hvert år; snarvei som ikke står i boka)", formel: "Årlig innbetalingsoverskudd × nåverdifaktor − investeringsutgift", eksempel: "690 000 × 14,4982 − 3 450 000 = 6 553 758 kr, med uavrundet faktor 6 553 790 kr (35 år, 6 %; faktoren er summen av 1 / (1 + renten) opphøyd i antall år, for år 1 til 35, regnet i regnearket)" }
   ],
 
-  kalkulatorer: ["naaverdi", "naaverdiAvansert"],
+  kalkulatorer: ["tidsverdi", "naaverdi", "kraftverk", "naaverdiAvansert"],
 
   flervalg: [
     { sp: "Hvorfor står ikke avskrivningene i kontantstrømmen?", figur: { type: "kontantstrom", ks: [-480000, 170000, 170000, 170000, 170000], tekst: "Termograferingsutstyret: −480 000 på kjøpsdagen, deretter 170 000 i innbetalingsoverskudd hvert år. Ingen avskrivninger i tabellen." }, hint: "Tenk på hva som faktisk skjer med pengene. Kontantstrømmen viser penger som går inn og ut av kassa. Når ble utstyret betalt — og står den betalingen allerede i tabellen?", alt: ["Fordi de er for små til å bety noe", "Fordi avskrivning er en kostnad, ikke en utbetaling — pengene gikk ut i år 0", "Fordi de allerede er trukket fra i innbetalingsoverskuddet", "Fordi de kommer først etter tilbakebetalingstiden"], riktig: 1, forklaring: "Pengene forlot bedriften den dagen utstyret ble betalt, og de står med minus i år 0. Å ta med avskrivninger i tillegg teller utgiften to ganger. Det er den vanligste blandingen mellom kapittel 10 og kapittel 3. (Økonomistyring for LØM-emnet, kap. 10)" },
-    { sp: "Termograferingsutstyret koster 480 000 kroner og gir et innbetalingsoverskudd (netto) på 170 000 kroner i året. Hva er tilbakebetalingstiden?", hint: "Formel: tilbakebetalingstid = investeringsutgift / årlig innbetalingsoverskudd. Del 480 000 på 170 000. Svaret er et antall år, ikke kroner.", alt: ["2,82 år", "3,00 år", "4,00 år", "1,42 år"], riktig: 0, forklaring: "Investeringsutgift / årlig innbetalingsoverskudd = 480 000 / 170 000 = 2,82 år, omtrent 2 år og 10 måneder. Nordlys krever 3 år, så investeringen passerer — med liten margin. (Økonomistyring for LØM-emnet, kap. 10)" },
+    { sp: "Termograferingsutstyret koster 480 000 kroner og gir et innbetalingsoverskudd (netto) på 170 000 kroner i året. Hva er tilbakebetalingstiden?", figur: {"type": "akkumulert", "ks": [-480000, 170000, 170000, 170000, 170000], "tekst": "Summen av kontantstrømmen fra år 0. Les av hvor linja krysser null."}, hint: "Formel: tilbakebetalingstid = investeringsutgift / årlig innbetalingsoverskudd. Del 480 000 på 170 000. Svaret er et antall år, ikke kroner.", alt: ["2,82 år", "3,00 år", "4,00 år", "1,42 år"], riktig: 0, forklaring: "Investeringsutgift / årlig innbetalingsoverskudd = 480 000 / 170 000 = 2,82 år, omtrent 2 år og 10 måneder. Nordlys krever 3 år, så investeringen passerer — med liten margin. (Økonomistyring for LØM-emnet, kap. 10)" },
     { sp: "Hva er de to blindsonene i tilbakebetalingsmetoden?", hint: "Metoden stopper å telle den dagen pengene er tilbake. Hva ser den da ikke? Og behandler den 170 000 i år 4 annerledes enn 170 000 i år 1?", alt: ["Den ser ikke investeringsutgiften, og den glemmer avskrivningene", "Den krever et avkastningskrav, og den er vanskelig å forklare", "Den ser ikke det som skjer etter tilbakebetalingsdagen, og den tar ikke hensyn til pengenes tidsverdi", "Den ser ikke utrangeringsverdien, og den overvurderer risikoen"], riktig: 2, forklaring: "To investeringer med samme tilbakebetalingstid kan være svært ulikt lønnsomme, og 170 000 i år 4 behandles som om de var like mye verdt som 170 000 i år 1. (Økonomistyring for LØM-emnet, kap. 10)" },
     { sp: "Boka spør hvorfor tilbakebetalingsmetoden likevel er populær. Hva er det beste svaret?", hint: "Tenk på hvem som skal forstå regnestykket i en bedrift der ingen er økonomer, og på hva som skjer når anslagene dine er usikre.", alt: ["Fordi den gir det mest presise lønnsomhetsmålet", "Fordi den er enkel å regne, lett å forklare og et brukbart mål på risiko", "Fordi den tar hensyn til avkastningskravet", "Fordi læreboka anbefaler den framfor nåverdi"], riktig: 1, forklaring: "Den er enkel og lett å forklare til noen som ikke er økonomer. At den også er et brukbart mål på risiko, er vår lesning. Boka: den vurderer strengt tatt ikke lønnsomhet. (Økonomistyring for LØM-emnet, kap. 10)" },
     { sp: "Hvorfor er en krone i dag mer verdt enn en krone om fire år, ifølge læreboka?", hint: "Boka nevner prisstigning, men sier at investeringsanalysen ser bort fra den. Hva kan Nordlys gjøre med en krone de har i dag, som de ikke kan gjøre med en krone de får om fire år?", alt: ["Først og fremst på grunn av prisstigning", "Fordi skatten øker over tid", "Fordi utstyret slites", "Fordi kronen du har i dag kan settes i arbeid og gi avkastning i mellomtiden"], riktig: 3, forklaring: "Boka gir to grunner: kronen kan settes i arbeid (i banken, i en servicebil eller i en montør til), og prisstigning. I investeringsanalysen ses det bort fra prisstigningen, så det er den første grunnen som teller. (Økonomistyring for LØM-emnet, avsnitt 10.2)" },
@@ -44080,10 +44193,10 @@ LOM.innhold.ok10 = {
     { sp: "Hvilke to deler består avkastningskravet av?", hint: "Læreboka setter kravet sammen av to deler: en avkastning bedriften kunne fått uten å ta risiko, pluss noe som avhenger av hvor usikker akkurat denne investeringen er.", alt: ["Lånerenta pluss inflasjon", "Egenkapitalandel pluss gjeldsrente", "Risikofri avkastning pluss et påslag for risikoen i investeringen", "Avskrivningssats pluss skattesats"], riktig: 2, forklaring: "Læreboka setter kravet sammen av den avkastningen bedriften kunne fått helt uten risiko, pluss et påslag for risikoen i akkurat denne investeringen. Jo mer usikker kontantstrøm, jo høyere påslag. (Økonomistyring for LØM-emnet, kap. 10)" },
     { sp: "Hvorfor er lånerenta ikke et riktig avkastningskrav?", hint: "Hvis investeringen akkurat dekker renta til banken — hva sitter eierne igjen med for risikoen de tok?", alt: ["Fordi den er for høy", "Fordi den er en nedre grense — en investering som akkurat dekker renta, gir eierne ingenting for risikoen", "Fordi renta varierer med lånets løpetid", "Fordi banken ikke godtar det"], riktig: 1, forklaring: "Boka: renten i analysen er ikke bankenes utlånsrente, men bedriftens krav (10.2). At lånerenta er en nedre grense, er vår lesning. Kravet er heller ikke ett tall for hele bedriften: et instrument og en kabel i bakken har ikke samme usikkerhet. (Økonomistyring for LØM-emnet, kap. 10)" },
     { sp: "To investeringer er begge lønnsomme. Hvilket mål skal avgjøre valget?", hint: "Læreboka bruker et bilde: én krone som blir til to, mot hundre kroner som blir til hundre og femti. Hvilken gir høyest prosent, og hvilken gir flest kroner?", alt: ["Internrenten, fordi den viser avkastning i prosent", "Tilbakebetalingstiden, fordi den er sikrest", "Den med lavest investeringsutgift", "Nåverdien, fordi det er kronene du lever av, ikke prosentene"], riktig: 3, forklaring: "En krone som blir til to gir hundre prosent og én krone i fortjeneste. Hundre kroner som blir til hundre og femti gir femti prosent og femti kroner. (Økonomistyring for LØM-emnet, avsnitt 10.3)" },
-    { sp: "Utstyret binder 30 000 kroner i kundefordringer. Hvor står kapitalbindingen i kontantstrømmen?", hint: "Kapitalbinding er penger som bindes opp mens investeringen varer. De går ut i år 0. Forsvinner de, eller kommer de tilbake når utstyret avvikles?", alt: ["Med minus i år 0, og den er tapt", "Med minus i år 0 og pluss i år 4, når den frigjøres", "Bare med pluss i år 4", "Fordelt som kostnad over fire år"], riktig: 1, forklaring: "Kapitalbindingen forsvinner ikke, den frigjøres når utstyret avvikles. Nåverdien faller likevel fra 58 877 til 49 368, fordi 30 000 om fire år bare er verdt {{20 490|30 000 / 1,10⁴ = 30 000 / 1,4641 = 20 490 kr}} i dag ved 10 %. (Økonomistyring for LØM-emnet, kap. 10)" },
+    { sp: "Utstyret binder 30 000 kroner i kundefordringer. Hvor står kapitalbindingen i kontantstrømmen?", figur: {"type": "kontantstrom", "ks": [-480000, 170000, 170000, 170000, 170000], "tekst": "Kontantstrømmen uten kapitalbinding. Hvilke søyler endrer seg når 30 000 kroner bindes i kundefordringer?"}, hint: "Kapitalbinding er penger som bindes opp mens investeringen varer. De går ut i år 0. Forsvinner de, eller kommer de tilbake når utstyret avvikles?", alt: ["Med minus i år 0, og den er tapt", "Med minus i år 0 og pluss i år 4, når den frigjøres", "Bare med pluss i år 4", "Fordelt som kostnad over fire år"], riktig: 1, forklaring: "Kapitalbindingen forsvinner ikke, den frigjøres når utstyret avvikles. Nåverdien faller likevel fra 58 877 til 49 368, fordi 30 000 om fire år bare er verdt {{20 490|30 000 / 1,10⁴ = 30 000 / 1,4641 = 20 490 kr}} i dag ved 10 %. (Økonomistyring for LØM-emnet, kap. 10)" },
     { sp: "Hvordan skal utredningskostnaden Fjellkraft allerede har betalt behandles i analysen?", hint: "Pengene er allerede brukt. Kan beslutningen om å kable eller ikke kable endre på det? Læreboka har et eget navn på slike kostnader.", alt: ["Holdes helt utenfor — den er sunk cost og beslutningsirrelevant", "Som utbetaling i år 0", "Fordeles over 35 år", "Legges til investeringsutgiften"], riktig: 0, forklaring: "Pengene er brukt uansett hva som besluttes. Tar du dem med, straffer du et tiltak for penger som er brukt uansett. Gjort er gjort, og spist er spist. (Økonomistyring for LØM-emnet, kap. 10)" },
-    { sp: "Kablingen hos Fjellkraft har tilbakebetalingstid 5,0 år mot et krav på 4, men nåverdi på 6 553 790 kroner ved 6 %. Hvilken metode bør avgjøre?", hint: "Tilbakebetalingskravet er 4 år, men kabelen lever i 35. Hvor mange av de 35 årene ser tilbakebetalingsmetoden? Og hva sier nåverdien på 6 553 790?", alt: ["Tilbakebetalingsmetoden, fordi kravet er satt av ledelsen", "Nåverdimetoden, fordi kabelen lever i 35 år og tilbakebetalingskravet ikke ser lenger enn til år 4", "Ingen av dem — tiltaket bør utsettes", "Internrentemetoden alene"], riktig: 1, forklaring: "Tilbakebetalingstiden er {{5,0 år|3 450 000 / 690 000 = 5,0 år, der 690 000 er summen av sparte kostnader per år: 260 000 vedlikehold og beredskap + 340 000 i kostnad for ikke levert energi (KILE) + 90 000 nettap}}, og nåverdien {{6 553 790|690 000 × nåverdifaktor 14,498246 − 3 450 000 = 6 553 790 kr (35 år, 6 %; nåverdifaktoren er regnet i regnearket og står ikke i boka)}} kroner. Regnet bare over fire år er nåverdien −1 059 077 — det er det tilbakebetalingsmetoden ser, og det den overser. Et krav om rask tilbakebetaling er fornuftig for utstyr som blir utdatert, ulogisk for en kabel i bakken. (Økonomistyring for LØM-emnet, kap. 10)" },
-    { sp: "Hva skjer med nåverdien når avkastningskravet stiger, og hvilke beløp rammes hardest?", hint: "Formel: nåverdi av ett beløp = beløp / (1 + avkastningskravet) opphøyd i antall år. Jo flere år fram, jo mer virker et høyere avkastningskrav. Sammenlign år 1 og år 4.", alt: ["Den stiger, og de tidlige beløpene rammes hardest", "Den er uendret, fordi kontantstrømmen er den samme", "Den faller, og alle beløp rammes like mye", "Den faller, og de seneste beløpene rammes hardest"], riktig: 3, forklaring: "Krever du høyere avkastning, trenger du mindre i dag for å nå samme beløp senere. År 4 faller fra 116 112 til 93 889 ved 10 mot 16 %, mens år 1 bare faller fra 154 545 til 146 552. (Økonomistyring for LØM-emnet, avsnitt 10.2)" },
+    { sp: "Kablingen hos Fjellkraft har tilbakebetalingstid 5,0 år mot et krav på 4, men nåverdi på 6 553 790 kroner ved 6 %. Hvilken metode bør avgjøre?", figur: {"type": "akkumulert", "ks": [-3450000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000, 690000], "krav": 6, "tekst": "Kablingen over 35 år. Pengene er tilbake etter 5 år, men besparelsene fortsetter i 30 år til."}, hint: "Tilbakebetalingskravet er 4 år, men kabelen lever i 35. Hvor mange av de 35 årene ser tilbakebetalingsmetoden? Og hva sier nåverdien på 6 553 790?", alt: ["Tilbakebetalingsmetoden, fordi kravet er satt av ledelsen", "Nåverdimetoden, fordi kabelen lever i 35 år og tilbakebetalingskravet ikke ser lenger enn til år 4", "Ingen av dem — tiltaket bør utsettes", "Internrentemetoden alene"], riktig: 1, forklaring: "Tilbakebetalingstiden er {{5,0 år|3 450 000 / 690 000 = 5,0 år, der 690 000 er summen av sparte kostnader per år: 260 000 vedlikehold og beredskap + 340 000 i kostnad for ikke levert energi (KILE) + 90 000 nettap}}, og nåverdien {{6 553 790|690 000 × nåverdifaktor 14,498246 − 3 450 000 = 6 553 790 kr (35 år, 6 %; nåverdifaktoren er regnet i regnearket og står ikke i boka)}} kroner. Regnet bare over fire år er nåverdien −1 059 077 — det er det tilbakebetalingsmetoden ser, og det den overser. Et krav om rask tilbakebetaling er fornuftig for utstyr som blir utdatert, ulogisk for en kabel i bakken. (Økonomistyring for LØM-emnet, kap. 10)" },
+    { sp: "Hva skjer med nåverdien når avkastningskravet stiger, og hvilke beløp rammes hardest?", figur: {"type": "soyler", "data": [{"navn": "År 1 ved 10 %", "verdi": 154545}, {"navn": "År 1 ved 16 %", "verdi": 146552, "farge": "var(--serie2)"}, {"navn": "År 4 ved 10 %", "verdi": 116112}, {"navn": "År 4 ved 16 %", "verdi": 93889, "farge": "var(--serie2)"}], "tekst": "170 000 kroner regnet om til dagens kroner: år 1 og år 4, ved 10 % og 16 % avkastningskrav."}, hint: "Formel: nåverdi av ett beløp = beløp / (1 + avkastningskravet) opphøyd i antall år. Jo flere år fram, jo mer virker et høyere avkastningskrav. Sammenlign år 1 og år 4.", alt: ["Den stiger, og de tidlige beløpene rammes hardest", "Den er uendret, fordi kontantstrømmen er den samme", "Den faller, og alle beløp rammes like mye", "Den faller, og de seneste beløpene rammes hardest"], riktig: 3, forklaring: "Krever du høyere avkastning, trenger du mindre i dag for å nå samme beløp senere. År 4 faller fra 116 112 til 93 889 ved 10 mot 16 %, mens år 1 bare faller fra 154 545 til 146 552. (Økonomistyring for LØM-emnet, avsnitt 10.2)" },
     { sp: "Hva er den ærlige måten å håndtere det tallene ikke fanger opp — kompetanse, uavhengighet av underleverandør, nye forespørsler?", hint: "Ikke legg inn skjønnsmessige beløp i kontantstrømmen, og ikke se bort fra tallene. Tenk «regn først, spør så hvor mye det uregnede må være verdt».", alt: ["Legge til et skjønnsmessig beløp i kontantstrømmen", "Se bort fra tallene når investeringen er strategisk", "Regne nåverdien først, og så spørre hvor mye det uregnede må være verdt for at svaret skal snu", "Sette avkastningskravet til null"], riktig: 2, forklaring: "Da blir samtalen konkret, og ordet «strategisk» slutter å være noe man sier når regnestykket ikke går opp. Rådet er vårt; boka sier at tallene er budsjetterte og fastsatt etter beste skjønn (10.4)." },
     {"niva": "grunn", "sp": "Hvorfor står ikke avskrivningene i kontantstrømmen?", "alt": ["De er for små til å telle med", "Pengene gikk ut den dagen utstyret ble betalt", "De står alltid i siste år", "De gjelder bare bygninger"], "riktig": 1, "forklaring": "Avskrivning er en kostnad, ikke en utbetaling. Kjøpesummen står allerede med minus i år 0. Tar du med avskrivninger, teller du utgiften to ganger. (Økonomistyring for LØM-emnet, kap. 10, tabell 10.1)"},
     {"niva": "grunn", "sp": "Utstyr koster 480 000 kroner og gir 170 000 kroner i året. Hva er tilbakebetalingstiden?", "alt": ["1,7 år", "4 år", "2,82 år", "3,5 år"], "riktig": 2, "forklaring": "480 000 delt på 170 000 er 2,82 år, omtrent to år og ti måneder. (Økonomistyring for LØM-emnet, kap. 10.1)"},
@@ -44096,10 +44209,10 @@ LOM.innhold.ok10 = {
   regne: [
     { sp: "Utstyret gir 260 000 kr i økte innbetalinger og 90 000 kr i økte utbetalinger per år. Hva er det årlige innbetalingsoverskuddet?", svar: 170000, toleranse: 0, enhet: "kr", losning: "Innbetalingsoverskudd = innbetalinger − utbetalinger = 260 000 − 90 000 = 170 000 kr per år. Det er dette nettotallet som brukes videre i alle regnestykkene i kapitlet." },
     { sp: "Investeringsutgiften er 480 000 kr. Hva er tilbakebetalingstiden i år, med to desimaler?", svar: 2.82, toleranse: 0.01, enhet: "år", losning: "Tilbakebetalingstid = investeringsutgift / årlig innbetalingsoverskudd = 480 000 / 170 000 = 2,82 år." },
-    { sp: "Hva er 170 000 kr om fire år verdt i dag ved 10 % avkastningskrav? Rund av til hele kroner.", svar: 116112, toleranse: 5, enhet: "kr", losning: "Nåverdi av ett beløp = beløp / (1 + avkastningskravet) opphøyd i antall år = 170 000 / 1,10⁴ = 170 000 / 1,4641 = 116 112 kr." },
-    { sp: "Hva er nåverdien av utstyret ved 10 % avkastningskrav?", svar: 58877, toleranse: 20, enhet: "kr", losning: "Hvert år diskonteres for seg: 170 000 / 1,10 = 154 545, / 1,21 = 140 496, / 1,331 = 127 724, / 1,4641 = 116 112. Summen er 538 877 kr. Nåverdi = sum av diskonterte innbetalingsoverskudd − investeringsutgift = 538 877 − 480 000 = 58 877 kr." },
+    { sp: "Hva er 170 000 kr om fire år verdt i dag ved 10 % avkastningskrav? Rund av til hele kroner.", figur: {"type": "soyler", "data": [{"navn": "I dag", "verdi": 170000, "farge": "var(--serie3)"}, {"navn": "Om 1 år", "verdi": 154545}, {"navn": "Om 2 år", "verdi": 140496}, {"navn": "Om 3 år", "verdi": 127724}], "tekst": "170 000 kroner regnet om til dagens kroner ved 10 %. Hvor høy blir søylen for år 4?"}, svar: 116112, toleranse: 5, enhet: "kr", losning: "Nåverdi av ett beløp = beløp / (1 + avkastningskravet) opphøyd i antall år = 170 000 / 1,10⁴ = 170 000 / 1,4641 = 116 112 kr." },
+    { sp: "Hva er nåverdien av utstyret ved 10 % avkastningskrav?", figur: {"type": "kontantstrom", "ks": [-480000, 170000, 170000, 170000, 170000], "tekst": "Kontantstrømmen. Regn hver av de fire grønne søylene om til dagens kroner, legg sammen og trekk fra den røde."}, svar: 58877, toleranse: 20, enhet: "kr", losning: "Hvert år diskonteres for seg: 170 000 / 1,10 = 154 545, / 1,21 = 140 496, / 1,331 = 127 724, / 1,4641 = 116 112. Summen er 538 877 kr. Nåverdi = sum av diskonterte innbetalingsoverskudd − investeringsutgift = 538 877 − 480 000 = 58 877 kr." },
     { sp: "Hva er nåverdien ved 16 %? Skriv negativt tall hvis den er negativ.", svar: -4309, toleranse: 20, enhet: "kr", losning: "Ved 16 % blir de fire beløpene 146 552 + 126 338 + 108 912 + 93 889 = 475 691 kr. Nåverdi = 475 691 − 480 000 = −4 309 kr. Negativ nåverdi betyr at investeringen ikke gir de 16 prosentene som kreves." },
-    { sp: "Kablingen hos Fjellkraft koster 3 450 000 kr og sparer {{690 000|Sum av tre årlige besparelser: 260 000 kr vedlikehold og beredskap + 340 000 kr i kostnad for ikke levert energi (KILE) + 90 000 kr nettap = 690 000 kr. Øvingsheftet kap. 10, oppgave 2}} kr i året i 35 år. Nåverdifaktoren ved 6 % er 14,4982. Hva er nåverdien?", svar: 6553790, toleranse: 2000, enhet: "kr", losning: "Nåverdi = årlig innbetalingsoverskudd × nåverdifaktor (annuitetsfaktor) − investeringsutgift = 690 000 × 14,4982 − 3 450 000 = 10 003 758 − 3 450 000 = 6 553 758 kr (med uavrundet faktor 14,498246 gir regnearket 6 553 790 kr). Runder du faktoren til 14,50, får du 6 555 000. Nåverdifaktoren er summen av 1 / 1,06 opphøyd i år 1 til 35, regnet i regnearket. Den står ikke i kapittel 10; boka regner hvert år for seg (10.2)." }
+    { sp: "Kablingen hos Fjellkraft koster 3 450 000 kr og sparer {{690 000|Sum av tre årlige besparelser: 260 000 kr vedlikehold og beredskap + 340 000 kr i kostnad for ikke levert energi (KILE) + 90 000 kr nettap = 690 000 kr. Øvingsheftet kap. 10, oppgave 2}} kr i året i 35 år. Nåverdifaktoren ved 6 % er 14,4982. Hva er nåverdien?", figur: {"type": "kake", "data": [{"navn": "Vedlikehold og beredskap", "verdi": 260000}, {"navn": "Ikke levert energi (KILE)", "verdi": 340000}, {"navn": "Nettap", "verdi": 90000}], "midt": ["Spart per år", "690 000 kr"], "tekst": "De 690 000 kronene kablingen sparer hvert år, fordelt på de tre postene."}, svar: 6553790, toleranse: 2000, enhet: "kr", losning: "Nåverdi = årlig innbetalingsoverskudd × nåverdifaktor (annuitetsfaktor) − investeringsutgift = 690 000 × 14,4982 − 3 450 000 = 10 003 758 − 3 450 000 = 6 553 758 kr (med uavrundet faktor 14,498246 gir regnearket 6 553 790 kr). Runder du faktoren til 14,50, får du 6 555 000. Nåverdifaktoren er summen av 1 / 1,06 opphøyd i år 1 til 35, regnet i regnearket. Den står ikke i kapittel 10; boka regner hvert år for seg (10.2)." }
   ],
 
   refleksjon: [
@@ -61188,32 +61301,269 @@ LOM.kalkulatorer.likviditet = function (el, f) {
   tegn(); return wrap;
 };
 
-/* ---------- Nåverdi og investering (Økonomistyring for LØM-emnet, kap. 10) ---------- */
-LOM.kalkulatorer.naaverdi = function (el, f) {
-  const s = { kjop: 480000, inn: 260000, ut: 90000, aar: 4, rest: 0, binding: 0, krav: 10, kravTB: 3 };
+/* ---------- Grafhjelpere for kapittel 10 (2.36.0): kakediagram, følsomhetsdiagram, grafvalg og regnefunksjoner ---------- */
+/* kake(data:[{navn, verdi, farge?}], valg {H, fmt, midt:[linje1, linje2]}): smultringdiagram med forklaring til høyre.
+   Pek på eller trykk på en del for å se beløp og andel i midten. Deler med verdi 0 eller mindre tegnes ikke. */
+LOM.h.kake = function (data, valg) {
+  valg = valg || {}; const sv = LOM.h.sv; const W = 640, H = valg.H || 250;
+  const FARGER = ["var(--serie1)", "var(--serie2)", "var(--gronn)", "#7b5ea7", "#1f9d9a", "var(--gul)", "var(--serie3)", "#b0477a"];
+  const d = data.filter(x => x.verdi > 0); const sum = d.reduce((a, x) => a + x.verdi, 0) || 1;
+  const fmt = valg.fmt || LOM.h.kort; const pst = (v) => (v / sum * 100).toLocaleString("nb-NO", { maximumFractionDigits: 1 }) + " %";
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "graf", role: "img" });
+  const cx = H / 2 + 4, cy = H / 2, R = H / 2 - 12, r = R * 0.58;
+  const P = (a, rad) => [(cx + rad * Math.cos(a)).toFixed(2), (cy + rad * Math.sin(a)).toFixed(2)];
+  const midt = valg.midt || ["Sum", fmt(sum)];
+  const m1 = sv("text", { x: cx, y: cy - 4, "text-anchor": "middle", style: "font-size:12px" }, midt[0]);
+  const m2 = sv("text", { x: cx, y: cy + 15, "text-anchor": "middle", style: "font-size:15px;font-weight:700;fill:var(--tekst)" }, midt[1]);
+  const settMidt = (a, b) => { m1.textContent = a; m2.textContent = b; };
+  const deler = []; let a0 = -Math.PI / 2; const radH = Math.min(26, (H - 20) / Math.max(d.length, 1)); const y0 = (H - radH * d.length) / 2;
+  d.forEach((x, i) => {
+    const farge = x.farge || FARGER[i % FARGER.length]; const andel = x.verdi / sum; const a1 = a0 + Math.min(andel, 0.99999) * 2 * Math.PI;
+    const stor = a1 - a0 > Math.PI ? 1 : 0; const p0 = P(a0, R), p1 = P(a1, R), p2 = P(a1, r), p3 = P(a0, r);
+    const sti = sv("path", { d: `M${p0[0]} ${p0[1]} A${R} ${R} 0 ${stor} 1 ${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]} A${r} ${r} 0 ${stor} 0 ${p3[0]} ${p3[1]} Z`, fill: farge, stroke: "var(--flate)", "stroke-width": 2, class: "kake-del", tabindex: 0 });
+    sti.append(sv("title", null, `${x.navn}: ${fmt(x.verdi)} (${pst(x.verdi)})`)); svg.append(sti);
+    if (andel >= 0.07) { const pm = P((a0 + a1) / 2, (R + r) / 2); svg.append(sv("text", { x: pm[0], y: +pm[1] + 4, "text-anchor": "middle", style: "fill:#fff;font-size:11px;font-weight:700;pointer-events:none" }, Math.round(andel * 100) + " %")); }
+    const ly = y0 + i * radH + radH / 2; const lx = H + 26;
+    const g = sv("g", { class: "kake-del", tabindex: 0 });
+    g.append(sv("rect", { x: lx, y: ly - 7, width: 14, height: 14, rx: 3, fill: farge }), sv("text", { x: lx + 22, y: ly + 4, style: "font-size:12.5px;fill:var(--tekst)" }, x.navn), sv("text", { x: W - 6, y: ly + 4, "text-anchor": "end", style: "font-size:12.5px;font-weight:650;fill:var(--tekst)" }, `${fmt(x.verdi)} · ${pst(x.verdi)}`));
+    svg.append(g);
+    const vis = () => { deler.forEach(o => o.setAttribute("opacity", o === sti ? 1 : .35)); settMidt(x.navn.length > 22 ? x.navn.slice(0, 21) + "…" : x.navn, `${fmt(x.verdi)} · ${pst(x.verdi)}`); };
+    const skjul = () => { deler.forEach(o => o.setAttribute("opacity", 1)); settMidt(midt[0], midt[1]); };
+    [sti, g].forEach(e => { e.addEventListener("mouseenter", vis); e.addEventListener("mouseleave", skjul); e.addEventListener("focus", vis); e.addEventListener("blur", skjul); e.addEventListener("click", vis); });
+    deler.push(sti); a0 = a1;
+  });
+  svg.append(m1, m2); return svg;
+};
+
+/* tornado(rader:[{navn, lav, hoy, lavTekst, hoyTekst}], basis, valg {fmt, basisTekst}): vannrette stolper rundt basisverdien.
+   Lengst stolpe øverst: den forutsetningen betyr mest. Rød del er svar under basis, grønn del er svar over. */
+LOM.h.tornado = function (rader, basis, valg) {
+  valg = valg || {}; const sv = LOM.h.sv; const fmt = valg.fmt || LOM.h.kort;
+  const r = rader.slice().sort((a, b) => Math.abs(b.hoy - b.lav) - Math.abs(a.hoy - a.lav));
+  const W = 640, radH = 36, m = { t: 34, r: 16, b: 30, l: 132 }, H = m.t + m.b + radH * r.length;
+  const alle = r.flatMap(x => [x.lav, x.hoy]).concat([basis, 0]); let xmin = Math.min(...alle), xmax = Math.max(...alle); if (xmax === xmin) xmax = xmin + 1;
+  const pad = (xmax - xmin) * .22; xmin -= pad; xmax += pad;
+  const X = (v) => m.l + (v - xmin) / (xmax - xmin) * (W - m.l - m.r);
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "graf", role: "img" });
+  for (let i = 0; i <= 4; i++) { const v = xmin + (xmax - xmin) * i / 4; svg.append(sv("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, class: "rute" }), sv("text", { x: X(v), y: H - m.b + 16, "text-anchor": "middle" }, LOM.h.kort(v))); }
+  r.forEach((x, i) => {
+    const y = m.t + i * radH + 6, h = radH - 12;
+    [[x.lav, x.lavTekst], [x.hoy, x.hoyTekst]].forEach(([v, tekst]) => {
+      const x0 = X(basis), x1 = X(v); const rect = sv("rect", { x: Math.min(x0, x1), y, width: Math.max(1, Math.abs(x1 - x0)), height: h, rx: 3, fill: v < basis ? "var(--rod)" : "var(--gronn)", opacity: .85, class: "anim-soyle" });
+      rect.append(sv("title", null, `${x.navn}, ${tekst}: ${fmt(v)}`)); svg.append(rect);
+      svg.append(sv("text", { x: x1 + (v < basis ? -5 : 5), y: y + h / 2 + 4, "text-anchor": v < basis ? "end" : "start", style: "font-size:10.5px" }, `${tekst}: ${LOM.h.kort(v)}`));
+    });
+    svg.append(sv("text", { x: m.l - 8, y: y + h / 2 + 4, "text-anchor": "end", style: "font-size:12.5px;fill:var(--tekst);font-weight:600" }, x.navn));
+  });
+  if (xmin < 0 && xmax > 0) { svg.append(sv("line", { x1: X(0), x2: X(0), y1: m.t - 4, y2: H - m.b, stroke: "var(--rod)", "stroke-dasharray": "4 3", "stroke-width": 1.5 }), sv("text", { x: X(0), y: m.t - 20, "text-anchor": "middle", style: "font-size:11px;fill:var(--rod);font-weight:650" }, "Nåverdi 0")); }
+  svg.append(sv("line", { x1: X(basis), x2: X(basis), y1: m.t - 4, y2: H - m.b, stroke: "var(--tekst)", "stroke-width": 1.5 }), sv("text", { x: X(basis), y: m.t - 8, "text-anchor": "middle", style: "font-size:11px;fill:var(--tekst);font-weight:650" }, valg.basisTekst || ("I dag: " + fmt(basis))));
+  return svg;
+};
+
+/* grafvalg(el, valg:[[id, navn]], tegn:(id)=>element): en rad knapper som bytter hvilken figur som vises. Husker valget mellom omtegninger. */
+LOM.h.grafvalg = function (el, valg, tegn, start) {
+  let aktiv = start || valg[0][0]; const boks = el("div"), rad = el("div", { class: "grafvalg", role: "tablist" });
+  const vis = () => { rad.replaceChildren(...valg.map(([id, navn]) => el("button", { class: id === aktiv ? "aktiv" : "", role: "tab", "aria-selected": id === aktiv ? "true" : "false", onclick: () => { aktiv = id; vis(); } }, navn))); let inn; try { inn = tegn(aktiv); } catch (e) { inn = el("p", { class: "kilder" }, "Figuren kunne ikke tegnes med disse tallene."); } boks.replaceChildren(inn); };
+  const wrap = el("div", null, rad, boks); wrap.oppdater = vis; vis(); return wrap;
+};
+
+/* Regnefunksjoner for investeringsanalysen (Økonomistyring for LØM-emnet, 10.1–10.3). ks[0] er år 0. */
+LOM.h.midtKr = (v) => Math.abs(v) >= 1e6 ? LOM.h.kort(v) + " kr" : new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 0 }).format(v) + " kr";
+LOM.h.pst2 = (v) => v.toLocaleString("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %";
+LOM.h.fin = {
+  nv: (ks, r) => ks.reduce((a, c, t) => a + c / Math.pow(1 + r, t), 0),
+  ir: (ks) => { const f = (r) => LOM.h.fin.nv(ks, r); let lo = -0.9, hi = 5; if (!(f(lo) * f(hi) < 0)) return null; for (let i = 0; i < 90; i++) { const mid = (lo + hi) / 2; if (f(lo) * f(mid) <= 0) hi = mid; else lo = mid; } return (lo + hi) / 2; },
+  tb: (ks, r) => { let akk = ks[0]; for (let t = 1; t < ks.length; t++) { const c = ks[t] / Math.pow(1 + (r || 0), t); if (akk + c >= 0 && c > 0) return t - 1 + (-akk / c); akk += c; } return null; },
+  /* Finn verdien av én forutsetning som gir nåverdi null. lagNv(v) er nåverdien når forutsetningen settes til v. */
+  null: (lagNv, lo, hi) => { let a = lagNv(lo), b = lagNv(hi); if (!(a * b < 0)) return null; for (let i = 0; i < 70; i++) { const mid = (lo + hi) / 2, c = lagNv(mid); if (a * c <= 0) { hi = mid; b = c; } else { lo = mid; a = c; } } return (lo + hi) / 2; }
+};
+
+/* ---------- Pengenes tidsverdi (Økonomistyring for LØM-emnet, avsnitt 10.2) ---------- */
+LOM.kalkulatorer.tidsverdi = function (el, f) {
+  const s = { belop: 170000, krav: 10, aar: 4 };
   const felt = (n, k, min, max, st, h) => H().felt(el, s, tegn, n, k, min, max, st, h);
   const res = {}; const r = (k, t) => { res[k] = el("div", null, el("b", null, "–"), el("small", null, t)); return res[k]; };
-  const graf = el("div"), tabBoks = el("div"), konkl = el("div");
-  const wrap = el("div", null, el("div", { class: "kort" }, el("h2", null, "Investeringskalkulator — lønner utstyret seg?"), el("p", { class: "kilder" }, "Nordlys vurderer termograferingsutstyr til 480 000 kroner. Legg inn bruttotallene — hvor mye mer som kommer inn og hvor mye mer som går ut hvert år — så regner kalkulatoren ut nettoen (innbetalingsoverskuddet) som brukes i kontantstrømmen. Kontantstrøm, ikke resultat: avskrivninger er ikke med. Nåverdi, internrente og tilbakebetalingstid som i Økonomistyring for LØM-emnet, kap. 10."),
-    el("div", { class: "kalk" }, el("div", { class: "inndata" }, felt("Kjøpesum i dag", "kjop", 0, 3000000, 10000), felt("Økte innbetalinger per år", "inn", 0, 1500000, 10000), felt("Økte utbetalinger per år", "ut", 0, 1000000, 10000), felt("Levetid (år)", "aar", 1, 10, 1), felt("Utrangeringsverdi siste år", "rest", 0, 1000000, 10000), felt("Kapitalbinding i omløpsmidler", "binding", 0, 500000, 5000), felt("Avkastningskrav (%)", "krav", 0, 30, 0.5), felt("Krav til tilbakebetalingstid (år)", "kravTB", 1, 10, 0.5),
-      el("div", { class: "resultat" }, r("netto", "Innbetalingsoverskudd per år (netto)"), r("nv", "Nåverdi"), r("ir", "Internrente"), r("tb", "Tilbakebetalingstid"), r("dom", "Konklusjon"))),
-      el("div", null, graf, konkl))),
-    el("div", { class: "kort" }, el("h3", null, "Kontantstrøm år for år"), tabBoks));
+  const graf = el("div"), konkl = el("div");
+  const figurer = H().grafvalg(el, [["soyler", "Verdien år for år"], ["krav", "Tre avkastningskrav"]], (id) => {
+    const k = s.krav / 100, T = Math.round(s.aar), maks = Math.max(T, 10);
+    if (id === "soyler") {
+      const steg = maks > 20 ? 5 : maks > 12 ? 2 : 1; const data = [];
+      for (let t = 0; t <= maks; t += steg) data.push({ navn: "År " + t, verdi: s.belop / Math.pow(1 + k, t), farge: t === T ? "var(--serie2)" : "var(--serie1)", forklaring: `${f.kr(s.belop)} / ${(1 + k).toLocaleString("nb-NO")} opphøyd i ${t}` });
+      if (!data.some(d => d.navn === "År " + T)) { data.push({ navn: "År " + T, verdi: s.belop / Math.pow(1 + k, T), farge: "var(--serie2)" }); data.sort((a, b) => +a.navn.slice(3) - +b.navn.slice(3)); }
+      return el("div", null, el("div", { class: "kilder" }, `Hva ${f.kr(s.belop)} er verdt i dag, etter hvilket år beløpet kommer. Oransje søyle er året du har valgt.`), H().soyler(data, { H: 300, verdier: data.length <= 11 }));
+    }
+    const serie = (p, farge, strek) => ({ navn: `Krav ${p.toLocaleString("nb-NO")} %`, farge, strek, punkter: Array.from({ length: maks + 1 }, (_, t) => ({ x: t, y: s.belop / Math.pow(1 + p / 100, t) })) });
+    const lav = Math.max(0, s.krav - 5), hoy = s.krav + 5;
+    return el("div", null, el("div", { class: "kilder" }, "Samme beløp, tre avkastningskrav. Jo høyere krav og jo lenger du venter, jo mindre er beløpet verdt i dag."),
+      H().linjegraf([serie(lav, "var(--gronn)", "dash"), serie(s.krav, "var(--serie1)"), serie(hoy, "var(--rod)", "dash")], { xNavn: "År beløpet kommer", yTip: f.kr, H: 300, xsteg: maks > 20 ? 5 : maks > 12 ? 2 : 1, markorer: [{ x: T, y: s.belop / Math.pow(1 + s.krav / 100, T), tekst: f.kr(s.belop / Math.pow(1 + s.krav / 100, T)) }] }));
+  });
+  const wrap = el("div", { class: "kort" }, el("h2", null, "Pengenes tidsverdi: hva er beløpet verdt i dag?"),
+    el("p", { class: "kilder" }, "Termograferingsutstyret gir 170 000 kroner i året. Beløpet i år 4 er ikke verdt 170 000 kroner i dag. Dra i glidebryterne og se hvor mye som blir igjen når du diskonterer. Nåverdi av ett beløp = beløp / (1 + avkastningskravet) opphøyd i antall år (Økonomistyring for LØM-emnet, avsnitt 10.2)."),
+    el("div", { class: "kalk" }, el("div", { class: "inndata" }, felt("Beløp du får senere", "belop", 0, 2000000, 5000), felt("Avkastningskrav (%)", "krav", 0, 25, 0.5), felt("Antall år til beløpet kommer", "aar", 0, 40, 1),
+      el("div", { class: "resultat" }, r("nv", "Verdt i dag (nåverdi)"), r("df", "Diskonteringsfaktor"), r("tap", "Forskjellen: prisen for å vente"), r("pst", "Igjen av beløpet"))),
+      el("div", null, figurer, konkl)));
   function tegn() {
+    const k = s.krav / 100, T = Math.round(s.aar), df = 1 / Math.pow(1 + k, T), nv = s.belop * df;
+    res.nv.firstChild.textContent = f.kr(nv); res.df.firstChild.textContent = df.toLocaleString("nb-NO", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+    res.tap.firstChild.textContent = f.kr(s.belop - nv); res.tap.className = "neg"; res.pst.firstChild.textContent = f.pst(df * 100);
+    figurer.oppdater();
+    konkl.replaceChildren(el("div", { class: "tips" }, `${f.kr(s.belop)} om ${T} år er verdt ${f.kr(nv)} i dag når kravet er ${s.krav.toLocaleString("nb-NO")} %: ${f.kr(s.belop)} / ${Math.pow(1 + k, T).toLocaleString("nb-NO", { maximumFractionDigits: 4 })} = ${f.kr(nv)}. Beløpet i år 0 diskonteres aldri, for det er allerede dagens kroner.`));
+  }
+  tegn(); return wrap;
+};
+
+/* ---------- Investeringskalkulatoren (Økonomistyring for LØM-emnet, kap. 10) ---------- */
+LOM.kalkulatorer.naaverdi = function (el, f) {
+  const CASER = [
+    { id: "nordlys", navn: "Nordlys: termograferingsutstyret", s: { kjop: 480000, inn: 260000, ut: 90000, aar: 4, rest: 0, binding: 0, krav: 10, kravTB: 3 }, tekst: "Nordlys vurderer termograferingsutstyr til 480 000 kroner. Det gir 260 000 kroner mer inn og 90 000 kroner mer ut hvert år i fire år. Avkastningskravet er 10 %." },
+    { id: "salt", navn: "Bokas eksempel: Saltimport AS", s: { kjop: 1000000, inn: 800000, ut: 425000, aar: 4, rest: 0, binding: 50000, krav: 12, kravTB: 3 }, tekst: "Lærebokas gjennomgangseksempel (tabell 10.1): en plasthall til 1 000 000 kroner, innbetalinger 800 000 og utbetalinger 425 000 kroner i året i fire år, 50 000 kroner bundet i omløpsmidler og et krav på 12 %. Boka får 2,8 år, 120 780 kroner og 17,26 %. Kalkulatoren får 120 782 kroner, fordi boka regner med avrundede faktorer." },
+    { id: "fjellkraft", navn: "Fjellkraft: kabling i 35 år", s: { kjop: 3450000, inn: 690000, ut: 0, aar: 35, rest: 0, binding: 0, krav: 6, kravTB: 4 }, tekst: "Fjellkraft vurderer kabling til 3 450 000 kroner. Den sparer 690 000 kroner i året i 35 år: 260 000 i vedlikehold og beredskap, 340 000 i kostnad for ikke levert energi (KILE) og 90 000 i nettap. Kravet er 6 %, og ledelsen vil ha pengene tilbake på 4 år." }
+  ];
+  const s = Object.assign({ utslag: 20 }, CASER[0].s); let aktivCase = "nordlys";
+  const res = {}; const r = (k, t) => { res[k] = el("div", null, el("b", null, "–"), el("small", null, t)); return res[k]; };
+  const tabBoks = el("div"), konkl = el("div"), caseTekst = el("p", { class: "kilder" }), caseRad = el("div", { class: "grafvalg" }), inndata = el("div");
+  const felt = (n, k, min, max, st, h) => H().felt(el, s, () => { aktivCase = null; tegn(); }, n, k, min, max, st, h);
+  const lagFelt = () => inndata.replaceChildren(felt("Kjøpesum i dag", "kjop", 0, 5000000, 10000), felt("Økte innbetalinger per år", "inn", 0, 2000000, 10000), felt("Økte utbetalinger per år", "ut", 0, 1500000, 5000), felt("Levetid (år)", "aar", 1, 40, 1), felt("Utrangeringsverdi siste år", "rest", 0, 1000000, 10000), felt("Kapitalbinding i omløpsmidler", "binding", 0, 500000, 5000), felt("Avkastningskrav (%)", "krav", 0, 30, 0.5), felt("Krav til tilbakebetalingstid (år)", "kravTB", 1, 15, 0.5));
+  const lagKs = (o) => { const T = Math.round(o.aar); const ks = [-o.kjop - o.binding]; for (let t = 1; t <= T; t++) ks.push(o.inn - o.ut + (t === T ? o.rest + o.binding : 0)); return ks; };
+  const FIN = H().fin; const med = (endring) => Object.assign({}, s, endring);
+  const utslagFelt = H().felt(el, s, () => figurer.oppdater(), "Hvor mye endres hver forutsetning? (±%)", "utslag", 5, 50, 5);
+
+  const figurer = H().grafvalg(el, [["ks", "Kontantstrøm"], ["akk", "Når er pengene tilbake?"], ["kake", "Kakediagram"], ["profil", "Nåverdiprofil"], ["folsom", "Følsomhet"]], (id) => {
+    const ks = lagKs(s), k = s.krav / 100, T = ks.length - 1, NV = FIN.nv(ks, k), ir = FIN.ir(ks);
+    if (id === "ks") {
+      const mange = T > 10; const steg = T > 24 ? 5 : 1;
+      const utvalg = ks.map((c, t) => ({ c, t })).filter(o => !mange || steg === 1 || o.t === 0 || o.t === T || o.t % steg === 0);
+      return el("div", null, el("div", { class: "kilder" }, "Kontantstrømmen år for år. Farget søyle er beløpet slik det står i tabellen, grå søyle er det samme beløpet regnet om til dagens kroner." + (steg > 1 ? " Figuren viser hvert femte år." : "")),
+        H().soyler(utvalg.map(o => ({ navn: "År " + o.t, verdier: [{ navn: "Kontantstrøm", verdi: o.c, farge: o.c < 0 ? "var(--rod)" : "var(--gronn)" }].concat(o.t ? [{ navn: "Nåverdi", verdi: o.c / Math.pow(1 + k, o.t), farge: "var(--serie3)" }] : []) })), { grupper: true, H: 300, verdier: utvalg.length <= 6 }));
+    }
+    if (id === "akk") {
+      let a = 0, b = 0; const ud = [], di = []; ks.forEach((c, t) => { a += c; b += c / Math.pow(1 + k, t); ud.push({ x: t, y: a }); di.push({ x: t, y: b }); });
+      const tb = FIN.tb(ks), tbD = FIN.tb(ks, k);
+      return el("div", null, el("div", { class: "kilder" }, "Summen av kontantstrømmen fra år 0. Der linja krysser null, er pengene tilbake. Den blå linja teller kronene som de er (tilbakebetalingsmetoden, 10.1). Den oransje teller dem i dagens kroner og ender på nåverdien (10.2)."),
+        H().linjegraf([{ navn: "Uten diskontering", farge: "var(--serie1)", punkter: ud }, { navn: "Diskontert, ender på nåverdien", farge: "var(--serie2)", punkter: di }], { xNavn: "År", yTip: f.kr, H: 300, xsteg: Math.max(1, Math.round(T / 10)), vlinjer: tb !== null ? [{ x: tb, tekst: `Tilbake etter ${tb.toLocaleString("nb-NO", { maximumFractionDigits: 2 })} år` }] : [], markorer: [{ x: T, y: NV, tekst: `Nåverdi ${f.kr(NV)}` }] }),
+        el("p", { class: "kalk-forklar" }, tbD === null ? "Regnet i dagens kroner kommer pengene aldri tilbake innenfor levetiden. Da er nåverdien negativ." : `Regnet i dagens kroner tar det ${tbD.toLocaleString("nb-NO", { maximumFractionDigits: 2 })} år. Det er alltid lenger enn den vanlige tilbakebetalingstiden. Boka bruker tallet uten diskontering (10.1).`));
+    }
+    if (id === "kake") {
+      const nvInn = ks.slice(1).map((c, i) => c / Math.pow(1 + k, i + 1)); const sumInn = nvInn.reduce((x, y) => x + y, 0), I0 = -ks[0];
+      let deler;
+      if (T <= 6) deler = nvInn.map((v, i) => ({ navn: "År " + (i + 1), verdi: v }));
+      else { const n = 4, bredde = Math.ceil(T / n); deler = []; for (let g = 0; g < n; g++) { const fra = g * bredde + 1, til = Math.min(T, (g + 1) * bredde); if (fra > T) break; deler.push({ navn: `År ${fra}–${til}`, verdi: nvInn.slice(fra - 1, til).reduce((x, y) => x + y, 0) }); } }
+      const bruk = NV >= 0 ? [{ navn: "Betaler investeringen", verdi: I0, farge: "var(--serie3)" }, { navn: "Nåverdi: det som blir til overs", verdi: NV, farge: "var(--gronn)" }] : [{ navn: "Dekket av innbetalingene", verdi: sumInn, farge: "var(--serie3)" }, { navn: "Mangler: negativ nåverdi", verdi: -NV, farge: "var(--rod)" }];
+      return el("div", null,
+        el("div", { class: "kilder" }, "Hvor kommer verdien fra? Innbetalingsoverskuddene regnet om til dagens kroner, fordelt på når de kommer. De tidlige årene veier tyngst."), H().kake(deler, { fmt: f.kr, H: 220, midt: ["Verdt i dag", H().midtKr(sumInn)] }),
+        el("div", { class: "kilder", style: "margin-top:10px" }, NV >= 0 ? "Hva går verdien til? Først betales investeringen. Resten er nåverdien." : "Innbetalingene er verdt mindre i dag enn investeringen koster. Det røde feltet er det som mangler."), H().kake(bruk, { fmt: f.kr, H: 190, midt: NV >= 0 ? ["Verdt i dag", H().midtKr(sumInn)] : ["Investeringen", H().midtKr(I0)] }));
+    }
+    if (id === "profil") {
+      const maks = Math.max(30, Math.ceil(((ir || 0) * 100 + 6) / 5) * 5); const pk = []; for (let p = 0; p <= maks; p += maks > 40 ? 2 : 1) pk.push({ x: p, y: FIN.nv(ks, p / 100) });
+      return el("div", null, el("div", { class: "kilder" }, "Nåverdien ved ulike avkastningskrav (nåverdiprofilen). Der kurven krysser null, ligger internrenten. Grønt felt: krav som gir lønnsom investering."),
+        H().linjegraf([{ navn: "Nåverdi", farge: "var(--serie1)", punkter: pk, fyll: true }], { xNavn: "Avkastningskrav (%)", xsteg: 5, yTip: f.kr, H: 300, markorer: [{ x: s.krav, y: NV, tekst: `Krav ${s.krav.toLocaleString("nb-NO")} %: ${f.kr(NV)}` }], vlinjer: ir !== null && ir * 100 <= maks ? [{ x: ir * 100, tekst: `Internrente ${H().pst2(ir * 100)}` }] : [], omraade: ir !== null ? [{ x1: 0, x2: Math.min(maks, ir * 100), farge: "var(--gronn)" }, { x1: Math.min(maks, ir * 100), x2: maks, farge: "var(--rod)" }] : [] }));
+    }
+    const u = s.utslag / 100, nvAv = (o) => FIN.nv(lagKs(o), o.krav / 100);
+    const rader = [
+      { navn: "Innbetalinger", lav: nvAv(med({ inn: s.inn * (1 - u) })), hoy: nvAv(med({ inn: s.inn * (1 + u) })), lavTekst: `−${s.utslag} %`, hoyTekst: `+${s.utslag} %` },
+      { navn: "Kjøpesum", lav: nvAv(med({ kjop: s.kjop * (1 + u) })), hoy: nvAv(med({ kjop: s.kjop * (1 - u) })), lavTekst: `+${s.utslag} %`, hoyTekst: `−${s.utslag} %` },
+      { navn: "Avkastningskrav", lav: nvAv(med({ krav: s.krav * (1 + u) })), hoy: nvAv(med({ krav: s.krav * (1 - u) })), lavTekst: f.pst(s.krav * (1 + u)), hoyTekst: f.pst(s.krav * (1 - u)) }
+    ];
+    if (s.ut > 0) rader.push({ navn: "Utbetalinger", lav: nvAv(med({ ut: s.ut * (1 + u) })), hoy: nvAv(med({ ut: s.ut * (1 - u) })), lavTekst: `+${s.utslag} %`, hoyTekst: `−${s.utslag} %` });
+    if (T > 1) rader.push({ navn: "Levetid", lav: nvAv(med({ aar: T - 1 })), hoy: nvAv(med({ aar: T + 1 })), lavTekst: `${T - 1} år`, hoyTekst: `${T + 1} år` });
+    const nullInn = FIN.null((v) => nvAv(med({ inn: v })), 0, s.inn * 5 + 1), nullKjop = FIN.null((v) => nvAv(med({ kjop: v })), 0, s.kjop * 10 + 1);
+    return el("div", null, el("div", { class: "kilder" }, "Hva skjer med nåverdien når én forutsetning endres og resten står stille? Lengst stolpe øverst: den forutsetningen betyr mest for svaret. Følsomhetsanalysen er et tillegg til boka, som i 10.4 minner om at alle tallene er anslag."),
+      H().tornado(rader, NV, { fmt: f.kr, basisTekst: "Nåverdi nå: " + f.kr(NV) }), el("div", { class: "inndata", style: "max-width:320px" }, utslagFelt),
+      el("p", { class: "kalk-forklar" }, (nullInn !== null ? `Nåverdien blir null hvis innbetalingene er ${f.kr(nullInn)} i året (${f.pst((nullInn / (s.inn || 1) - 1) * 100)} fra i dag)` : "Innbetalingene alene kan ikke snu svaret") + (nullKjop !== null ? `, eller hvis kjøpesummen er ${f.kr(nullKjop)}.` : ".") + (ir !== null ? ` Kravet som gir null, er internrenten: ${H().pst2(ir * 100)}.` : "")));
+  });
+
+  const wrap = el("div", null, el("div", { class: "kort" }, el("h2", null, "Investeringskalkulator: lønner det seg?"),
+    el("p", { class: "kilder" }, "Velg et eksempel eller legg inn egne tall. Legg inn bruttotallene, hvor mye mer som kommer inn og hvor mye mer som går ut hvert år. Kalkulatoren regner ut nettoen (innbetalingsoverskuddet) som brukes i kontantstrømmen. Kontantstrøm, ikke resultat: avskrivninger er ikke med. Tilbakebetalingstid, nåverdi og internrente som i Økonomistyring for LØM-emnet, kap. 10."),
+    caseRad, caseTekst,
+    el("div", { class: "kalk" }, el("div", { class: "inndata" }, inndata,
+      el("div", { class: "resultat" }, r("netto", "Innbetalingsoverskudd per år (netto)"), r("nv", "Nåverdi"), r("ir", "Internrente"), r("tb", "Tilbakebetalingstid"), r("dom", "Konklusjon"))),
+      el("div", null, figurer, konkl))),
+    el("div", { class: "kort" }, el("h3", null, "Kontantstrøm år for år"), tabBoks));
+  const velgCase = (c) => { Object.assign(s, c.s); aktivCase = c.id; lagFelt(); tegn(); };
+  function tegn() {
+    caseRad.replaceChildren(...CASER.map(c => el("button", { class: c.id === aktivCase ? "aktiv" : "", onclick: () => velgCase(c) }, c.navn)));
+    const valgt = CASER.find(c => c.id === aktivCase); caseTekst.textContent = valgt ? valgt.tekst : "Egne tall. Trykk på et eksempel over for å hente tallene tilbake.";
     res.netto.firstChild.textContent = f.kr(s.inn - s.ut); res.netto.className = s.inn - s.ut >= 0 ? "pos" : "neg"; res.netto.title = `${f.kr(s.inn)} inn − ${f.kr(s.ut)} ut = ${f.kr(s.inn - s.ut)}`;
-    const ks = [-s.kjop - s.binding]; for (let t = 1; t <= s.aar; t++) ks.push(s.inn - s.ut + (t === s.aar ? s.rest + s.binding : 0));
-    const nv = (r) => ks.reduce((a, c, t) => a + c / Math.pow(1 + r, t), 0);
-    const NV = nv(s.krav / 100);
-    let lo = -0.99, hi = 5, ir = null; if (nv(lo) * nv(hi) < 0) { for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (nv(lo) * nv(mid) <= 0) hi = mid; else lo = mid; } ir = (lo + hi) / 2; }
-    let akk = ks[0], tb = null; for (let t = 1; t < ks.length; t++) { if (akk + ks[t] >= 0 && tb === null) { tb = t - 1 + (-akk / ks[t]); } akk += ks[t]; }
+    const ks = lagKs(s), k = s.krav / 100, NV = FIN.nv(ks, k), ir = FIN.ir(ks), tb = FIN.tb(ks);
     res.nv.firstChild.textContent = f.kr(NV); res.nv.className = NV >= 0 ? "pos" : "neg";
-    res.ir.firstChild.textContent = ir === null ? "–" : f.pst(ir * 100); res.ir.className = ir !== null && ir * 100 >= s.krav ? "pos" : "neg";
+    res.ir.firstChild.textContent = ir === null ? "–" : H().pst2(ir * 100); res.ir.className = ir !== null && ir * 100 >= s.krav ? "pos" : "neg";
     res.tb.firstChild.textContent = tb === null ? "Aldri" : tb.toLocaleString("nb-NO", { maximumFractionDigits: 2 }) + " år"; res.tb.className = tb !== null && tb <= s.kravTB ? "pos" : "neg";
     const ok = NV >= 0; res.dom.firstChild.textContent = ok ? "Lønnsom" : "Ikke lønnsom"; res.dom.className = ok ? "pos" : "neg";
-    const pk = []; for (let r = 0; r <= 30; r += 2) pk.push({ x: r, y: nv(r / 100) });
-    graf.replaceChildren(el("div", { class: "kilder" }, "Nåverdi ved ulike avkastningskrav (nåverdiprofil):"), H().linjegraf([{ navn: "Nåverdi", farge: "var(--serie1)", punkter: pk }], { xNavn: "Avkastningskrav (%)", xsteg: 5, yTip: f.kr, markorer: [{ x: s.krav, y: NV, tekst: `Krav ${s.krav} %: ${f.kr(NV)}` }], vlinjer: ir !== null && ir * 100 <= 30 ? [{ x: ir * 100, tekst: `Internrente ${f.pst(ir * 100)}` }] : [] }));
-    konkl.replaceChildren(el("div", { class: "tips" }, `Innbetalingsoverskuddet er ${f.kr(s.inn)} − ${f.kr(s.ut)} = ${f.kr(s.inn - s.ut)} per år — det er dette nettotallet som står i kontantstrømmen, ikke bruttobeløpene. Der kurven krysser null, ligger internrenten. Er avkastningskravet høyere enn internrenten, blir nåverdien negativ. Tilbakebetalingsmetoden ser ikke hva som skjer etter at investeringen er spilt inn — derfor er nåverdien hovedmetoden.`));
-    let a = 0; tabBoks.replaceChildren(H().tab(el, [{ navn: "År", nokkel: "t" }, { navn: "Kontantstrøm", nokkel: "ks", num: true, fmt: f.kr }, { navn: "Diskonteringsfaktor", nokkel: "df", num: true, fmt: (v) => v.toFixed(4) }, { navn: "Nåverdi", nokkel: "nv", num: true, fmt: f.kr }, { navn: "Akkumulert (udiskontert)", nokkel: "akk", num: true, fmt: (v) => el("span", { style: `color:${v < 0 ? "var(--rod)" : "var(--gronn)"}` }, f.kr(v)) }], ks.map((c, t) => { a += c; return { t, ks: c, df: 1 / Math.pow(1 + s.krav / 100, t), nv: c / Math.pow(1 + s.krav / 100, t), akk: a }; }), { sorterbar: false }));
+    figurer.oppdater();
+    const uenig = tb !== null && (tb <= s.kravTB) !== ok;
+    konkl.replaceChildren(el("div", { class: "tips" }, `Innbetalingsoverskuddet er ${f.kr(s.inn)} − ${f.kr(s.ut)} = ${f.kr(s.inn - s.ut)} per år. Det er dette nettotallet som står i kontantstrømmen. ` + (uenig ? `Metodene er uenige: tilbakebetalingstiden er ${tb <= s.kravTB ? "innenfor" : "over"} grensen på ${s.kravTB.toLocaleString("nb-NO")} år, men nåverdien er ${ok ? "positiv" : "negativ"}. Tilbakebetalingsmetoden ser ikke hva som skjer etter at pengene er tilbake, og den ser bort fra tidsverdien (10.1). Nåverdien avgjør lønnsomheten (10.2).` : "Tilbakebetalingsmetoden ser ikke hva som skjer etter at pengene er tilbake. Derfor er nåverdien hovedmetoden.")));
+    let a = 0; tabBoks.replaceChildren(H().tab(el, [{ navn: "År", nokkel: "t" }, { navn: "Kontantstrøm", nokkel: "ks", num: true, fmt: f.kr }, { navn: "Diskonteringsfaktor", nokkel: "df", num: true, fmt: (v) => v.toFixed(4) }, { navn: "Nåverdi", nokkel: "nv", num: true, fmt: f.kr }, { navn: "Akkumulert (udiskontert)", nokkel: "akk", num: true, fmt: (v) => el("span", { style: `color:${v < 0 ? "var(--rod)" : "var(--gronn)"}` }, f.kr(v)) }], ks.map((c, t) => { a += c; return { t, ks: c, df: 1 / Math.pow(1 + k, t), nv: c / Math.pow(1 + k, t), akk: a }; }), { sorterbar: false }));
+  }
+  lagFelt(); tegn(); return wrap;
+};
+
+/* ---------- Kraftverk: fra kilowattimer til nåverdi (Økonomistyring for LØM-emnet, kap. 10, brukt på Prosjekt Kraftverk) ---------- */
+LOM.kalkulatorer.kraftverk = function (el, f) {
+  const s = { gwh: 2.6, pris: 50, drift: 300000, inv: 9000000, aar: 40, rest: 0, krav: 6, kravTB: 15, utslag: 20 };
+  const felt = (n, k, min, max, st, h) => H().felt(el, s, tegn, n, k, min, max, st, h);
+  const res = {}; const r = (k, t) => { res[k] = el("div", null, el("b", null, "–"), el("small", null, t)); return res[k]; };
+  const konkl = el("div"); const FIN = H().fin; const med = (e) => Object.assign({}, s, e);
+  const inn = (o) => o.gwh * 1e6 * o.pris / 100;
+  const lagKs = (o) => { const T = Math.round(o.aar); const ks = [-o.inv]; for (let t = 1; t <= T; t++) ks.push(inn(o) - o.drift + (t === T ? o.rest : 0)); return ks; };
+  const nvAv = (o) => FIN.nv(lagKs(o), o.krav / 100);
+  const ore = (v) => v.toLocaleString("nb-NO", { maximumFractionDigits: 1 }) + " øre";
+  const utslagFelt = H().felt(el, s, () => figurer.oppdater(), "Hvor mye endres hver forutsetning? (±%)", "utslag", 5, 50, 5);
+  const figurer = H().grafvalg(el, [["kake", "Hvor blir kraftkrona av?"], ["akk", "Når er pengene tilbake?"], ["folsom", "Følsomhet"], ["pris", "Kraftprisen"], ["kart", "Pris og investering"]], (id) => {
+    const ks = lagKs(s), k = s.krav / 100, T = ks.length - 1, NV = FIN.nv(ks, k);
+    if (id === "kake") {
+      let fak = 0; for (let t = 1; t <= T; t++) fak += 1 / Math.pow(1 + k, t);
+      const nvInn = inn(s) * fak + s.rest / Math.pow(1 + k, T), nvDrift = s.drift * fak;
+      const deler = NV >= 0 ? [{ navn: "Investeringen", verdi: s.inv, farge: "var(--serie1)" }, { navn: "Drift og vedlikehold", verdi: nvDrift, farge: "var(--serie2)" }, { navn: "Nåverdi: til overs", verdi: NV, farge: "var(--gronn)" }]
+        : [{ navn: "Drift og vedlikehold", verdi: nvDrift, farge: "var(--serie2)" }, { navn: "Dekker av investeringen", verdi: Math.max(0, nvInn - nvDrift), farge: "var(--serie1)" }, { navn: "Mangler: negativ nåverdi", verdi: -NV, farge: "var(--rod)" }];
+      return el("div", null, el("div", { class: "kilder" }, NV >= 0 ? `Alle kraftinntektene over ${T} år, regnet om til dagens kroner, og hva de går til.` : `Kraftinntektene over ${T} år er verdt mindre i dag enn investeringen og driften koster. Det røde feltet er det som mangler.`),
+        H().kake(deler, { fmt: f.kr, H: 250, midt: NV >= 0 ? ["Inntekter i dag", H().midtKr(nvInn)] : ["Koster i dag", H().midtKr(s.inv + nvDrift)] }));
+    }
+    if (id === "akk") {
+      let a = 0, b = 0; const ud = [], di = []; ks.forEach((c, t) => { a += c; b += c / Math.pow(1 + k, t); ud.push({ x: t, y: a }); di.push({ x: t, y: b }); }); const tb = FIN.tb(ks);
+      return el("div", null, el("div", { class: "kilder" }, "Summen av kontantstrømmen fra år 0. Den blå linja teller kronene som de er (tilbakebetalingsmetoden, 10.1). Den oransje teller dem i dagens kroner og ender på nåverdien (10.2)."),
+        H().linjegraf([{ navn: "Uten diskontering", farge: "var(--serie1)", punkter: ud }, { navn: "Diskontert, ender på nåverdien", farge: "var(--serie2)", punkter: di }], { xNavn: "År", yTip: f.kr, H: 300, xsteg: Math.max(1, Math.round(T / 10)), vlinjer: tb !== null ? [{ x: tb, tekst: `Tilbake etter ${tb.toLocaleString("nb-NO", { maximumFractionDigits: 1 })} år` }] : [], markorer: [{ x: T, y: NV, tekst: `Nåverdi ${H().kort(NV)}` }] }));
+    }
+    if (id === "folsom") {
+      const u = s.utslag / 100;
+      const rader = [
+        { navn: "Kraftpris", lav: nvAv(med({ pris: s.pris * (1 - u) })), hoy: nvAv(med({ pris: s.pris * (1 + u) })), lavTekst: ore(s.pris * (1 - u)), hoyTekst: ore(s.pris * (1 + u)) },
+        { navn: "Årsproduksjon", lav: nvAv(med({ gwh: s.gwh * (1 - u) })), hoy: nvAv(med({ gwh: s.gwh * (1 + u) })), lavTekst: `−${s.utslag} %`, hoyTekst: `+${s.utslag} %` },
+        { navn: "Investering", lav: nvAv(med({ inv: s.inv * (1 + u) })), hoy: nvAv(med({ inv: s.inv * (1 - u) })), lavTekst: `+${s.utslag} %`, hoyTekst: `−${s.utslag} %` },
+        { navn: "Drift og vedlikehold", lav: nvAv(med({ drift: s.drift * (1 + u) })), hoy: nvAv(med({ drift: s.drift * (1 - u) })), lavTekst: `+${s.utslag} %`, hoyTekst: `−${s.utslag} %` },
+        { navn: "Avkastningskrav", lav: nvAv(med({ krav: s.krav * (1 + u) })), hoy: nvAv(med({ krav: s.krav * (1 - u) })), lavTekst: f.pst(s.krav * (1 + u)), hoyTekst: f.pst(s.krav * (1 - u)) }
+      ];
+      return el("div", null, el("div", { class: "kilder" }, "Én forutsetning endres om gangen, resten står stille. Lengst stolpe øverst: det tallet må dere være sikrest på, og det må ha best kilde i rapporten."),
+        H().tornado(rader, NV, { fmt: H().kort, basisTekst: "Nåverdi nå: " + H().kort(NV) }), el("div", { class: "inndata", style: "max-width:320px" }, utslagFelt));
+    }
+    if (id === "pris") {
+      const nullPris = FIN.null((v) => nvAv(med({ pris: v })), 0, 1000); const maks = Math.max(100, Math.ceil(s.pris * 1.6 / 10) * 10); const pk = []; for (let p = 0; p <= maks; p += maks / 20) pk.push({ x: p, y: nvAv(med({ pris: p })) });
+      return el("div", null, el("div", { class: "kilder" }, "Nåverdien ved ulike kraftpriser, med alt annet likt. Der linja krysser null, ligger den laveste kraftprisen prosjektet tåler."),
+        H().linjegraf([{ navn: "Nåverdi", farge: "var(--serie1)", punkter: pk, fyll: true }], { xNavn: "Kraftpris (øre per kWh)", yTip: f.kr, H: 300, xsteg: maks / 10, xFormat: (x) => Math.round(x), markorer: [{ x: s.pris, y: NV, tekst: `${ore(s.pris)}: ${H().kort(NV)}` }], vlinjer: nullPris !== null && nullPris <= maks ? [{ x: nullPris, tekst: `Null ved ${ore(nullPris)}` }] : [], omraade: nullPris !== null ? [{ x1: 0, x2: Math.min(maks, nullPris), farge: "var(--rod)" }, { x1: Math.min(maks, nullPris), x2: maks, farge: "var(--gronn)" }] : [] }));
+    }
+    const pstTrinn = [-30, -15, 0, 15, 30];
+    return el("div", null, el("div", { class: "kilder" }, "Nåverdien når både kraftprisen og investeringen endres. Grønn rute er lønnsom, rød er ulønnsom. Ruten med ramme er tallene dere har lagt inn."),
+      el("div", { class: "tab-wrap" }, el("table", { class: "tab varmekart" },
+        el("thead", null, el("tr", null, el("th", null, "Investering ↓ · Kraftpris →"), pstTrinn.map(p => el("th", null, ore(s.pris * (1 + p / 100)))))),
+        el("tbody", null, pstTrinn.map(pi => el("tr", null, el("th", null, H().kort(s.inv * (1 + pi / 100)) + (pi ? ` (${pi > 0 ? "+" : "−"}${Math.abs(pi)} %)` : "")), pstTrinn.map(pp => { const v = nvAv(med({ inv: s.inv * (1 + pi / 100), pris: s.pris * (1 + pp / 100) })); return el("td", { class: (v >= 0 ? "pos" : "neg") + (pi === 0 && pp === 0 ? " her" : "") }, H().kort(v)); })))))));
+  });
+  const wrap = el("div", { class: "kort" }, el("h2", null, "Kraftverk: fra kilowattimer til nåverdi"),
+    el("p", { class: "kilder" }, "Til Prosjekt Kraftverk. Et kraftverk tjener penger på kilowattimer: årsproduksjon ganger kraftpris er innbetalingene. Tallene som står her fra start, er et oppdiktet eksempel og ikke Vasslia. Legg inn egne tall med kilde: årsproduksjonen fra egen dimensjonering, byggekostnaden fra NVE-nøkkeltall framskrevet til 2027, og kravet fra byggherren. Kalkulatoren regner med like beløp hvert år og uten prisstigning, som i Økonomistyring for LØM-emnet, kap. 10. Bruk den til å kontrollere arbeidsboka og til å se hvilke tall som betyr mest. Kontantstrømmen år for år skal dere vise selv i rapporten."),
+    el("div", { class: "kalk" }, el("div", { class: "inndata" },
+      felt("Årsproduksjon (GWh)", "gwh", 0.1, 30, 0.1, "1 GWh = 1 000 000 kWh"), felt("Kraftpris (øre per kWh)", "pris", 5, 200, 1), felt("Drift og vedlikehold per år (kr)", "drift", 0, 5000000, 10000), felt("Investeringsutgift i år 0 (kr)", "inv", 500000, 150000000, 100000), felt("Analyseperiode (år)", "aar", 5, 60, 1), felt("Restverdi siste år (kr)", "rest", 0, 50000000, 100000), felt("Avkastningskrav (%)", "krav", 0, 15, 0.25), felt("Byggherrens grense for tilbakebetalingstid (år)", "kravTB", 1, 40, 1),
+      el("div", { class: "resultat" }, r("inn", "Innbetalinger per år"), r("netto", "Innbetalingsoverskudd per år"), r("tb", "Tilbakebetalingstid"), r("nv", "Nåverdi"), r("ir", "Internrente"), r("nullpris", "Kraftpris som gir nåverdi null"), r("perkwh", "Investering per kWh årsproduksjon"), r("dom", "Konklusjon"))),
+      el("div", null, figurer, konkl)));
+  function tegn() {
+    const ks = lagKs(s), k = s.krav / 100, NV = FIN.nv(ks, k), ir = FIN.ir(ks), tb = FIN.tb(ks), nullPris = FIN.null((v) => nvAv(med({ pris: v })), 0, 1000), netto = inn(s) - s.drift;
+    res.inn.firstChild.textContent = f.kr(inn(s)); res.inn.title = `${(s.gwh * 1e6).toLocaleString("nb-NO")} kWh × ${ore(s.pris)} = ${f.kr(inn(s))}`;
+    res.netto.firstChild.textContent = f.kr(netto); res.netto.className = netto >= 0 ? "pos" : "neg";
+    res.tb.firstChild.textContent = tb === null ? "Aldri" : tb.toLocaleString("nb-NO", { maximumFractionDigits: 1 }) + " år"; res.tb.className = tb !== null && tb <= s.kravTB ? "pos" : "neg";
+    res.nv.firstChild.textContent = f.kr(NV); res.nv.className = NV >= 0 ? "pos" : "neg";
+    res.ir.firstChild.textContent = ir === null ? "–" : H().pst2(ir * 100); res.ir.className = ir !== null && ir * 100 >= s.krav ? "pos" : "neg";
+    res.nullpris.firstChild.textContent = nullPris === null ? "–" : ore(nullPris) + " per kWh";
+    res.perkwh.firstChild.textContent = (s.inv / (s.gwh * 1e6)).toLocaleString("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " kr";
+    const ok = NV >= 0; res.dom.firstChild.textContent = ok ? "Lønnsom" : "Ikke lønnsom"; res.dom.className = ok ? "pos" : "neg";
+    figurer.oppdater();
+    konkl.replaceChildren(el("div", { class: "tips" }, `Innbetalingene er ${(s.gwh * 1e6).toLocaleString("nb-NO")} kWh × ${ore(s.pris)} = ${f.kr(inn(s))} i året. Minus drift og vedlikehold gir et innbetalingsoverskudd på ${f.kr(netto)}. ` + (nullPris !== null ? `Kraftprisen kan falle til ${ore(nullPris)} før nåverdien blir null. ` : "") + "Pass på enhetene: øre og kroner, kWh og GWh. Skriv i rapporten hvilket år prisene gjelder, og om analysen er før eller etter skatt."));
   }
   tegn(); return wrap;
 };
@@ -63934,7 +64284,7 @@ LOM.pwa = (function () {
       I.grunn.map((g, i) => el("div", { class: "g-kort", id: `g-${id}-${i + 1}` },
         el("h3", null, el("span", { class: "g-nr" }, String(i + 1)), g.overskrift),
         personLinjer(id, i + 1),
-        rad("Hva", g.hva), rad("Hvem", g.hvem), rad("Hvorfor", g.hvorfor), rad(g.etikett || I.grunnEtikett || "Hos Nordlys", (RK[g.overskrift] && RK[g.overskrift].eksempelNy) || g.eksempel, "g-eks"), regnBlokk(RK[g.overskrift]), personPaneler(id, i + 1), rad("Husk", g.husk, "g-husk"))));
+        rad("Hva", g.hva), rad("Hvem", g.hvem), rad("Hvorfor", g.hvorfor), rad(g.etikett || I.grunnEtikett || "Hos Nordlys", (RK[g.overskrift] && RK[g.overskrift].eksempelNy) || g.eksempel, "g-eks"), figur(g.figur), regnBlokk(RK[g.overskrift]), personPaneler(id, i + 1), rad("Husk", g.husk, "g-husk"))));
   }
 
   /* Personene og modellene bak teoriene (kilde/innhold/00_teoretikere.js). Glenn 27.10.2026:
@@ -64056,11 +64406,17 @@ LOM.pwa = (function () {
     return "Les alle fire alternativene før du velger: to av dem er typiske misforståelser. Sjekk begrepstabellen i Les-fanen.";
   }
   /* Liten figur til et spørsmål: figur: {type:"soyler", data:[{navn, verdi}], enhet?} eller {type:"kontantstrom", ks:[-480000, 170000, …], tekst?} */
+  /* 2.36.0: også {type:"kake", data:[{navn, verdi}], midt?:[linje1, linje2]}, {type:"akkumulert", ks:[…], krav?} og {type:"profil", ks:[…], krav:[10, 16], maks?}. Brukes også på grunnkort (g.figur) og regneoppgaver (q.figur). */
   function figur(fg) {
     if (!fg || !LOM.h) return null;
     try {
       if (fg.type === "soyler") return el("div", { class: "figur" }, LOM.h.soyler(fg.data, { H: 200, yFormat: fg.enhet === "%" ? (v) => Math.round(v) + " %" : undefined }), fg.tekst ? el("small", null, fg.tekst) : null);
       if (fg.type === "kontantstrom") return el("div", { class: "figur" }, LOM.h.soyler(fg.ks.map((v, t) => ({ navn: "År " + t, verdi: v, farge: v < 0 ? "var(--rod)" : "var(--gronn)" })), { H: 180 }), el("small", null, fg.tekst || "Kontantstrømmen år for år: minus er penger ut, pluss er penger inn."));
+      if (fg.type === "kake") return el("div", { class: "figur" }, LOM.h.kake(fg.data, { H: fg.H || 200, fmt: fg.enhet === "%" ? (v) => v.toLocaleString("nb-NO") + " %" : F.kr, midt: fg.midt }), fg.tekst ? el("small", null, fg.tekst) : null);
+      if (fg.type === "akkumulert") { let a = 0, b = 0; const k = (fg.krav || 0) / 100; const ud = [], di = []; fg.ks.forEach((c, t) => { a += c; b += c / Math.pow(1 + k, t); ud.push({ x: t, y: a }); di.push({ x: t, y: b }); }); const tb = LOM.h.fin.tb(fg.ks);
+        return el("div", { class: "figur" }, LOM.h.linjegraf([{ navn: "Uten diskontering", farge: "var(--serie1)", punkter: ud }].concat(fg.krav ? [{ navn: `Diskontert med ${fg.krav} %`, farge: "var(--serie2)", punkter: di }] : []), { xNavn: "År", yTip: F.kr, H: 240, xsteg: Math.max(1, Math.round((fg.ks.length - 1) / 10)), vlinjer: tb !== null ? [{ x: tb, tekst: `Tilbake etter ${tb.toLocaleString("nb-NO", { maximumFractionDigits: 2 })} år` }] : [] }), el("small", null, fg.tekst || "Summen av kontantstrømmen fra år 0. Der linja krysser null, er pengene tilbake.")); }
+      if (fg.type === "profil") { const ir = LOM.h.fin.ir(fg.ks); const maks = fg.maks || 30; const pk = []; for (let p = 0; p <= maks; p++) pk.push({ x: p, y: LOM.h.fin.nv(fg.ks, p / 100) });
+        return el("div", { class: "figur" }, LOM.h.linjegraf([{ navn: "Nåverdi", farge: "var(--serie1)", punkter: pk, fyll: true }], { xNavn: "Avkastningskrav (%)", xsteg: 5, yTip: F.kr, H: 240, markorer: (fg.krav || []).map(p => ({ x: p, y: LOM.h.fin.nv(fg.ks, p / 100), tekst: `${p} %: ${F.kr(LOM.h.fin.nv(fg.ks, p / 100))}` })), vlinjer: fg.visIr !== false && ir !== null && ir * 100 <= maks ? [{ x: ir * 100, tekst: `Internrente ${F.pst(ir * 100)}` }] : [] }), el("small", null, fg.tekst || "Nåverdien ved ulike avkastningskrav. Der kurven krysser null, ligger internrenten.")); }
     } catch (e) { return null; }
     return null;
   }
@@ -64114,7 +64470,7 @@ LOM.pwa = (function () {
         const sjekk = () => { okt.r["s" + i] = true; const v = parseFloat(inn.value.replace(/\s/g, "").replace(",", ".")); if (isNaN(v)) { feed.className = "tilbake feil"; feed.textContent = "Skriv inn et tall."; return; } const ok = Math.abs(v - q.svar) <= (q.toleranse || 0) + 1e-9; feed.className = "tilbake " + (ok ? "riktig" : "feil"); feed.textContent = (ok ? "Riktig. " : "Ikke riktig. ") + q.losning; if (ok && !(l.regne || {})[i]) SP.hendelse("regne", { ok }); (l.regne = l.regne || {})[i] = ok; lagre(); };
         inn.addEventListener("keydown", (e) => e.key === "Enter" && sjekk());
         if (okt.r[i]) { inn.value = okt.r[i]; if (okt.r["s" + i]) setTimeout(sjekk, 0); }
-        return el("div", { class: "sporsmal" }, el("div", { class: "nr" }, "Oppgave " + (i + 1)), el("div", { class: "tekst" }, q.sp), el("div", { class: "inn" }, inn, el("span", { class: "enhet" }, q.enhet), el("button", { class: "knapp", onclick: sjekk }, "Sjekk")), lager.laerer ? el("div", { class: "tilbake fasit" }, "Fasit: " + q.svar + " " + q.enhet + ". " + q.losning) : null, feed); })) : null;
+        return el("div", { class: "sporsmal" }, el("div", { class: "nr" }, "Oppgave " + (i + 1)), el("div", { class: "tekst" }, q.sp), figur(q.figur), el("div", { class: "inn" }, inn, el("span", { class: "enhet" }, q.enhet), el("button", { class: "knapp", onclick: sjekk }, "Sjekk")), lager.laerer ? el("div", { class: "tilbake fasit" }, "Fasit: " + q.svar + " " + q.enhet + ". " + q.losning) : null, feed); })) : null;
 
     const genBoks = el("div"); let genR = 0, genN = 0; const genPoeng = el("span", { class: "poeng" }, "0 / 0");
     const nyeGen = () => { const qs = LOM.generator.lag(id, 5); genBoks.replaceChildren(...qs.map((q, i) => flervalgKort(q, i, (ok) => { genN++; if (ok) genR++; genPoeng.textContent = `${genR} / ${genN}`; }))); };
