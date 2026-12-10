@@ -1263,6 +1263,70 @@ table.tab.at-scen th{text-transform:none;letter-spacing:0;font-size:.78rem;hyphe
 .kalk-forklar{font-size:.9rem;color:var(--tekst2);margin:8px 0 0}
 .g-kort .figur{margin:8px 0}
 
+/* ---------- Korte økter og «Start her» (2.40.0), se motor/kortokt.js ---------- */
+.ko-topp{margin:4px 0 16px}
+.ko-topp h1{font-size:1.6rem;margin:8px 0}
+.ko-topp p{color:var(--tekst2);max-width:65ch;margin:0 0 8px}
+.ko-fremdrift{display:flex;align-items:center;gap:12px;font-size:.86rem;color:var(--tekst2)}
+.ko-fremdrift .ko-stolpe{flex:1;max-width:420px;margin:0}
+.ko-steg h2{font-size:1.3rem;margin:0 0 12px;outline:none}
+.ko-steg h2.ko-liten{font-size:.86rem;text-transform:uppercase;letter-spacing:.04em;color:var(--tekst2);font-weight:650;margin-bottom:8px}
+.ko-steg p{max-width:65ch}
+.ko-dagens{font-size:.86rem;text-transform:uppercase;letter-spacing:.04em;color:var(--tekst2);font-weight:650;margin:0 0 4px}
+.ko-steg h2.ko-sporsmal{font-size:1.4rem;line-height:1.3}
+.ko-svar{font-size:1.05rem;background:var(--aksent-lys);border-radius:8px;padding:12px 16px}
+.ko-resultat{margin-top:12px}
+.ko-husk{margin-top:16px}
+.ko-husk h3{margin-bottom:4px}
+.ko-nav{display:flex;justify-content:space-between;gap:12px;margin:0 0 24px}
+.ko-nav .knapp{min-height:48px;min-width:120px}
+.ko-nav .knapp.primar{flex:1;max-width:320px;margin-left:auto}
+.ko-nav .knapp:disabled{opacity:.45;cursor:not-allowed}
+.ko-glider{margin:16px 0}
+.ko-glidtopp{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px;color:var(--tekst2)}
+.ko-tall{font-size:1.25rem;font-weight:700;color:var(--tekst);font-variant-numeric:tabular-nums}
+.ko-glidrad{display:flex;align-items:center;gap:8px}
+.ko-glid{flex:1;min-width:0;height:44px;accent-color:var(--aksent)}
+.ko-pm{min-width:48px;min-height:48px;font-size:1.25rem;padding:0}
+.ko-figur{max-width:520px;margin:8px 0}
+.ko-linjer{margin:8px 0 12px;max-width:520px}
+.ko-linje{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed var(--linje);font-variant-numeric:tabular-nums}
+.ko-linje b{text-align:right}
+.ko-linje.minus b{color:var(--rod)}
+.ko-linje.pluss b{color:var(--gronn)}
+.ko-steg .tilbake:not(.riktig):not(.feil){background:var(--flate2);color:var(--tekst2)}
+.ko-spaker{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.ko-spak.aktiv,.ko-valgknapp.aktiv{border-color:var(--aksent);background:var(--aksent-lys);color:var(--tekst)}
+.ko-hake{color:var(--gronn);font-weight:700}
+.ko-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--flate);border:1px solid var(--linje);border-left:4px solid var(--aksent);border-radius:var(--radius);padding:12px 16px;margin-bottom:16px}
+.ko-banner .knapperad{margin:0}
+.ko-banner span{color:var(--tekst2)}
+.ko-rad{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.ko-rad h3{margin:8px 0 4px}
+.ko-rad p{margin:0;color:var(--tekst2)}
+.ko-rad-tekst{flex:1;min-width:220px}
+.ko-skjema{max-width:640px}
+.ko-led{display:flex;align-items:center;gap:8px;font-weight:650;font-size:1rem;color:var(--tekst);margin:24px 0 8px}
+.ko-led:first-child{margin-top:0}
+.ko-led.ko-valgfri{font-weight:400;color:var(--tekst2)}
+.ko-nr{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--tekst);color:var(--flate);font-size:.86rem;flex:none}
+.ko-velg{width:100%;max-width:100%;min-height:48px;font:inherit;padding:8px 12px;border:2px solid var(--linje);border-radius:10px;background:var(--flate);color:var(--tekst)}
+.ko-valg{display:flex;flex-wrap:wrap;gap:8px}
+.ko-valgknapp{min-height:48px}
+.ko-skjema .knapperad{margin-top:24px}
+.ko-dato{font-weight:650;color:var(--tekst)}
+table.tab.ko-plan{min-width:0}
+.ko-plan tr.ko-gjort td{color:var(--tekst2)}
+.ko-plan tr.ko-neste td{background:var(--aksent-lys)}
+.ko-plan td.num,.ko-plan th.num{text-align:right;white-space:nowrap}
+.ko-status{display:block;color:var(--tekst2);font-size:.86rem;margin-top:2px}
+.ko-videre-rad{margin-top:24px}
+@media (max-width:640px){.ko-nav .knapp.primar{max-width:none}.ko-banner{align-items:flex-start;flex-direction:column}.ko-valgknapp,.ko-spak{flex:1 1 100%}.ko-steg h2.ko-sporsmal{font-size:1.25rem}}
+@media print{.ko-nav,.ko-banner{display:none!important}}
+/* 2.40.0: i mørkt oppsett sto «Riktig» og «Ikke riktig» med mørk tekst på mørk bunn (kontrast under 2 til 1). Gjelder alle flervalg, også i Øv. */
+:root[data-theme="dark"] .tilbake.riktig{color:var(--gronn)}
+:root[data-theme="dark"] .tilbake.feil{color:var(--rod)}
+
 </style>
 </head>
 <body>
@@ -3387,7 +3451,7 @@ LOM.muntlig = {
 
 
 /* Fillista til «Filer til kapitlet». Skrives av pensum_publiser.py — ikke rediger for hånd.
-   Kilde: LOM_Pensum_2026_v4, v5 og v6 (v6: presentasjon, arbeidsbok og sammendrag der kapitlet finnes), speilet 07.12.2026 10:24. Lenkene er relative til index.html på GitHub Pages. */
+   Kilde: LOM_Pensum_2026_v4, v5 og v6 (v6: presentasjon, arbeidsbok og sammendrag der kapitlet finnes), speilet 10.12.2026 06:32. Lenkene er relative til index.html på GitHub Pages. */
 window.LOM = window.LOM || {};
 LOM.filer = {
  "ok01": [
@@ -5346,6 +5410,103 @@ LOM.katalog = {
     { id: "l7", gruppe: "lys", navn: "Namron LED-strip 5 m 2700 K 14,4 W IP67 24 V", spes: "Utendørs", enhet: "rull", listepris: 399.20 },
     { id: "v1", gruppe: "stikk", navn: "Namron Edge stikkontakt dobbel påvegg IP44 matt sort", spes: "Ute/garasje", enhet: "stk", listepris: 119.94 }
   ]
+};
+
+
+/* =====================================================================
+   00_kortokter.js — korte økter (5–8 minutter) ved siden av Les og Øv
+   Pilot 10.12.2026 (Glenn): kapittel 8 Nullpunktsanalyse, tre økter.
+
+   En kort økt er en rekkefølge av steg. Nesten alt innholdet hentes fra
+   kapittelfila (ok08.js): grunnkortene og flervalgene pekes ut med teksten
+   sin, slik at en omskriving i kapittelfila oppdages av sjekk_kortokt.js i
+   stedet for at økta stille viser feil kort.
+
+   Øktnavn og dagens spørsmål er de samme som i presentasjonene
+   (okter12.json, pensum versjon 12). Endres de der, endres de her.
+
+   Stegtyper
+     start     dagens spørsmål og to–tre setninger om situasjonen
+     gjett     studenten anslår et tall før noe er forklart
+     utforsk   glidebryter med kapitlets egne tall (modell: nullpunkt, margin, spaker)
+     kort      ett grunnkort fra kapittelfila (grunn: overskriften, ordrett)
+     flervalg  ett flervalg fra kapittelfila (sp: spørsmålsteksten, ordrett; niva: "grunn" når to spørsmål har samme tekst)
+     gjensyn   ett spørsmål fra forrige økt, helst ett studenten svarte feil på
+     slutt     svaret på dagens spørsmål, huskelinjene og veien videre
+
+   Tallene under «tall» står i kapittelfila (formler og grunnkort) og i
+   øvingsheftet kap. 8, oppgave 1. sjekk_kortokt.js kontrollerer at de finnes der.
+   ===================================================================== */
+window.LOM = window.LOM || {};
+LOM.kortokter = {
+  ok08: {
+    tall: { pris: 18500, variabel: 11200, faste: 2100000, planlagt: 210, maal: 320, kapasitet: 400, enhet: "oppdrag", prosent: 8 },
+    okter: [
+      {
+        tittel: "Nullpunktet",
+        sporsmal: "Hvor mange oppdrag må service ta for å gå i null?",
+        minutter: 7,
+        svar: "288 oppdrag. Faste kostnader på 2 100 000 kroner delt på dekningsbidraget på 7 300 kroner er 287,7, og det rundes opp.",
+        steg: [
+          { type: "start", tekst: [
+            "Serviceavdelingen til Tom Berg planlegger 210 oppdrag i året. Et snittoppdrag faktureres med 18 500 kroner, og Tom synes montørene har mye å gjøre.",
+            "Likevel går avdelingen mot et tap på 567 000 kroner." ] },
+          { type: "gjett", tekst: "Hva tror du? Hvor mange oppdrag må avdelingen ha i året før den går i null?", min: 100, maks: 400, steg: 10, start: 250 },
+          { type: "utforsk", modell: "nullpunkt",
+            oppgave: "Hvert oppdrag legger igjen 7 300 kroner når materiell og montørtimer er betalt. De faste kostnadene er 2 100 000 kroner i året. Finn det laveste antallet oppdrag som dekker de faste kostnadene.",
+            riktig: "Riktig. 288 oppdrag er det første antallet som dekker de faste kostnadene: 288 × 7 300 = 2 102 400 kroner. Boka kaller dette nullpunktet (8.1)." },
+          { type: "kort", grunn: "Dekningsbidraget: det ett oppdrag legger igjen" },
+          { type: "flervalg", sp: "Et oppdrag selges for 18 500 kroner. Materiell og timer koster 11 200. Hva er dekningsbidraget?" },
+          { type: "kort", grunn: "Nullpunktet: hvor mange oppdrag før dere tjener penger?" },
+          { type: "flervalg", sp: "Hva forteller nullpunktet?", niva: "grunn" },
+          { type: "kort", grunn: "Nullpunktet i kroner: del på dekningsgraden" },
+          { type: "flervalg", sp: "Du skal regne nullpunktet i kroner. Hva deler du de faste kostnadene på?" },
+          { type: "slutt" }
+        ]
+      },
+      {
+        tittel: "Risikomarginen",
+        sporsmal: "Hvor mye kan salget svikte før service taper penger?",
+        minutter: 6,
+        svar: "Med 320 oppdrag tåler avdelingen at omtrent hvert tiende oppdrag faller bort. Med de 210 som er planlagt, er marginen borte: avdelingen ligger 78 oppdrag under nullpunktet.",
+        steg: [
+          { type: "gjensyn" },
+          { type: "start", tekst: [
+            "Nullpunktet til serviceavdelingen er 288 oppdrag. Planen er 210.",
+            "Kari Nordlund, daglig leder, vil ha avdelingen opp i 320 oppdrag." ] },
+          { type: "utforsk", modell: "margin",
+            oppgave: "Risikomarginen er avstanden fra planlagt salg ned til nullpunktet. Finn det laveste salget som gir en margin på minst 10 prosent av omsetningen.",
+            riktig: "Riktig. Med 320 oppdrag ligger avdelingen 32 oppdrag over nullpunktet. I kroner er det 598 082, som er 10,1 prosent av omsetningen." },
+          { type: "kort", grunn: "Risikomargin: hvor mye kan salget svikte?" },
+          { type: "flervalg", sp: "Planlagt salg er 210 oppdrag. Nullpunktet er 288. Hva betyr det?" },
+          { type: "flervalg", sp: "Avdelingen planlegger 210 oppdrag og har nullpunkt på 288. Hva er risikomarginen?" },
+          { type: "slutt" }
+        ]
+      },
+      {
+        tittel: "Spakene",
+        sporsmal: "Hvem har rett, Kari som vil selge mer, eller Tom som vil kutte?",
+        minutter: 8,
+        svar: "Begge spakene virker, men ulikt. Å selge mer krever 329 oppdrag for 300 000 kroner i overskudd. Kutt på 8 prosent senker nullpunktet til 257 oppdrag (variable kostnader) eller 265 (faste kostnader). Prisen virker mest, 240 oppdrag, men analysen sier ikke hvor mange kunder som sier nei.",
+        steg: [
+          { type: "gjensyn" },
+          { type: "start", tekst: [
+            "Kari mener løsningen er å selge mer, og hun krever 300 000 kroner i overskudd.",
+            "Hun vurderer også tre tiltak på 8 prosent: prisen opp, variable kostnader ned eller faste kostnader ned." ] },
+          { type: "utforsk", modell: "spaker",
+            oppgave: "Uten tiltak er nullpunktet 288 oppdrag. Prøv de tre spakene, én om gangen, med 8 prosent. Hvilken senker nullpunktet mest?",
+            riktig: "Du har prøvd alle tre med 8 prosent. Prisen opp gir 240 oppdrag, variable kostnader ned gir 257, og faste kostnader ned gir 265." },
+          { type: "kort", grunn: "Tre spaker: pris, variable og faste kostnader" },
+          { type: "flervalg", sp: "Hva er den viktigste innvendingen mot å bruke prisspaken?" },
+          { type: "kort", grunn: "Overskuddskrav: legg det til de faste kostnadene" },
+          { type: "flervalg", sp: "Daglig leder vil ha 300 000 kroner i overskudd. Hvordan finner du antall oppdrag?" },
+          { type: "kort", grunn: "Nullpunktet viser retning, ikke en sikker prognose" },
+          { type: "flervalg", sp: "Hvilken forutsetning i nullpunktsanalysen svikter når avdelingen må lease en servicebil til for å ta flere oppdrag?" },
+          { type: "slutt" }
+        ]
+      }
+    ]
+  }
 };
 
 
@@ -20425,7 +20586,7 @@ window.LOM = window.LOM || {};
 LOM.oppsett = {
   tittel: "Teknisk kommunikasjon og ledelse (LØM)",
   undertittel: "Øve- og læringsapp · emne 10TE13I · Fagskolen Oslo, Avdeling Elkraft",
-  versjon: "2.39.0 · 7. desember 2026",   // 2.39.0: timepriskalkulatoren bygget om med to spor (bokas sats og tilleggssats, bransjens fullkost i kr per time), målpris, trapp i kr per time fra 0 og kakediagram i prosent; glidebryterne viser riktig posisjon for verdier over 100; 2.38.0: flere figurer i timepriskalkulatoren (kapittel 5), likviditetsbudsjettet og sosiale kostnader (kapittel 9), og figurer på grunnkortene i kapittel 5 og 9; 2.37.0: nullpunktsdiagram og nullpunktstabell i investeringskalkulatoren og kraftverkskalkulatoren (kapittel 10), flere figurer i nullpunktskalkulatoren (kapittel 8) og nøkkeltallskalkulatoren (kapittel 4), figurer på grunnkortene i kapittel 4 og 8, og nullpunkt i arbeidsboka til Prosjekt Kraftverk; 2.36.0: kapittel 10 er mer grafisk og interaktivt: Se og regn har fire kalkulatorer (pengenes tidsverdi, investeringskalkulatoren med tre eksempler og fem figurer, ny kraftverkskalkulator og den avanserte), med kakediagram, følsomhetsdiagram, nåverdiprofil og varmekart; grunnkortene, flervalgene og regneoppgavene har fått figurer; arbeidsboka til Prosjekt Kraftverk har fått diagrammer; 2.35.1: kapittel 10 har temaet «Prosjekt Kraftverk (2EKA og 2EKB): investeringsanalysen» med arbeidsbok og KI-veileder; 2.35.0: OK01-temaet «Starte egen elektrobedrift» følger Fjell Elektro AS med tallene fra kapittel 5, 6, 8 og 9 (resultatbudsjett, kapitalbehov, direkte og indirekte kostnader, kr per fakturert time), og bokas begreper er rettet i regneark, veiledning, forretningsplanmal og presentasjon; 2.34.2: arbeidsbøker for alle 30 kapitler, presentasjonenes delkapittelområder rettet i OK03, OK07, OK09, OL14, OL15 og OL16 (nye filnavn), og henvisninger til boka rettet i presentasjonene; 2.34.1: presentasjonene viser ikke lenger interne kildekoder (S1, P5, K3), og MA05 skiller byggherrer og totalentreprenører fra næringskunder; 2.34.0: V12-materiellet har ny, samordnet struktur og navngiving (mapper og filer følger bokas kapitteltittel og underkapitler), nye og mer grafiske sammendrag, og V12-arbeidsbøker for OK05, MA05 og MA06; 2.33.1: oppgavelysbildene i V12-presentasjonene peker på riktig arbeidsboksfane (M1 Midt, M1 Slutt osv.) i stedet for oppgave 1A–3C; 2.33.0: layoutretting i alle V12-presentasjoner (tall-, visste- og saken-lysbilder flyter ikke lenger over bunntekst og logo) og V12-sammendrag for 29 kapitler; 2.32.0: V12-presentasjoner for økt 1–3 i alle 30 kapitler (Nordlys Elektro AS, tall med opphav, én tanke per lysbilde, Dagens spørsmål og fremdriftslinje); arbeidsbøker og sammendrag er foreløpig uendret utenom kapittel 5; 2.31.0: kapittel 5 har V12-presentasjoner for økt 1–3 (Nordlys, tall med opphav, én tanke per lysbilde), arbeidsbok med Nordlys-fanene og nytt sammendrag; 2.30.1: lagnavn i Breakout velges fra en fast liste pluss nummer, så ingen personnavn kan havne på lagtavla; 2.30.0: ny øvelse «Breakout», seks rom med låser på tvers av fagene, fra montør til konserndirektør, bygd for lag på tre rundt én skjerm, med lagkonkurranse på klassekode (motor/breakout.js, tabellen lom_breakout); 2.29.0: Ukens drift har en sjette sak, hasteoppdraget fra kapittel 7, med en kort video laget med Google Genie 4 (forsøk); 2.28.1: kapittel 7 regner prisdifferensiering og rabatt med bokas selvkost per time, 797 kr (Økonomistyring 5.2.1), så 890 kr gir 93 kr over selvkost; 2.28.0: «Se og lytt» øverst i hvert kapittel med videospilleliste og podkast; videoene kodet om til yuv420p så de spilles i nettleseren; 2.27.13: serielån og annuitetslån sagt likt i app, lysbilder, øktark og sammendrag; tallforklaringer i hele setninger; 2.27.12: kapittel 6 økt 1, lysbilde 10 regnet i fire steg; 2.27.11: kapittel 6 økt 1 og 2 forklarer hvert tall i regnestykkene på lysbildet; 2.27.10: kapittel 4 viser hvor hvert tall i regnestykkene kommer fra, bransjetallet fra NHO Elektro er tatt ut; 2.27.9: kapittel 6 økt 1, lysbilde 14–15 viser hvor hvert tall kommer fra; 2.27.8: øvingshefte og regneark i kapittel 6 med Fjell Elektro som eksempel; 2.27.7: kapittel 6 med Fjell Elektro som eksempel overalt, rettede sammendrag; 2.27.6: hjelpeteksten på videoknappen uten «prøveversjon»; 2.27.5: videosiden uten prøvemerket; 2.27.4: videoer OK01, OK02, MA01, MA02, OL11 og OL12; 2.27.3: videoer OK10, MA09, OL19 og OL20; 2.27.2: samme innhold som 2.27.1, publisert på nytt fordi GitHub Pages-utrullingen av 2.27.1 ble stående i kø; 2.27.1: videoer OK08, OK09, MA08 og OL15; 2.27.0: Ukens drift (#/drift, motor/drift.js), en ukentlig driftssimulator med fem saker fra OK04, OK05, OK07, OL17 og MA06, nye merker og spillkroner; videoer MA03, MA06 og MA07; 2.26.4: videoene flyttet til eget repo lom-video (GitHub Pages), service worker lar dem strømme; 2.26.3: videoer OL17 og OL18; 2.26.2: videoer OK04, OK06 og OL16; 2.26.1: videoer OK03 og OK07 (hele kapitlet), studieplanene synket fra planleggeren 13.11 med fulle boknavn; 2.26.0: Video-knapp i topplinja og på forsiden, videoside #/video (prøveversjon) med Glenns tre OK05-videoer; 2.25.5: podkast OK04 økt 3 med 36,4 %; 2.25.4: bransjens egenkapitalandel 36,4 % (ok04, OK04 M3, faktaarket), OL20-regnearket og -heftet med tariffens overtid, OL15 1B, MA06/MA09 v6-arbeidsbøker arkivert; 2.25.3: podkasten komplett (91), 11 episoder fra v10-øktarkene; 2.25.0: kø 12.11 (OK06/OK01 materialandel, OK05 økt 1–2, bunntekst, hefter, pensumkart) og fire funn: ok09 varekostnad og skattetrekk, ma07 direkte materialkostnad, ok07 sats 640 forklart; 2.23.1: kvalitetssikring, sju rettinger i kap. 4, 11, 14, 18, 19; 2.23.0: OK05 arbeidstimer 2026/2027, ferie med og uten tariffavtale og fra 60 år, ny kalkulator Arbeidstimer; 2.22.2: fasit MA06 A3 c (50 600), OK07 B2 e (20 ladere), OL13 (13,1 %), MA08 (tredje P); OK02-vedleggene rettet; 2.22.1: OK02 språk- og konsistensretting, læringsmålsoverskrift, forfatterinitialer; 2.22.0: Innspill-knapp (meld feil, tilbakemelding, forslag) til lom_innspill;   // 2.20.0: appinnhold versjon 10 i 29 kapitler (bokas mål og begreper) og kalkulatoren i kap. 5 etter augustløsningen; 2.19.1: MA04 tro mot boka
+  versjon: "2.40.0 · 10. desember 2026",   // 2.40.0: korte økter (pilot i kapittel 8 Nullpunktsanalyse, tre økter etter okter12.json) og siden «Start her» med plan, ved siden av Les og Øv; 2.39.0: timepriskalkulatoren bygget om med to spor (bokas sats og tilleggssats, bransjens fullkost i kr per time), målpris, trapp i kr per time fra 0 og kakediagram i prosent; glidebryterne viser riktig posisjon for verdier over 100; 2.38.0: flere figurer i timepriskalkulatoren (kapittel 5), likviditetsbudsjettet og sosiale kostnader (kapittel 9), og figurer på grunnkortene i kapittel 5 og 9; 2.37.0: nullpunktsdiagram og nullpunktstabell i investeringskalkulatoren og kraftverkskalkulatoren (kapittel 10), flere figurer i nullpunktskalkulatoren (kapittel 8) og nøkkeltallskalkulatoren (kapittel 4), figurer på grunnkortene i kapittel 4 og 8, og nullpunkt i arbeidsboka til Prosjekt Kraftverk; 2.36.0: kapittel 10 er mer grafisk og interaktivt: Se og regn har fire kalkulatorer (pengenes tidsverdi, investeringskalkulatoren med tre eksempler og fem figurer, ny kraftverkskalkulator og den avanserte), med kakediagram, følsomhetsdiagram, nåverdiprofil og varmekart; grunnkortene, flervalgene og regneoppgavene har fått figurer; arbeidsboka til Prosjekt Kraftverk har fått diagrammer; 2.35.1: kapittel 10 har temaet «Prosjekt Kraftverk (2EKA og 2EKB): investeringsanalysen» med arbeidsbok og KI-veileder; 2.35.0: OK01-temaet «Starte egen elektrobedrift» følger Fjell Elektro AS med tallene fra kapittel 5, 6, 8 og 9 (resultatbudsjett, kapitalbehov, direkte og indirekte kostnader, kr per fakturert time), og bokas begreper er rettet i regneark, veiledning, forretningsplanmal og presentasjon; 2.34.2: arbeidsbøker for alle 30 kapitler, presentasjonenes delkapittelområder rettet i OK03, OK07, OK09, OL14, OL15 og OL16 (nye filnavn), og henvisninger til boka rettet i presentasjonene; 2.34.1: presentasjonene viser ikke lenger interne kildekoder (S1, P5, K3), og MA05 skiller byggherrer og totalentreprenører fra næringskunder; 2.34.0: V12-materiellet har ny, samordnet struktur og navngiving (mapper og filer følger bokas kapitteltittel og underkapitler), nye og mer grafiske sammendrag, og V12-arbeidsbøker for OK05, MA05 og MA06; 2.33.1: oppgavelysbildene i V12-presentasjonene peker på riktig arbeidsboksfane (M1 Midt, M1 Slutt osv.) i stedet for oppgave 1A–3C; 2.33.0: layoutretting i alle V12-presentasjoner (tall-, visste- og saken-lysbilder flyter ikke lenger over bunntekst og logo) og V12-sammendrag for 29 kapitler; 2.32.0: V12-presentasjoner for økt 1–3 i alle 30 kapitler (Nordlys Elektro AS, tall med opphav, én tanke per lysbilde, Dagens spørsmål og fremdriftslinje); arbeidsbøker og sammendrag er foreløpig uendret utenom kapittel 5; 2.31.0: kapittel 5 har V12-presentasjoner for økt 1–3 (Nordlys, tall med opphav, én tanke per lysbilde), arbeidsbok med Nordlys-fanene og nytt sammendrag; 2.30.1: lagnavn i Breakout velges fra en fast liste pluss nummer, så ingen personnavn kan havne på lagtavla; 2.30.0: ny øvelse «Breakout», seks rom med låser på tvers av fagene, fra montør til konserndirektør, bygd for lag på tre rundt én skjerm, med lagkonkurranse på klassekode (motor/breakout.js, tabellen lom_breakout); 2.29.0: Ukens drift har en sjette sak, hasteoppdraget fra kapittel 7, med en kort video laget med Google Genie 4 (forsøk); 2.28.1: kapittel 7 regner prisdifferensiering og rabatt med bokas selvkost per time, 797 kr (Økonomistyring 5.2.1), så 890 kr gir 93 kr over selvkost; 2.28.0: «Se og lytt» øverst i hvert kapittel med videospilleliste og podkast; videoene kodet om til yuv420p så de spilles i nettleseren; 2.27.13: serielån og annuitetslån sagt likt i app, lysbilder, øktark og sammendrag; tallforklaringer i hele setninger; 2.27.12: kapittel 6 økt 1, lysbilde 10 regnet i fire steg; 2.27.11: kapittel 6 økt 1 og 2 forklarer hvert tall i regnestykkene på lysbildet; 2.27.10: kapittel 4 viser hvor hvert tall i regnestykkene kommer fra, bransjetallet fra NHO Elektro er tatt ut; 2.27.9: kapittel 6 økt 1, lysbilde 14–15 viser hvor hvert tall kommer fra; 2.27.8: øvingshefte og regneark i kapittel 6 med Fjell Elektro som eksempel; 2.27.7: kapittel 6 med Fjell Elektro som eksempel overalt, rettede sammendrag; 2.27.6: hjelpeteksten på videoknappen uten «prøveversjon»; 2.27.5: videosiden uten prøvemerket; 2.27.4: videoer OK01, OK02, MA01, MA02, OL11 og OL12; 2.27.3: videoer OK10, MA09, OL19 og OL20; 2.27.2: samme innhold som 2.27.1, publisert på nytt fordi GitHub Pages-utrullingen av 2.27.1 ble stående i kø; 2.27.1: videoer OK08, OK09, MA08 og OL15; 2.27.0: Ukens drift (#/drift, motor/drift.js), en ukentlig driftssimulator med fem saker fra OK04, OK05, OK07, OL17 og MA06, nye merker og spillkroner; videoer MA03, MA06 og MA07; 2.26.4: videoene flyttet til eget repo lom-video (GitHub Pages), service worker lar dem strømme; 2.26.3: videoer OL17 og OL18; 2.26.2: videoer OK04, OK06 og OL16; 2.26.1: videoer OK03 og OK07 (hele kapitlet), studieplanene synket fra planleggeren 13.11 med fulle boknavn; 2.26.0: Video-knapp i topplinja og på forsiden, videoside #/video (prøveversjon) med Glenns tre OK05-videoer; 2.25.5: podkast OK04 økt 3 med 36,4 %; 2.25.4: bransjens egenkapitalandel 36,4 % (ok04, OK04 M3, faktaarket), OL20-regnearket og -heftet med tariffens overtid, OL15 1B, MA06/MA09 v6-arbeidsbøker arkivert; 2.25.3: podkasten komplett (91), 11 episoder fra v10-øktarkene; 2.25.0: kø 12.11 (OK06/OK01 materialandel, OK05 økt 1–2, bunntekst, hefter, pensumkart) og fire funn: ok09 varekostnad og skattetrekk, ma07 direkte materialkostnad, ok07 sats 640 forklart; 2.23.1: kvalitetssikring, sju rettinger i kap. 4, 11, 14, 18, 19; 2.23.0: OK05 arbeidstimer 2026/2027, ferie med og uten tariffavtale og fra 60 år, ny kalkulator Arbeidstimer; 2.22.2: fasit MA06 A3 c (50 600), OK07 B2 e (20 ladere), OL13 (13,1 %), MA08 (tredje P); OK02-vedleggene rettet; 2.22.1: OK02 språk- og konsistensretting, læringsmålsoverskrift, forfatterinitialer; 2.22.0: Innspill-knapp (meld feil, tilbakemelding, forslag) til lom_innspill;   // 2.20.0: appinnhold versjon 10 i 29 kapitler (bokas mål og begreper) og kalkulatoren i kap. 5 etter augustløsningen; 2.19.1: MA04 tro mot boka
   nettadresse: "https://truthseeker1968.github.io/lom-app/",   // nettutgaven (GitHub Pages) — brukes i lenker fra nedlastet fil
 
   // Anonym bruksstatistikk (Supabase, insert-only). Tom url = av. Teller kun fra nettadresse, aldri fra nedlastet fil.
@@ -63167,6 +63328,425 @@ LOM.telling = (function () {
 })();
 
 
+/* ===================== Korte økter og «Start her» (2.40.0) =====================
+   Korte økter: fem til åtte minutter der studenten først prøver selv, så får
+   forklaringen, og til slutt svaret på dagens spørsmål. Ligger ved siden av
+   Les og Øv, og erstatter ingen av dem. Innholdet pekes ut i
+   kilde/innhold/00_kortokter.js og hentes fra kapittelfila.
+
+   «Start her»: tre spørsmål (kapittel, mål, minutter per dag) og en valgfri
+   dato. Svarene gir en plan med de stegene appen faktisk har, og tidene er
+   anslag. Ingen framdriftskurver og ingen prosenter som ikke er regnet ut.
+
+   Lagring: bare i nettleseren på enheten (localStorage, nøkkel lom_kortokt_v1).
+   Tellingen får kun anonyme hendelsesnavn (økt startet, økt fullført, plan
+   laget med mål og minutter). Datoen og svarene sendes aldri.
+
+   Motoren får hjelperne sine fra app.js (C): el, gaaTil, verktoylinje, bunn,
+   varsel, flervalgKort, grunnEtt, finnKap, ikon, kapData, sisteKap, O, sti.
+   ============================================================================== */
+window.LOM = window.LOM || {};
+LOM.kortokt = (function () {
+  "use strict";
+  const NOKKEL = "lom_kortokt_v1";
+  let L = { okt: {}, start: null, sett: {} };
+  try { const r = localStorage.getItem(NOKKEL); if (r) L = Object.assign(L, JSON.parse(r)); } catch (e) { }
+  const lagre = () => { try { localStorage.setItem(NOKKEL, JSON.stringify(L)); } catch (e) { } };
+  const tell = (navn) => { try { LOM.telling && LOM.telling.hendelse(navn); } catch (e) { } };
+  /* bytt: tømmer et element og fyller det på nytt. Pakker ut lister og hopper over null, slik el() gjør.
+     Nettleserens egen replaceChildren() gjør ingen av delene (samme felle som i 1.1.1). */
+  const bytt = (mal, ...barn) => { mal.textContent = ""; for (const b of barn.flat(4)) if (b !== null && b !== undefined && b !== false && b !== "") mal.append(b.nodeType ? b : document.createTextNode(String(b))); return mal; };
+  const D = () => LOM.kortokter || {};
+  const nf = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 0 });
+  const kr = (v) => nf.format(Math.round(v)) + " kr";
+  const des = (v, d) => v.toLocaleString("nb-NO", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const idag = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const datoKort = (iso) => { const [, m, d] = String(iso || "").split("-"); return d && m ? `${Number(d)}.${Number(m)}.` : ""; };
+
+  const finnes = (kap) => !!(D()[kap] && D()[kap].okter && D()[kap].okter.length);
+  const okter = (kap) => finnes(kap) ? D()[kap].okter : [];
+  const gjort = (kap, nr) => (L.okt[kap] || {})[nr] || null;
+  function status(kap) {
+    const o = okter(kap); let ferdige = 0, neste = null;
+    o.forEach((_, i) => { if (gjort(kap, i + 1)) ferdige++; else if (neste === null) neste = i + 1; });
+    return { antall: o.length, ferdige, neste, minutter: o.reduce((s, x) => s + (x.minutter || 6), 0) };
+  }
+  /* Finner flervalget steget peker på: lik tekst, eller at kapittelfilas tekst begynner med stegets. */
+  function finnFlervalg(I, s) {
+    const liste = (I.flervalg || []).filter(q => !s.niva || q.niva === s.niva);
+    return liste.find(q => q.sp === s.sp) || liste.find(q => s.sp && q.sp.indexOf(s.sp) === 0) || null;
+  }
+  const finnGrunn = (I, s) => { const i = (I.grunn || []).findIndex(g => g.overskrift === s.grunn); return i < 0 ? null : { g: I.grunn[i], i }; };
+
+  /* ---------- modellene bak «utforsk»: kapitlets egne formler (Økonomistyring for LØM-emnet, 8.2 og 8.3) ---------- */
+  const M = {
+    db: (t) => t.pris - t.variabel,
+    np: (t) => Math.ceil(t.faste / (t.pris - t.variabel)),
+    npKroner: (t) => t.faste * t.pris / (t.pris - t.variabel),
+    resultat: (t, n) => n * (t.pris - t.variabel) - t.faste,
+    marginPst: (t, n) => { const s = n * t.pris; return s > 0 ? (s - M.npKroner(t)) * 100 / s : 0; },
+    medSpak: (t, spak, p) => {
+      const f = p / 100, u = Object.assign({}, t);
+      if (spak === "pris") u.pris = t.pris * (1 + f); else if (spak === "variabel") u.variabel = t.variabel * (1 - f); else if (spak === "faste") u.faste = t.faste * (1 - f);
+      return u;
+    }
+  };
+  const SPAKER = [["pris", "Prisen opp"], ["variabel", "Variable kostnader ned"], ["faste", "Faste kostnader ned"]];
+
+  /* Glidebryter med knapper for ett steg av gangen: på telefon er det vanskelig å treffe et bestemt tall med fingeren. */
+  function glider(C, o) {
+    const el = C.el;
+    const inn = el("input", { type: "range", class: "ko-glid", min: o.min, max: o.maks, step: o.steg || 1, value: o.verdi, "aria-label": o.navn });
+    const tall = el("output", { class: "ko-tall" });
+    const sett = (v) => { v = Math.max(o.min, Math.min(o.maks, v)); inn.value = v; tall.textContent = o.fmt ? o.fmt(v) : nf.format(v); o.ved(v); };
+    inn.addEventListener("input", () => sett(Number(inn.value)));
+    const st = o.steg || 1;
+    const rad = el("div", { class: "ko-glidrad" },
+      el("button", { class: "knapp ko-pm", type: "button", "aria-label": `${o.navn}: ${st} ned`, onclick: () => sett(Number(inn.value) - st) }, "−"),
+      inn,
+      el("button", { class: "knapp ko-pm", type: "button", "aria-label": `${o.navn}: ${st} opp`, onclick: () => sett(Number(inn.value) + st) }, "+"));
+    const boks = el("div", { class: "ko-glider" }, el("div", { class: "ko-glidtopp" }, el("span", null, o.navn), tall), rad);
+    boks._sett = sett; tall.textContent = o.fmt ? o.fmt(o.verdi) : nf.format(o.verdi);
+    return boks;
+  }
+  /* Smal tegneflate (W 380): da står tallene og navnene i lesbar størrelse på telefon. */
+  const soyler = (data, H) => { try { return LOM.h.soyler(data, { W: 380, H: H || 230 }); } catch (e) { return null; } };
+
+  /* ---------- stegene ---------- */
+  function stegStart(C, o, s) {
+    return C.el("div", { class: "ko-steg" },
+      C.el("p", { class: "ko-dagens" }, "Dagens spørsmål"),
+      C.el("h2", { class: "ko-sporsmal", tabindex: "-1" }, "«" + o.sporsmal + "»"),
+      (s.tekst || []).map(t => C.el("p", null, t)));
+  }
+  function stegGjett(C, T, s, tilstand) {
+    if (typeof tilstand.gjett !== "number") tilstand.gjett = s.start;
+    return C.el("div", { class: "ko-steg" },
+      C.el("h2", { tabindex: "-1" }, "Hva tror du?"),
+      C.el("p", null, s.tekst.replace(/^Hva tror du\?\s*/, "")),
+      glider(C, { navn: "Ditt anslag", min: s.min, maks: s.maks, steg: s.steg || 1, verdi: tilstand.gjett, fmt: (v) => `${nf.format(v)} ${T.enhet}`, ved: (v) => { tilstand.gjett = v; } }),
+      C.el("p", { class: "kilder" }, "Anslaget teller ikke. Du får se hvor nær du var når økta er ferdig."));
+  }
+  function stegUtforsk(C, T, s, tilstand, ferdig) {
+    const el = C.el, ut = tilstand.utforsk = tilstand.utforsk || {};
+    const fig = el("div", { class: "ko-figur" }), linjer = el("div", { class: "ko-linjer", "aria-live": "polite" });
+    const svar = el("div", { class: "tilbake skjult", role: "status" });
+    const np = M.np(T), db = M.db(T);
+    const linje = (navn, verdi, kl) => el("div", { class: "ko-linje" + (kl ? " " + kl : "") }, el("span", null, navn), el("b", null, verdi));
+    let vsKnapp = null, visSvar = null, kontroll;
+    const klar = () => { ut.ferdig = true; svar.className = "tilbake riktig"; svar.textContent = s.riktig; if (vsKnapp) vsKnapp.remove(); ferdig(); };
+    if (s.modell === "nullpunkt") {
+      const tegn = (n) => {
+        ut.n = n; const r = M.resultat(T, n);
+        bytt(fig, soyler([{ navn: `Dekningsbidrag fra ${n} ${T.enhet}`, verdi: n * db, farge: "var(--serie1)" }, { navn: "Faste kostnader", verdi: T.faste, farge: "var(--serie3)" }]) || "");
+        bytt(linjer, 
+          linje(`${nf.format(n)} ${T.enhet} × ${nf.format(db)} kr`, kr(n * db)),
+          linje("Faste kostnader", kr(T.faste)),
+          linje("Resultat", (r < 0 ? "Tap: " : r > 0 ? "Overskudd: " : "") + kr(Math.abs(r)), r < 0 ? "minus" : "pluss"));
+        if (n === np) klar();
+        else if (!ut.ferdig) { svar.className = "tilbake"; svar.textContent = n < np ? "Tap. Dekningsbidragene rekker ikke til de faste kostnadene." : "Overskudd, men et lavere antall går også i pluss."; }
+      };
+      kontroll = glider(C, { navn: `Antall ${T.enhet} i året`, min: 0, maks: T.kapasitet, steg: 1, verdi: typeof ut.n === "number" ? ut.n : T.planlagt, ved: tegn });
+      tegn(typeof ut.n === "number" ? ut.n : T.planlagt);
+      visSvar = () => kontroll._sett(np);
+    } else if (s.modell === "margin") {
+      const grense = 10; let forste = null; for (let n = np; n <= T.kapasitet; n++) if (M.marginPst(T, n) >= grense) { forste = n; break; }
+      const tegn = (n) => {
+        ut.n = n; const m = n - np, p = M.marginPst(T, n);
+        bytt(fig, soyler([{ navn: `Planlagt salg: ${n}`, verdi: n, farge: m < 0 ? "var(--rod)" : "var(--gronn)" }, { navn: `Nullpunkt: ${np}`, verdi: np, farge: "var(--serie3)" }]) || "");
+        bytt(linjer, 
+          linje("Planlagt salg", `${nf.format(n)} ${T.enhet}`),
+          linje("Nullpunkt", `${nf.format(np)} ${T.enhet}`),
+          m < 0 ? linje("Risikomargin", `Ingen. ${nf.format(-m)} ${T.enhet} under nullpunktet`, "minus")
+                : linje("Risikomargin", `${nf.format(m)} ${T.enhet}, ${des(p, 1)} % av omsetningen`, "pluss"));
+        if (n === forste) klar();
+        else if (!ut.ferdig) { svar.className = "tilbake"; svar.textContent = m < 0 ? "Avdelingen taper penger. Det er ingen margin å miste." : p < grense ? "Marginen er under 10 prosent." : "Marginen er over 10 prosent, men et lavere salg holder også."; }
+      };
+      kontroll = glider(C, { navn: "Planlagt salg i året", min: Math.round(T.planlagt * 0.7), maks: T.kapasitet, steg: 1, verdi: typeof ut.n === "number" ? ut.n : T.planlagt, ved: tegn });
+      tegn(typeof ut.n === "number" ? ut.n : T.planlagt);
+      visSvar = () => kontroll._sett(forste);
+    } else if (s.modell === "spaker") {
+      ut.provd = ut.provd || {}; ut.spak = ut.spak || null; ut.p = typeof ut.p === "number" ? ut.p : T.prosent;
+      const knapper = el("div", { class: "ko-spaker", role: "group", "aria-label": "Velg spak" });
+      const tabell = el("div", { class: "ko-linjer" });
+      const provdBoks = el("div", { class: "ko-provd skjult" }, el("p", { class: "ko-dagens" }, `Prøvd med ${T.prosent} prosent`), tabell);
+      let gl = null;
+      const tegn = () => {
+        bytt(knapper, SPAKER.map(([id, navn]) => el("button", { class: "knapp ko-spak" + (ut.spak === id ? " aktiv" : ""), type: "button", "aria-pressed": ut.spak === id ? "true" : "false",
+          onclick: () => { ut.spak = id; ut.p = T.prosent; gl && gl._sett(T.prosent); tegn(); } }, navn, ut.provd[id] ? el("span", { class: "ko-hake", "aria-label": "prøvd" }, " ✓") : null)));
+        const data = [{ navn: `Uten tiltak: ${np}`, verdi: np, farge: "var(--serie3)" }];
+        if (ut.spak) {
+          const ny = M.np(M.medSpak(T, ut.spak, ut.p)), navn = SPAKER.find(x => x[0] === ut.spak)[1];
+          if (ut.p === T.prosent) ut.provd[ut.spak] = ny;
+          data.push({ navn: `${navn} ${ut.p} %: ${ny}`, verdi: ny, farge: "var(--serie1)" });
+          bytt(linjer, linje(`${navn} ${ut.p} %`, `Nullpunkt ${nf.format(ny)} ${T.enhet}`, ny < np ? "pluss" : ""), linje("Endring", ny === np ? "Ingen" : `${nf.format(np - ny)} ${T.enhet} lavere`));
+        } else bytt(linjer, linje("Uten tiltak", `Nullpunkt ${nf.format(np)} ${T.enhet}`));
+        bytt(fig, soyler(data) || "");
+        bytt(tabell, ...SPAKER.filter(([id]) => ut.provd[id]).map(([id, navn]) => linje(`${navn} ${T.prosent} %`, `${nf.format(ut.provd[id])} ${T.enhet}`)));
+        provdBoks.classList.toggle("skjult", !Object.keys(ut.provd).length);
+        if (SPAKER.every(([id]) => ut.provd[id])) klar();
+        else if (!ut.ferdig) { svar.className = "tilbake"; svar.textContent = ut.spak ? `Prøvd ${Object.keys(ut.provd).length} av 3 spaker med ${T.prosent} prosent.` : "Velg en spak for å se hva den gjør med nullpunktet."; }
+      };
+      gl = glider(C, { navn: "Endring", min: 0, maks: 15, steg: 1, verdi: ut.p, fmt: (v) => v + " %", ved: (v) => { ut.p = v; if (ut.spak) tegn(); } });
+      kontroll = [knapper, gl, el("p", { class: "kilder" }, `Når du velger en spak, står den på ${T.prosent} prosent. Dra i glidebryteren for å prøve andre tall.`)];
+      tegn();
+      visSvar = () => { SPAKER.forEach(([id]) => { ut.provd[id] = M.np(M.medSpak(T, id, T.prosent)); }); tegn(); };
+      vsKnapp = visSvarKnapp(C, ut, () => { visSvar(); klar(); });
+      return el("div", { class: "ko-steg" }, el("h2", { tabindex: "-1" }, "Prøv selv"), el("p", null, s.oppgave), kontroll, fig, linjer, provdBoks, svar, vsKnapp);
+    }
+    vsKnapp = visSvarKnapp(C, ut, () => { visSvar(); klar(); });
+    return el("div", { class: "ko-steg" }, el("h2", { tabindex: "-1" }, "Prøv selv"), el("p", null, s.oppgave), kontroll, fig, linjer, svar, vsKnapp);
+  }
+  /* Den som står fast, skal komme videre: svaret kan vises, og økta fortsetter. */
+  function visSvarKnapp(C, ut, klar) {
+    if (ut.ferdig) return null;
+    const rad = C.el("div", { class: "knapperad" }, C.el("button", { class: "knapp liten ko-vis-svar", type: "button", onclick: () => { ut.vist = true; klar(); } }, "Vis svaret"));
+    return rad;
+  }
+  function stegKort(C, I, kap, s) {
+    const f = finnGrunn(I, s); if (!f) return null;
+    return C.el("div", { class: "ko-steg" }, C.el("h2", { class: "ko-liten", tabindex: "-1" }, "Forklaringen"), C.grunnEtt(I, kap, f.g, f.i));
+  }
+  function stegFlervalg(C, I, q, etikett, tilstand, nokkel, ferdig, medTeller) {
+    const svart = tilstand.svar = tilstand.svar || {}, talt = tilstand.talt = tilstand.talt || {};
+    const kopi = Object.assign({}, q, { etikett });
+    const kort = C.flervalgKort(kopi, 0, (ok, stille) => {
+      if (!stille && !talt[nokkel]) { talt[nokkel] = true; if (medTeller) { tilstand.av++; if (ok) tilstand.riktig++; else tilstand.feil.push(q.sp); } }
+      ferdig();
+    }, I, { valgt: svart[nokkel], lagre: (j) => { svart[nokkel] = j; } });
+    return C.el("div", { class: "ko-steg" }, C.el("h2", { class: "ko-liten", tabindex: "-1" }, etikett), kort);
+  }
+
+  /* ---------- én økt ---------- */
+  const TILSTAND = {};   // lever så lenge siden er åpen: studenten kan gå ut og inn av økta uten å miste svarene
+  function vis(rot, C, kap, nr) {
+    const el = C.el, x = C.finnKap(kap), I = x.innhold, liste = okter(kap), T = D()[kap].tall || {};
+    nr = Number(nr) || 0;
+    if (!nr || !liste[nr - 1]) return visOversikt(rot, C, kap);
+    const o = liste[nr - 1], nokkel = kap + "/" + nr;
+    if (TILSTAND[nokkel] && TILSTAND[nokkel].lagret) delete TILSTAND[nokkel];   // en økt som er fullført, begynner forfra neste gang den åpnes
+    const S = TILSTAND[nokkel] = TILSTAND[nokkel] || { i: 0, riktig: 0, av: 0, feil: [], svar: {}, startet: false };
+    /* Steg som peker på noe som ikke finnes i kapittelfila, hoppes over (sjekk_kortokt.js melder dem før bygg). */
+    const steg = o.steg.filter(s => s.type === "kort" ? finnGrunn(I, s) : s.type === "flervalg" ? finnFlervalg(I, s) : s.type === "gjensyn" ? nr > 1 : true);
+    if (!S.startet) { S.startet = true; tell(`okt-start-${kap}-${nr}`); }
+    bytt(C.sti, el("span", { onclick: () => C.gaaTil("/") }, "Forside"), " › ", el("span", { onclick: () => C.gaaTil(`/kap/${kap}/les`) }, `Kap. ${x.kap.kap} ${x.kap.tittel}`), " › ", `Kort økt ${nr}`);
+    document.documentElement.style.setProperty("--aksent", x.del.farge);
+
+    const stolpe = el("i"), stegTekst = el("span"), boks = el("div", { class: "kort ko-boks" });
+    const tilbakeKn = el("button", { class: "knapp", type: "button", onclick: () => { if (S.i > 0) { S.i--; tegn(true); } } }, "‹ Tilbake");
+    const videreKn = el("button", { class: "knapp primar ko-videre", type: "button", onclick: () => { if (S.i < steg.length - 1) { S.i++; tegn(true); } } }, "Videre ›");
+    const fremdrift = el("div", { class: "stolpe ko-stolpe", role: "progressbar", "aria-valuemin": "1", "aria-valuemax": String(steg.length), "aria-label": "Steg i økta" }, stolpe);
+    const laas = (paa) => { videreKn.disabled = !!paa; videreKn.classList.toggle("ko-venter", !!paa); };
+    const antFlervalg = steg.filter(s => s.type === "flervalg").length;
+
+    function tegn(flytt) {
+      const s = steg[S.i], siste = S.i === steg.length - 1;
+      stolpe.style.width = Math.round(100 * (S.i + 1) / steg.length) + "%";
+      fremdrift.setAttribute("aria-valuenow", String(S.i + 1));
+      stegTekst.textContent = `Steg ${S.i + 1} av ${steg.length}`;
+      tilbakeKn.disabled = S.i === 0; videreKn.classList.toggle("skjult", siste); laas(false);
+      let inn = null;
+      if (s.type === "start") inn = stegStart(C, o, s);
+      else if (s.type === "gjett") inn = stegGjett(C, T, s, S);
+      else if (s.type === "utforsk") { laas(!(S.utforsk && S.utforsk.ferdig)); inn = stegUtforsk(C, T, s, S, () => laas(false)); }
+      else if (s.type === "kort") inn = stegKort(C, I, kap, s);
+      else if (s.type === "flervalg") {
+        const q = finnFlervalg(I, s), n = steg.slice(0, S.i + 1).filter(z => z.type === "flervalg").length;
+        laas(S.svar["f" + S.i] === undefined);
+        inn = stegFlervalg(C, I, q, `Spørsmål ${n} av ${antFlervalg}`, S, "f" + S.i, () => laas(false), true);
+      } else if (s.type === "gjensyn") {
+        const forrige = liste[nr - 2], fg = gjort(kap, nr - 1), Iq = (I.flervalg || []);
+        const kandidater = forrige.steg.filter(z => z.type === "flervalg").map(z => finnFlervalg(I, z)).filter(Boolean);
+        const q = (fg && fg.feil || []).map(sp => Iq.find(z => z.sp === sp)).filter(Boolean)[0] || kandidater[0];
+        if (!q) { S.i++; return tegn(flytt); }
+        laas(S.svar["g" + S.i] === undefined);
+        inn = stegFlervalg(C, I, q, `Fra forrige økt: ${forrige.tittel}`, S, "g" + S.i, () => laas(false), false);
+      } else if (s.type === "slutt") inn = stegSlutt(C, I, kap, nr, o, steg, S, T);
+      bytt(boks, inn || el("p", null, "Dette steget mangler innhold. Gå videre."));
+      if (flytt) { window.scrollTo(0, 0); const h = boks.querySelector("h2[tabindex]"); if (h) try { h.focus({ preventScroll: true }); } catch (e) { } }
+    }
+    bytt(rot, 
+      C.verktoylinje([["← Kapitlet", () => C.gaaTil(`/kap/${kap}/les`)], ["Alle øktene", () => C.gaaTil(`/okt/${kap}`)]]),
+      el("div", { class: "ko-topp" },
+        el("span", { class: "merkelapp" }, `Kort økt ${nr} av ${liste.length} · omtrent ${o.minutter} minutter`),
+        el("h1", null, o.tittel),
+        el("div", { class: "ko-fremdrift" }, fremdrift, stegTekst)),
+      boks,
+      el("div", { class: "ko-nav" }, tilbakeKn, videreKn),
+      C.varsel(), C.bunn());
+    tegn(false);
+  }
+
+  function stegSlutt(C, I, kap, nr, o, steg, S, T) {
+    const el = C.el, liste = okter(kap), neste = liste[nr];
+    if (!S.lagret) {
+      S.lagret = true;
+      L.okt[kap] = L.okt[kap] || {};
+      L.okt[kap][nr] = { ferdig: idag(), riktig: S.riktig, av: S.av, feil: S.feil.slice(0, 6) };
+      lagre(); tell(`okt-ferdig-${kap}-${nr}`);
+    }
+    const husk = steg.filter(s => s.type === "kort").map(s => finnGrunn(I, s)).filter(f => f && f.g.husk).map(f => f.g.husk);
+    const np = T.pris ? M.np(T) : null;
+    const gjett = typeof S.gjett === "number" && np !== null
+      ? el("p", null, S.gjett === np ? `Du anslo ${nf.format(S.gjett)} ${T.enhet}, og det er nullpunktet.` : `Du anslo ${nf.format(S.gjett)} ${T.enhet}. Nullpunktet er ${nf.format(np)}, altså ${nf.format(Math.abs(np - S.gjett))} ${S.gjett < np ? "flere" : "færre"} enn du trodde.`) : null;
+    const videre = neste
+      ? el("a", { class: "knapp primar", href: `#/okt/${kap}/${nr + 1}` }, `Neste økt: ${neste.tittel}`)
+      : el("a", { class: "knapp primar", href: `#/kap/${kap}/ov` }, "Øv på hele kapitlet");
+    return el("div", { class: "ko-steg ko-slutt" },
+      el("p", { class: "ko-dagens" }, "Dagens spørsmål"),
+      el("h2", { class: "ko-sporsmal", tabindex: "-1" }, "«" + o.sporsmal + "»"),
+      el("p", { class: "ko-svar" }, o.svar),
+      gjett,
+      S.av ? el("p", { class: "ko-resultat" }, el("b", null, `${S.riktig} av ${S.av} riktige`), S.feil.length ? (neste ? ". Ett av spørsmålene du bommet på, kommer igjen i starten av neste økt." : ". Spørsmålene du bommet på, finner du igjen i Øv.") : ".") : null,
+      husk.length ? el("div", { class: "ko-husk" }, el("h3", null, "Ta med deg"), husk.map(h => el("div", { class: "g-rad g-husk" }, el("b", null, "Husk"), el("span", null, h)))) : null,
+      el("div", { class: "knapperad ko-videre-rad" }, videre,
+        el("a", { class: "knapp", href: `#/kap/${kap}/les` }, "Les hele kapitlet"),
+        L.start ? el("a", { class: "knapp", href: "#/start" }, "Til planen") : null));
+  }
+
+  /* ---------- oversikt over øktene i et kapittel ---------- */
+  function visOversikt(rot, C, kap) {
+    const el = C.el, x = C.finnKap(kap), liste = okter(kap), st = status(kap);
+    bytt(C.sti, el("span", { onclick: () => C.gaaTil("/") }, "Forside"), " › ", el("span", { onclick: () => C.gaaTil(`/kap/${kap}/les`) }, `Kap. ${x.kap.kap} ${x.kap.tittel}`), " › Korte økter");
+    document.documentElement.style.setProperty("--aksent", x.del.farge);
+    bytt(rot, 
+      C.verktoylinje([["← Kapitlet", () => C.gaaTil(`/kap/${kap}/les`)]]),
+      el("div", { class: "ko-topp" },
+        el("span", { class: "merkelapp" }, `${x.del.navn} · kapittel ${x.kap.kap}`),
+        el("h1", null, `Korte økter: ${x.kap.tittel}`),
+        el("p", null, `${liste.length} økter på til sammen omtrent ${st.minutter} minutter. Hver økt begynner med en oppgave og slutter med svaret på dagens spørsmål.`)),
+      liste.map((o, i) => {
+        const g = gjort(kap, i + 1);
+        return el("div", { class: "kort ko-rad" },
+          el("div", { class: "ko-rad-tekst" },
+            el("span", { class: "merkelapp" + (g ? " grunn" : "") }, g ? `Gjort ${datoKort(g.ferdig)}${g.av ? ` · ${g.riktig} av ${g.av} riktige` : ""}` : `Økt ${i + 1} · omtrent ${o.minutter} minutter`),
+            el("h3", null, o.tittel), el("p", null, "«" + o.sporsmal + "»")),
+          el("a", { class: "knapp" + (!g && st.neste === i + 1 ? " primar" : ""), href: `#/okt/${kap}/${i + 1}`, onclick: () => { delete TILSTAND[kap + "/" + (i + 1)]; } }, g ? "Ta økta på nytt" : "Start økta"));
+      }),
+      el("p", { class: "kilder" }, "Øktene følger de samme tre øktene som presentasjonene i kapitlet. Hele fagstoffet står i Les, og alle spørsmålene i Øv."),
+      C.varsel(), C.bunn());
+  }
+
+  /* Stripe i kapitlet: viser at kapitlet har korte økter, og hvor studenten er. */
+  function banner(C, kap) {
+    if (!finnes(kap)) return null;
+    const el = C.el, st = status(kap), liste = okter(kap), neste = st.neste || 1;
+    return el("div", { class: "ko-banner" },
+      el("div", null, el("b", null, "Korte økter"), el("span", null, st.ferdige ? ` · ${st.ferdige} av ${st.antall} gjort` : ` · ${st.antall} økter à omtrent ${Math.round(st.minutter / st.antall)} minutter`)),
+      el("div", { class: "knapperad" },
+        el("a", { class: "knapp primar liten", href: `#/okt/${kap}/${neste}` }, st.neste ? `${st.ferdige ? "Fortsett" : "Start"}: ${liste[neste - 1].tittel}` : "Ta øktene på nytt"),
+        el("a", { class: "knapp liten", href: `#/okt/${kap}` }, "Se øktene")));
+  }
+
+  /* ---------- «Start her»: tre spørsmål og en plan ---------- */
+  const MAAL = [["forstaa", "Forstå det viktigste"], ["prove", "Øve til prøve eller fagsamtale"], ["regne", "Regne sikkert"]];
+  const MINUTTER = [5, 10, 20];
+  /* Stegene i planen er de appen faktisk har for kapitlet. Tidene er anslag (se LES_MEG, 2.40.0). */
+  function planSteg(C, s) {
+    const x = C.finnKap(s.kap); if (!x || !x.innhold) return [];
+    const I = x.innhold, l = C.kapData(s.kap), ut = [];
+    const sett = (n) => !!L.sett[s.kap + "/" + n], merk = (n) => () => { L.sett[s.kap + "/" + n] = true; lagre(); };
+    if (finnes(s.kap)) okter(s.kap).forEach((o, i) => ut.push({ navn: `Kort økt ${i + 1}: ${o.tittel}`, min: o.minutter || 6, href: `#/okt/${s.kap}/${i + 1}`, ferdig: !!gjort(s.kap, i + 1), hel: true }));
+    else ut.push({ navn: "Les: det viktigste, enkelt forklart", min: 10, href: `#/kap/${s.kap}/les`, ferdig: !!l.lest });
+    const nF = (I.flervalg || []).length, nR = (I.regne || []).length;
+    const harKalk = !!(I.kalkulator || (I.kalkulatorer && I.kalkulatorer.length));
+    if (s.maal === "regne" && harKalk) ut.push({ navn: "Se og regn: kalkulatoren", min: 8, href: `#/kap/${s.kap}/se`, ferdig: sett("se"), merk: merk("se") });
+    ut.push({ navn: s.maal === "regne" && nR ? `Øv: ${nF} flervalg og ${nR} regneoppgaver` : `Øv: ${nF} flervalg med hint`, min: Math.max(5, Math.round(nF * 0.7) + (s.maal === "regne" ? nR * 2 : 0)), href: `#/kap/${s.kap}/ov`, ferdig: !!(l.ov && l.ov.total > 0) });
+    if (s.maal === "prove") {
+      ut.push({ navn: `Prøv: ${C.O.proveAntall} spørsmål uten hint`, min: 8, href: `#/kap/${s.kap}/prov`, ferdig: !!(l.prove && l.prove.best >= C.O.bestaattProsent) });
+      if (I.eksamen) ut.push({ navn: "Eksamen: case og muntlige spørsmål", min: 15, href: `#/kap/${s.kap}/eks`, ferdig: !!(l.eksamen && l.eksamen.vist) });
+    }
+    /* Fordeling på dager: et steg som er lengre enn dagens minutter, går over flere dager. */
+    let dag = 1, brukt = 0;
+    ut.filter(a => !a.ferdig).forEach(a => {
+      if (brukt > 0 && brukt + a.min > s.min) { dag++; brukt = 0; }
+      a.dag = dag; const dager = a.hel ? 1 : Math.max(1, Math.ceil(a.min / s.min));
+      if (dager > 1) { a.tilDag = dag + dager - 1; dag = a.tilDag + 1; brukt = 0; } else { brukt += a.min; if (brukt >= s.min) { dag++; brukt = 0; } }
+    });
+    return ut;
+  }
+  const planDager = (steg) => steg.reduce((m, a) => Math.max(m, a.tilDag || a.dag || 0), 0);
+  const dagerTil = (iso) => { if (!iso) return null; const [y, m, d] = iso.split("-").map(Number); const n = new Date(); return Math.round((new Date(y, m - 1, d) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000); };
+
+  function visStart(rot, C, endre) {
+    const el = C.el;
+    bytt(C.sti, el("span", { onclick: () => C.gaaTil("/") }, "Forside"), " › Start her");
+    if (L.start && endre !== "endre" && C.finnKap(L.start.kap)) return visPlan(rot, C);
+    const s = Object.assign({ kap: "", maal: "", min: 0, dato: "" }, L.start || {});
+    if (!s.kap) { const sis = C.sisteKap(); if (sis) s.kap = sis; }
+    const feil = el("p", { class: "tilbake feil skjult", role: "alert" });
+    const rydd = () => { feil.className = "tilbake feil skjult"; feil.textContent = ""; };
+    const velg = el("select", { class: "ko-velg", id: "ko-kap", onchange: (e) => { s.kap = e.target.value; rydd(); } },
+      el("option", { value: "" }, "Velg kapittel"),
+      LOM.deler.map(d => el("optgroup", { label: d.navn }, d.kapitler.filter(k => LOM.innhold[k.id]).map(k => el("option", Object.assign({ value: k.id }, s.kap === k.id ? { selected: "selected" } : {}), `Kap. ${k.kap} ${k.tittel}${finnes(k.id) ? " · korte økter" : ""}`)))));
+    const valg = (alt, felt, fmt) => { const rad = el("div", { class: "ko-valg", role: "group" });
+      const tegn = () => bytt(rad, alt.map(a => { const [v, t] = Array.isArray(a) ? a : [a, fmt(a)]; return el("button", { class: "knapp ko-valgknapp" + (s[felt] === v ? " aktiv" : ""), type: "button", "aria-pressed": s[felt] === v ? "true" : "false", onclick: () => { s[felt] = v; rydd(); tegn(); } }, t); }));
+      tegn(); return rad; };
+    const dato = el("input", { type: "date", class: "ko-velg", id: "ko-dato", min: idag(), value: s.dato || "", onchange: (e) => { s.dato = e.target.value; } });
+    const lag = () => {
+      const mangler = !s.kap ? "Velg kapitlet du jobber med." : !s.maal ? "Velg hva du vil få til." : !s.min ? "Velg hvor mange minutter du har per dag." : "";
+      if (mangler) { feil.textContent = mangler; feil.className = "tilbake feil"; return; }
+      const ny = !L.start; L.start = { kap: s.kap, maal: s.maal, min: s.min, dato: s.dato || "", laget: idag() }; lagre();
+      tell(`start-her-${s.maal}-${s.min}`); if (ny) tell("start-her-ny");
+      if (location.hash === "#/start") visPlan(rot, C); else C.gaaTil("/start");
+    };
+    bytt(rot, 
+      C.verktoylinje([["← Forside", () => C.gaaTil("/")]]),
+      el("div", { class: "ko-topp" }, el("h1", null, "Start her"), el("p", null, "Tre spørsmål, så får du en plan med stegene appen har for kapitlet ditt. Svarene lagres bare på denne enheten.")),
+      el("div", { class: "kort ko-skjema" },
+        el("label", { class: "ko-led", for: "ko-kap" }, el("span", { class: "ko-nr" }, "1"), "Hvilket kapittel jobber du med nå?"), velg,
+        el("div", { class: "ko-led" }, el("span", { class: "ko-nr" }, "2"), "Hva vil du få til?"), valg(MAAL, "maal"),
+        el("div", { class: "ko-led" }, el("span", { class: "ko-nr" }, "3"), "Hvor mange minutter har du per dag?"), valg(MINUTTER, "min", (m) => `${m} minutter`),
+        el("label", { class: "ko-led ko-valgfri", for: "ko-dato" }, "Dato for prøven eller fagsamtalen, hvis du har en"), dato,
+        feil,
+        el("div", { class: "knapperad" }, el("button", { class: "knapp primar", type: "button", onclick: lag }, "Lag planen"))),
+      C.bunn());
+  }
+  function visPlan(rot, C) {
+    const el = C.el, s = L.start, x = C.finnKap(s.kap), steg = planSteg(C, s);
+    const igjen = steg.filter(a => !a.ferdig), dager = planDager(steg), neste = igjen[0], til = dagerTil(s.dato);
+    const maalNavn = (MAAL.find(m => m[0] === s.maal) || [, ""])[1];
+    let datoTekst = null;
+    if (til !== null && igjen.length) {
+      datoTekst = til < 0 ? "Datoen du la inn, er passert. Endre svarene for å legge inn en ny."
+        : til === 0 ? `Datoen du la inn, er i dag. Det gjenstår ${igjen.length} steg.`
+        : til >= dager ? `Det er ${til} ${til === 1 ? "dag" : "dager"} til datoen du la inn. Planen tar ${dager}, så du har ${til - dager} ${til - dager === 1 ? "dag" : "dager"} å gå på.`
+        : `Det er ${til} ${til === 1 ? "dag" : "dager"} til datoen du la inn, og planen tar ${dager}. Sett av flere minutter per dag, eller ta to steg på noen av dagene.`;
+    }
+    bytt(rot, 
+      C.verktoylinje([["← Forside", () => C.gaaTil("/")]], el("button", { class: "knapp liten", type: "button", onclick: () => C.gaaTil("/start/endre") }, "Endre svarene")),
+      el("div", { class: "ko-topp" },
+        el("span", { class: "merkelapp" }, `${maalNavn} · ${s.min} minutter per dag`),
+        el("h1", null, "Planen din"),
+        el("p", null, `Kapittel ${x.kap.kap} ${x.kap.tittel}. `, igjen.length ? `${igjen.length} av ${steg.length} steg gjenstår, fordelt på ${dager} ${dager === 1 ? "dag" : "dager"}. Tidene er anslag.` : "Alle stegene i planen er gjort."),
+        datoTekst ? el("p", { class: "ko-dato" }, datoTekst) : null),
+      el("div", { class: "kort" },
+        el("table", { class: "tab ko-plan" },
+          el("thead", null, el("tr", null, el("th", null, "Dag"), el("th", null, "Steg"), el("th", { class: "num" }, "Tid"))),
+          el("tbody", null, steg.map(a => el("tr", { class: a.ferdig ? "ko-gjort" : a === neste ? "ko-neste" : "" },
+            el("td", null, a.ferdig ? "–" : a.tilDag ? `${a.dag}–${a.tilDag}` : String(a.dag)),
+            el("td", null, el("a", { href: a.href, onclick: a.merk || null }, a.navn), el("small", { class: "ko-status" }, a.ferdig ? "✓ Gjort" : a === neste ? "Neste steg" : "Gjenstår")),
+            el("td", { class: "num" }, `${a.min} min`))))),
+        el("div", { class: "knapperad" },
+          neste ? el("a", { class: "knapp primar", href: neste.href, onclick: neste.merk || null }, `Start: ${neste.navn}`) : el("a", { class: "knapp primar", href: "#/start/endre" }, "Lag plan for et nytt kapittel"),
+          el("button", { class: "knapp", type: "button", onclick: () => { if (window.confirm("Slette planen? Framdriften i kapitlene beholdes.")) { L.start = null; lagre(); C.gaaTil("/"); } } }, "Slett planen"))),
+      el("p", { class: "kilder" }, "Planen lagres bare i nettleseren på denne enheten. Ingen andre ser den."),
+      C.bunn());
+  }
+  /* Knappen på forsiden: «Start her» for nye, «Planen din» med neste steg for dem som har en plan. */
+  function heroKnapp(C, primar) {
+    const el = C.el, kl = "hero-knapp" + (primar ? "" : " sekundaer");
+    if (L.start && C.finnKap(L.start.kap)) {
+      const neste = planSteg(C, L.start).filter(a => !a.ferdig)[0];
+      return el("a", { class: kl, href: "#/start" }, el("span", null, el("small", null, neste ? "Planen din · neste steg" : "Planen din"), neste ? (neste.navn.length > 34 ? neste.navn.slice(0, 33) + "…" : neste.navn) : "Alle steg er gjort"), C.ikon("pil"));
+    }
+    return el("a", { class: kl, href: "#/start" }, el("span", null, el("small", null, primar ? "Ny her?" : "Tre spørsmål, så en plan"), "Start her"), C.ikon("pil"));
+  }
+
+  return { finnes, okter, status, vis, visStart, banner, heroKnapp, harPlan: () => !!L.start, _M: M, _finnFlervalg: finnFlervalg, _finnGrunn: finnGrunn, _planSteg: planSteg };
+})();
+
+
 /* ===================== Innspill: meld feil, gi tilbakemelding, foreslå forbedringer =====================
    Knapp i topplinja (#innspill) og lenke i bunnen av hver side åpner et skjema.
    Innspillet lagres anonymt i Supabase-tabellen lom_innspill (RLS: bare innsetting for anon,
@@ -63554,6 +64134,8 @@ LOM.pwa = (function () {
     if (a === "video") return "Video";
     if (a === "drift") return "Ukens drift";
     if (a === "breakout") return "Breakout";
+    if (a === "okt" && finnKap(b)) return c ? "Kort økt " + c : "Korte økter";
+    if (a === "start") return "Start her";
     return "Forsiden";
   }
   function oppdaterTilbake() {
@@ -63586,6 +64168,8 @@ LOM.pwa = (function () {
     else if (a === "video") visVideo(b ? decodeURIComponent(b) : "");
     else if (a === "drift" && LOM.drift) visDrift();
     else if (a === "breakout" && LOM.breakout) visBreakout(b, c);
+    else if (a === "okt" && LOM.kortokt && LOM.kortokt.finnes(b) && finnKap(b) && finnKap(b).innhold) LOM.kortokt.vis(rot, KO(), b, c);
+    else if (a === "start" && LOM.kortokt) LOM.kortokt.visStart(rot, KO(), b);
     else visForside();
     pakkTabeller();
     if (typeof pkOppdaterKnapper === "function") pkOppdaterKnapper();
@@ -64017,7 +64601,10 @@ LOM.pwa = (function () {
     const forste = tilgj[0];
     const cta = sis
       ? el("a", { class: "hero-knapp", href: `#/kap/${sis.x.kap.id}/${sis.fane}` }, el("span", null, el("small", null, "Fortsett der du slapp"), `Kap. ${sis.x.kap.kap} ${sis.x.kap.tittel}`), ikon("pil"))
+      : LOM.kortokt ? LOM.kortokt.heroKnapp(KO(), true)
       : el("a", { class: "hero-knapp", href: `#/kap/${forste.kap.id}/les` }, el("span", null, el("small", null, "Ny her?"), "Start med kapittel 1"), ikon("pil"));
+    /* «Start her» (2.40.0): nye studenter får den som hovedknapp; de som alt er i gang, får den ved siden av «Fortsett der du slapp». */
+    const startHer = sis && LOM.kortokt ? LOM.kortokt.heroKnapp(KO(), false) : null;
     /* Studieplanene (uke, tid, rom, tema, kapittel og frister per klasse) ligger som egne sider ved siden av appen på GitHub Pages:
        studieplan/ (klasseliste) og studieplan/<KLASSE>.html. Fra nedlastet fil pekes det til nettutgaven. */
     const studieplanUrl = (/^https?:$/.test(location.protocol) ? "" : (O.nettadresse || "")) + "studieplan/";
@@ -64043,7 +64630,7 @@ LOM.pwa = (function () {
         el("span", { class: "hero-merke" }, O.undertittel),
         el("h1", null, O.tittel),
         el("p", { class: "hero-ingress" }, "Økonomistyring, organisasjon og ledelse og markedsforståelse — forklart med tall og situasjoner fra elektrobransjen, med kalkulatorer du kan leke med og øvelser som gir deg begrunnelsen, ikke bare fasiten."),
-        el("div", { class: "hero-knapper" }, cta, driftKnapp(), breakoutKnapp(), studieplan, podkast, video),
+        el("div", { class: "hero-knapper" }, cta, startHer, driftKnapp(), breakoutKnapp(), studieplan, podkast, video),
         el("label", { class: "hero-sok" }, ikon("sok"), sokFelt),
         fremdrift));
 
@@ -64271,7 +64858,7 @@ LOM.pwa = (function () {
       return el("button", { class: f === fane ? "aktiv" : "", onclick: () => gaaTil(`/kap/${id}/${f}`) }, n, gjort ? el("span", { class: "prikk", title: "Gjort" }) : null);
     }));
     const innholdBoks = el("div");
-    rot.replaceChildren(...[linje, topp, faneRad, lager.laerer ? laererBoks(I, id) : null, innholdBoks, varsel(), bunn()].filter(Boolean));
+    rot.replaceChildren(...[linje, topp, LOM.kortokt ? LOM.kortokt.banner(KO(), id) : null, faneRad, lager.laerer ? laererBoks(I, id) : null, innholdBoks, varsel(), bunn()].filter(Boolean));
     ({ les: visLes, se: visSe, ov: visOv, prov: visProv, eks: visEksamen })[fane] ? ({ les: visLes, se: visSe, ov: visOv, prov: visProv, eks: visEksamen })[fane](I, id, innholdBoks) : visLes(I, id, innholdBoks);
     if (SOK_MAAL) { const maal = SOK_MAAL; SOK_MAAL = null; setTimeout(() => hoppTil(innholdBoks, maal), 60); }
   }
@@ -64571,10 +65158,21 @@ LOM.pwa = (function () {
     return el("div", { class: "kort grunn" },
       el("div", { class: "g-topp" }, el("h2", null, "Det viktigste, enkelt forklart"), el("span", { class: "merkelapp grunn" }, "Grunn")),
       el("p", { class: "kilder" }, "Dette holder for å henge med i timen og løse de enkle oppgavene. Hvert kort svarer på hva det er, hvem som bruker det, og hvorfor det betyr noe. Under finner du hele teorien."),
-      I.grunn.map((g, i) => el("div", { class: "g-kort", id: `g-${id}-${i + 1}` },
+      I.grunn.map((g, i) => grunnEtt(I, id, g, i, RK, rad)));
+  }
+  /* Ett grunnkort. Brukes av Les-fanen og av de korte øktene (motor/kortokt.js), slik at kortet er det samme begge steder. */
+  function grunnEtt(I, id, g, i, RK, rad) {
+    if (!RK) { RK = {}; (((LOM.regning || {})[id] || {}).kort || []).forEach(r => { RK[r.overskrift] = r; }); }
+    rad = rad || ((merke, tekst, kl) => tekst ? el("div", { class: "g-rad" + (kl ? " " + kl : "") }, el("b", null, merke), el("span", null, tekstMedNoter(tekst))) : null);
+    return el("div", { class: "g-kort", id: `g-${id}-${i + 1}` },
         el("h3", null, el("span", { class: "g-nr" }, String(i + 1)), g.overskrift),
         personLinjer(id, i + 1),
-        rad("Hva", g.hva), rad("Hvem", g.hvem), rad("Hvorfor", g.hvorfor), rad(g.etikett || I.grunnEtikett || "Hos Nordlys", (RK[g.overskrift] && RK[g.overskrift].eksempelNy) || g.eksempel, "g-eks"), figur(g.figur), regnBlokk(RK[g.overskrift]), personPaneler(id, i + 1), rad("Husk", g.husk, "g-husk"))));
+        rad("Hva", g.hva), rad("Hvem", g.hvem), rad("Hvorfor", g.hvorfor), rad(g.etikett || I.grunnEtikett || "Hos Nordlys", (RK[g.overskrift] && RK[g.overskrift].eksempelNy) || g.eksempel, "g-eks"), figur(g.figur), regnBlokk(RK[g.overskrift]), personPaneler(id, i + 1), rad("Husk", g.husk, "g-husk"));
+  }
+  /* Hjelperne de korte øktene og «Start her» trenger fra motoren (2.40.0). kapData leser uten å opprette noe i lageret. */
+  function KO() {
+    return { el, gaaTil, melding, verktoylinje, bunn, varsel, flervalgKort, grunnEtt, finnKap, ikon, O, sti,
+      kapData: (id) => lager.kap[id] || {}, sisteKap: () => { const s = sisteKapittel(); return s ? s.x.kap.id : null; } };
   }
 
   /* Personene og modellene bak teoriene (kilde/innhold/00_teoretikere.js). Glenn 27.10.2026:
