@@ -15,10 +15,10 @@
 :root{
   color-scheme:light;
   --bg:#f6f5f2; --flate:#ffffff; --flate2:#f0efeb; --linje:#dcdad3;
-  --tekst:#1b1b1a; --tekst2:#55534e; --demp:#8a877f;
-  --ok:#2a78d6; --ma:#eb6834; --ol:#1baf7a;
-  --aksent:#2a78d6; --aksent-lys:#e3eefb;
-  --gronn:#1f8a3c; --gronn-lys:#e4f4e8; --rod:#c9342f; --rod-lys:#fbe6e5; --gul-lys:#fff4d6; --gul:#9a6a00;
+  --tekst:#1b1b1a; --tekst2:#55534e; --demp:#6a675f;
+  --ok:#1f63b5; --ma:#a33e0c; --ol:#0a6647; --pod:#6241d6; --vid:#236879;
+  --aksent:#1f63b5; --aksent-lys:#e3eefb; --paa-aksent:#ffffff; --paa-gronn:#ffffff; --paa-rod:#ffffff;
+  --gronn:#187332; --gronn-lys:#e4f4e8; --rod:#bd2d28; --rod-lys:#fbe6e5; --gul-lys:#fff4d6; --gul:#875c00;
   --serie1:#2a78d6; --serie2:#eb6834; --serie3:#8a877f;
   --radius:12px; --skygge:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
   --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -27,8 +27,8 @@
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#141517; --flate:#1e2023; --flate2:#26292d; --linje:#34383d;
-  --tekst:#ecebe6; --tekst2:#b7b4ab; --demp:#7f7c74;
-  --aksent-lys:#1d2a3d;
+  --tekst:#ecebe6; --tekst2:#b7b4ab; --demp:#a3a096;
+  --ok:#74aef5; --aksent:#74aef5; --aksent-lys:#1d2a3d; --paa-aksent:#0d1a2b; --ma:#ff9f73; --ol:#4fd6a1; --pod:#b9a6ff; --vid:#8fd3e4; --paa-gronn:#0b2412; --paa-rod:#2b0a09;
   --gronn:#4cc06a; --gronn-lys:#15301d; --rod:#f06b66; --rod-lys:#3a1a19; --gul-lys:#33290f; --gul:#e6b84a;
   --serie1:#3987e5; --serie2:#d95926; --serie3:#8a877f;
   --skygge:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);
@@ -66,7 +66,7 @@ button{font:inherit;cursor:pointer}
 @media(max-width:640px){.toppknapp{padding:0 10px}.toppknapp .tk{display:none}.topp{padding:0 12px;gap:8px}}
 .knapp{border:1px solid var(--linje);background:var(--flate);color:var(--tekst);border-radius:8px;padding:7px 13px;font-size:.92rem}
 .knapp:hover{background:var(--flate2)}
-.knapp.primar{background:var(--aksent);border-color:var(--aksent);color:#fff}
+.knapp.primar{background:var(--aksent);border-color:var(--aksent);color:var(--paa-aksent)}
 .knapp.primar:hover{filter:brightness(.95)}
 .knapp.liten{padding:4px 9px;font-size:.84rem}
 .merkelapp{display:inline-block;font-size:.76rem;padding:2px 8px;border-radius:999px;background:var(--flate2);color:var(--tekst2);border:1px solid var(--linje)}
@@ -93,7 +93,7 @@ button{font:inherit;cursor:pointer}
 .kapliste li:hover{background:var(--flate2)}
 .kapliste li.kommer{cursor:default;color:var(--demp)} .kapliste li.kommer:hover{background:transparent}
 .kapliste .nr{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:650;background:var(--flate2);color:var(--tekst2);flex:none}
-.kapliste li:not(.kommer) .nr{background:var(--farge);color:#fff}
+.kapliste li:not(.kommer) .nr{background:var(--farge);color:var(--paa-aksent)}
 .kapliste .tit{flex:1;font-size:.95rem}
 .kapliste .status{font-size:.78rem;color:var(--demp);white-space:nowrap}
 .varsel{background:var(--gul-lys);border:1px solid #f0dca0;border-radius:var(--radius);padding:12px 16px;font-size:.88rem;color:#5a4300;margin:26px 0 0}
@@ -358,7 +358,7 @@ textarea.eksamen-svar{width:100%;min-height:260px;font:inherit;font-size:.98rem;
 .sok-rad{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .sok-rad b{font-size:1rem}
 .sok-rad small{color:var(--demp);font-size:.8rem}
-.sok-merke{background:var(--farge,var(--aksent));color:#fff;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:650;white-space:nowrap}
+.sok-merke{background:var(--farge,var(--aksent));color:var(--paa-aksent);border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:650;white-space:nowrap}
 .sok-utdrag{margin:6px 0 0;font-size:.9rem;line-height:1.5;color:var(--tekst2)}
 .sok-utdrag mark{background:var(--gul-lys);color:inherit;padding:0 2px;border-radius:3px;font-weight:600}
 .sok-tom{background:var(--flate);border:1px solid var(--linje);border-radius:10px;padding:14px 16px}
@@ -371,7 +371,7 @@ textarea.eksamen-svar{width:100%;min-height:260px;font:inherit;font-size:.98rem;
 .moduser{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px;margin-top:12px}
 .modus{display:flex;flex-direction:column;gap:6px;position:relative;background:var(--flate);border:1px solid var(--linje);border-top:4px solid var(--m-farge,var(--aksent));border-radius:var(--radius);padding:16px 18px 54px;cursor:pointer;box-shadow:var(--skygge);transition:transform .14s,box-shadow .14s,border-color .14s}
 .modus:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.10)}
-.modus.les{--m-farge:#2a78d6} .modus.se{--m-farge:#7a5af0} .modus.ov{--m-farge:#eb6834} .modus.prov{--m-farge:#1baf7a} .modus.eks{--m-farge:#d64550}
+.modus.les{--m-farge:var(--ok)} .modus.se{--m-farge:var(--pod)} .modus.ov{--m-farge:var(--ma)} .modus.prov{--m-farge:var(--ol)} .modus.eks{--m-farge:var(--rod)}
 .modus-ikon{font-size:1.7rem;line-height:1}
 .modus-tekst b{display:block;font-size:1.08rem}
 .modus-tekst small{display:block;color:var(--m-farge,var(--aksent));font-weight:650;font-size:.8rem;margin:2px 0 6px}
@@ -413,7 +413,7 @@ textarea.eksamen-svar{width:100%;min-height:260px;font:inherit;font-size:.98rem;
 .temaer .etema.kommer { cursor: default; opacity: .72; background: transparent; border-left-style: dashed }
 .temaer .etema.kommer:hover { transform: none; box-shadow: none }
 .temaer .etema-nr { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
-  background: var(--farge); color: #fff; font-weight: 700; font-size: .95rem }
+  background: var(--farge); color:var(--paa-aksent); font-weight: 700; font-size: .95rem }
 .temaer .etema.kommer .etema-nr { background: transparent; color: var(--demp); border: 1px dashed var(--linje) }
 .temaer .etema-tekst b { display: block; font-size: 1.02rem; line-height: 1.3 }
 .temaer .etema-tekst p { margin: 5px 0 0; font-size: .87rem; color: var(--demp); line-height: 1.45 }
@@ -461,7 +461,7 @@ textarea.eksamen-svar{width:100%;min-height:260px;font:inherit;font-size:.98rem;
    kommer det opp nedenfra med en dempet bakgrunn bak. */
 .fb-knapp { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: flex; align-items: center; gap: 9px;
   padding: 12px 18px; border: none; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 600;
-  background: var(--aksent); color: #fff; box-shadow: 0 4px 16px rgba(0, 0, 0, .22);
+  background: var(--aksent); color:var(--paa-aksent); box-shadow: 0 4px 16px rgba(0, 0, 0, .22);
   transition: transform .14s ease, box-shadow .14s ease, opacity .14s ease }
 .fb-knapp:hover { transform: translateY(-2px); box-shadow: 0 7px 22px rgba(0, 0, 0, .28) }
 .fb-knapp.skjult { opacity: 0; pointer-events: none; transform: translateY(8px) }
@@ -539,7 +539,7 @@ textarea.eksamen-svar{width:100%;min-height:260px;font:inherit;font-size:.98rem;
 
 .pek-regnehjelp { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--aksent-lys);
   border-left: 3px solid var(--aksent); font-size: .88rem; line-height: 1.5; color: var(--tekst) }
-.pek-merke { display: inline-block; background: var(--aksent); color: #fff; border-radius: 999px;
+.pek-merke { display: inline-block; background: var(--aksent); color:var(--paa-aksent); border-radius: 999px;
   padding: 1px 9px; font-weight: 600; font-size: .82rem; white-space: nowrap }
 :root[data-theme="dark"] .pek-regnehjelp { background: #1b2a3d; border-color: var(--aksent) }
 
@@ -552,9 +552,9 @@ textarea.eksamen-svar{width:100%;min-height:260px;font:inherit;font-size:.98rem;
   background: none; font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer; padding: 10px 12px;
   color: var(--tekst2); border-radius: 9px; transition: background .12s ease, color .12s ease, box-shadow .12s ease }
 .fb-fane:hover { background: var(--flate); color: var(--tekst); border-color: var(--linje) }
-.fb-fane.valgt { background: var(--aksent); color: #fff; border-color: var(--aksent);
+.fb-fane.valgt { background: var(--aksent); color:var(--paa-aksent); border-color: var(--aksent);
   box-shadow: 0 2px 8px rgba(42, 120, 214, .28) }
-.fb-fane.valgt:hover { background: var(--aksent); color: #fff }
+.fb-fane.valgt:hover { background: var(--aksent); color:var(--paa-aksent) }
 .fb-fane-ikon { font-size: 1.05rem; line-height: 1 }
 
 .lomme { outline: none; max-width: 420px }
@@ -571,7 +571,7 @@ textarea.eksamen-svar{width:100%;min-height:260px;font:inherit;font-size:.98rem;
 .lomme-kn:active { background: var(--aksent-lys) }
 .lomme-kn.lys { background: var(--flate2); color: var(--tekst2) }
 .lomme-kn.op { background: var(--flate2); color: var(--aksent) }
-.lomme-kn.lik { background: var(--aksent); color: #fff; border-color: var(--aksent) }
+.lomme-kn.lik { background: var(--aksent); color:var(--paa-aksent); border-color: var(--aksent) }
 .lomme-kn.lik:hover { filter: brightness(1.08) }
 .lomme-hjelp { margin: 12px 0 0; font-size: .78rem; color: var(--demp); line-height: 1.45 }
 
@@ -579,7 +579,7 @@ textarea.eksamen-svar{width:100%;min-height:260px;font:inherit;font-size:.98rem;
 .ny-versjon { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 70;
   display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; border-radius: 999px;
   background: var(--tekst); color: var(--bg); box-shadow: 0 6px 22px rgba(0, 0, 0, .3); font-size: .9rem }
-.ny-versjon .knapp { background: var(--aksent); color: #fff; border-color: var(--aksent) }
+.ny-versjon .knapp { background: var(--aksent); color:var(--paa-aksent); border-color: var(--aksent) }
 .ny-versjon-lukk { background: none; border: none; color: inherit; opacity: .7; cursor: pointer; font-size: .95rem; padding: 2px 4px }
 .ny-versjon-lukk:hover { opacity: 1 }
 @media (max-width: 480px) { .ny-versjon { left: 12px; right: 12px; transform: none; justify-content: space-between; border-radius: 14px } }
@@ -620,7 +620,7 @@ select { max-width: 100% }
   .side { padding-left: 12px; padding-right: 12px }
   h1 { font-size: 1.35rem }
 }
-@media (max-width: 760px) {
+@media (max-width: 820px) {
   /* Fagkalkulatorene: inndata over resultat i stedet for ved siden av */
   .kalk { grid-template-columns: 1fr }
   .kalk > * { min-width: 0 }
@@ -676,8 +676,8 @@ select { max-width: 100% }
   padding: 11px 20px 11px 22px; border-radius: 14px; background: #fff; color: #10233a; font-weight: 700; font-size: 1.05rem;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .25); transition: transform .14s ease, box-shadow .14s ease }
 .hero-knapp span { display: flex; flex-direction: column; line-height: 1.25 }
-.hero-knapp small { font-weight: 600; font-size: .76rem; letter-spacing: .03em; text-transform: uppercase; color: var(--aksent) }
-.hero-knapp .ikon-svg { font-size: 1.3rem; color: var(--aksent) }
+.hero-knapp small { font-weight: 600; font-size: .76rem; letter-spacing: .03em; text-transform: uppercase; color: #1f63b5 }
+.hero-knapp .ikon-svg { font-size: 1.3rem; color: #1f63b5 }
 .hero-knapp:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .3) }
 .hero-knapper { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch }
 .hero-knapp.sekundaer { background: rgba(255, 255, 255, .14); color: #fff; border: 1px solid rgba(255, 255, 255, .45); backdrop-filter: blur(4px) }
@@ -728,7 +728,7 @@ a.modus { text-decoration: none; color: var(--tekst) }
 a.v { text-decoration: none; color: var(--tekst) }
 
 /* --- temasiden --- */
-.del-topp { position: relative; overflow: hidden; border-radius: 20px; margin: 4px 0 20px; color: #fff; min-height: 230px;
+.del-topp { position: relative; overflow: hidden; border-radius: 20px; margin: 4px 0 20px; color:var(--paa-aksent); min-height: 230px;
   display: flex; align-items: flex-end; background: var(--farge) var(--bilde, none) center / cover no-repeat }
 .del-topp::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 16, 28, .15) 0%, rgba(8, 16, 28, .82) 100%) }
 .del-topp-innhold { position: relative; display: flex; gap: 18px; align-items: flex-end; padding: 28px 30px; width: 100% }
@@ -796,7 +796,7 @@ a.v { text-decoration: none; color: var(--tekst) }
 .tilbakeknapp { flex: 0 0 auto; padding: 0 14px 0 10px; border-color: var(--aksent); color: var(--aksent); max-width: 34vw }
 .tilbakeknapp .ik { font-size: 1.35rem; line-height: 1; margin-top: -2px }
 .tilbakeknapp .tb-b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.tilbakeknapp:hover { background: var(--aksent); color: #fff }
+.tilbakeknapp:hover { background: var(--aksent); color:var(--paa-aksent) }
 .tilbakeknapp.skjult { display: none }
 @media (max-width: 1100px) { .tilbakeknapp .tb-b { display: none } }
 @media (max-width: 640px) { .tilbakeknapp { padding: 0 10px 0 8px; gap: 4px } .tilbakeknapp .tb-a { display: inline } }
@@ -871,7 +871,7 @@ a.kildelenke:hover, a.kildelenke:focus-visible { text-decoration-thickness: 2px 
 .merkelapp.dypere{background:var(--aksent-lys);color:var(--aksent);border-color:transparent;font-weight:650}
 .g-kort{border:1px solid var(--linje);border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--flate)}
 .g-kort h3{margin:0 0 8px;display:flex;align-items:center;gap:10px;font-size:1.08rem}
-.g-nr{width:26px;height:26px;border-radius:50%;background:var(--gronn);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex:none}
+.g-nr{width:26px;height:26px;border-radius:50%;background:var(--gronn);color:var(--paa-gronn);display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex:none}
 .g-rad{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:5px 0;border-top:1px dashed var(--linje);line-height:1.5}
 .g-rad:first-of-type{border-top:0}
 .g-rad b{color:var(--tekst2);font-size:.86rem;text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
@@ -922,8 +922,8 @@ body.utskrift details.dypere{border:0;background:transparent} body.utskrift deta
 .filliste li{display:flex;flex-direction:column;gap:6px}
 .filliste{align-items:start}
 .filliste li > a{min-height:44px}
-.filliste .fil-handling{align-self:flex-start;margin-top:6px;font-size:.8rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1.5px solid var(--aksent);color:var(--aksent);background:var(--kort,#fff);white-space:nowrap}
-.filliste .fil-handling.last{background:var(--aksent);color:#fff}
+.filliste .fil-handling{align-self:flex-start;margin-top:6px;font-size:.8rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1.5px solid var(--aksent);color:var(--aksent);background:var(--flate);white-space:nowrap}
+.filliste .fil-handling.last{background:var(--aksent);color:var(--paa-aksent)}
 .filliste .fil-status{font-size:.88rem;line-height:1.45;padding:10px 12px;border-radius:10px;background:var(--aksent-lys);color:var(--tekst);border:1px solid var(--aksent)}
 .filliste .fil-status p{margin:6px 0 0}
 .filliste .fil-status .fil-navn{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;word-break:break-all}
@@ -983,7 +983,7 @@ body.utskrift details.dypere{border:0;background:transparent} body.utskrift deta
 .soft-rad{display:flex;flex-direction:column;justify-content:center;font-weight:700;color:var(--tekst2);text-transform:uppercase;font-size:.85rem;letter-spacing:.04em}
 .soft-rad small{text-transform:none;font-weight:400;letter-spacing:0}
 .soft-rute{border-radius:12px;padding:12px 14px;color:#fff;min-height:150px}
-.soft-s{background:#1f5c8a} .soft-f{background:#b4542a} .soft-o{background:#2e7d4f} .soft-t{background:#6b3a5a}
+.soft-s{background:#1f5c8a} .soft-f{background:#a0461f} .soft-o{background:#256b42} .soft-t{background:#6b3a5a}
 .soft-hode{display:flex;align-items:center;gap:10px} .soft-hode b{display:block;font-size:1.05rem} .soft-hode small{opacity:.85}
 .soft-b{font-size:2.2rem;font-weight:800;line-height:1;opacity:.9}
 .soft-akse{display:block;margin-top:6px;opacity:.85;text-transform:uppercase;font-size:.75rem;letter-spacing:.05em}
@@ -1030,7 +1030,7 @@ table.tab.persontab{min-width:0}
 .topp{box-shadow:0 2px 10px rgba(0,0,0,.06);border-bottom:2px solid var(--linje)}
 .toppknapp{height:var(--knapp-h);background:var(--flate);border:2px solid var(--linje);font-weight:650}
 .toppknapp:hover{border-color:var(--aksent);color:var(--aksent)}
-.toppknapp.aktiv{background:var(--aksent);border-color:var(--aksent);color:#fff}
+.toppknapp.aktiv{background:var(--aksent);border-color:var(--aksent);color:var(--paa-aksent)}
 .toppknapp.podkastknapp{border-color:#7a5af0;color:#5b3fd1}
 :root[data-theme="dark"] .toppknapp.podkastknapp{color:#b9a6ff}
 .toppknapp.podkastknapp.aktiv{background:#7a5af0;color:#fff}
@@ -1053,9 +1053,9 @@ table.tab.persontab{min-width:0}
 .faner{position:sticky;top:60px;z-index:15;gap:6px;padding:6px;margin:0 0 22px;border:2px solid var(--linje);border-radius:14px;background:var(--flate2);box-shadow:var(--skygge);scrollbar-width:thin}
 .faner button{flex:1 0 auto;min-height:44px;margin:0;padding:10px 18px;border:2px solid transparent;border-radius:10px;font-size:1.02rem;font-weight:650;color:var(--tekst);background:transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .faner button:hover{background:var(--flate);border-color:var(--linje)}
-.faner button.aktiv{background:var(--aksent);color:#fff;border-color:var(--aksent);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.faner button.aktiv{background:var(--aksent);color:var(--paa-aksent);border-color:var(--aksent);box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .faner button .prikk{box-shadow:0 0 0 2px var(--flate)}
-.faner button.aktiv .prikk{background:#fff;box-shadow:none}
+.faner button.aktiv .prikk{background:var(--paa-aksent);box-shadow:none}
 /* Vanlige knapper: større, tydelig kant og trykkflate */
 .knapp{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--knapp-h);padding:8px 16px;border:2px solid var(--linje);border-radius:10px;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,transform .1s}
 .knapp:hover{border-color:var(--aksent);background:var(--aksent-lys)}
@@ -1171,7 +1171,7 @@ table.tab.at-scen th{text-transform:none;letter-spacing:0;font-size:.78rem;hyphe
 .drift-nr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--flate2);color:var(--tekst);font-weight:700;letter-spacing:0}
 .drift-kap{margin-left:auto;text-transform:none;letter-spacing:0;font-size:.82rem}
 .drift-valg{display:grid;gap:8px;margin:10px 0 4px} .drift-valg .knapp{text-align:left;white-space:normal;justify-content:flex-start;min-height:44px;height:auto;padding:10px 14px;line-height:1.35}
-.drift-valg .knapp.riktig{background:var(--gronn);border-color:var(--gronn);color:#fff} .drift-valg .knapp.galt{background:var(--rod);border-color:var(--rod);color:#fff} .drift-valg .knapp.fasit{outline:2px solid var(--gronn)}
+.drift-valg .knapp.riktig{background:var(--gronn);border-color:var(--gronn);color:var(--paa-gronn)} .drift-valg .knapp.galt{background:var(--rod);border-color:var(--rod);color:var(--paa-rod)} .drift-valg .knapp.fasit{outline:2px solid var(--gronn)}
 .drift-valg .knapp:disabled{opacity:1;cursor:default}
 .drift-svar{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--flate2);font-size:.95rem} .drift-svar p{margin:.4em 0 0}
 /* Se og lytt (2.28.0) */
@@ -1255,7 +1255,7 @@ table.tab.at-scen th{text-transform:none;letter-spacing:0;font-size:.78rem;hyphe
 .grafvalg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .grafvalg button{border:1.5px solid var(--linje);background:var(--flate);border-radius:999px;padding:6px 13px;font:inherit;font-size:.86rem;color:var(--tekst);cursor:pointer;min-height:36px}
 .grafvalg button:hover{border-color:var(--aksent)}
-.grafvalg button.aktiv{background:var(--aksent);border-color:var(--aksent);color:#fff;font-weight:650}
+.grafvalg button.aktiv{background:var(--aksent);border-color:var(--aksent);color:var(--paa-aksent);font-weight:650}
 .kake-del{cursor:pointer;transition:opacity .15s;outline:none}
 .varmekart td,.varmekart th{text-align:right;padding:7px 9px;font-variant-numeric:tabular-nums;font-size:.86rem;white-space:nowrap}
 .varmekart td.pos{background:rgba(31,138,60,.18)} .varmekart td.neg{background:rgba(201,52,47,.18)}
@@ -1326,6 +1326,17 @@ table.tab.ko-plan{min-width:0}
 /* 2.40.0: i mørkt oppsett sto «Riktig» og «Ikke riktig» med mørk tekst på mørk bunn (kontrast under 2 til 1). Gjelder alle flervalg, også i Øv. */
 :root[data-theme="dark"] .tilbake.riktig{color:var(--gronn)}
 :root[data-theme="dark"] .tilbake.feil{color:var(--rod)}
+
+/* 2.42.1: lesbart på mobil. Kort appnavn i topplinja, og alle fem fanene synlige uten å dra sidelengs. */
+#topp-tittel .tt-kort{display:none}
+@media (max-width:560px){#topp-tittel .tt-lang{display:none}#topp-tittel .tt-kort{display:inline}}
+@media (max-width:480px){.faner{gap:2px;padding:4px}.faner button{padding:9px 6px;font-size:.9rem}.faner button .prikk{margin-left:3px;width:7px;height:7px}}
+@media (max-width:640px){.g-steg li b{white-space:normal}}
+/* Topplinja får plass også når «Tilbake» vises: bare ikoner under 1300 px, kort navn under 900 px */
+@media (max-width:1300px){.topp .hoyre .tk{display:none}.topp .hoyre .toppknapp{padding:0 11px}}
+@media (max-width:900px){#topp-tittel .tt-lang{display:none}#topp-tittel .tt-kort{display:inline}}
+@media (max-width:520px){.tilbakeknapp .tb-a{display:none!important}.topp .tilbakeknapp{padding:0 6px;min-width:36px;justify-content:center}.topp .logo .merke{display:none}.topp .hoyre{gap:3px}.topp .hoyre .toppknapp{padding:0 4px;min-width:36px}}
+@media (max-width:375px){.topp{padding:0 8px;gap:4px}.topp .hoyre .toppknapp,.topp .tilbakeknapp{min-width:34px;padding:0 2px}}
 
 </style>
 </head>
@@ -3451,7 +3462,7 @@ LOM.muntlig = {
 
 
 /* Fillista til «Filer til kapitlet». Skrives av pensum_publiser.py — ikke rediger for hånd.
-   Kilde: LOM_Pensum_2026_v4, v5 og v6 (v6: presentasjon, arbeidsbok og sammendrag der kapitlet finnes), speilet 20.12.2026 11:44. Lenkene er relative til index.html på GitHub Pages. */
+   Kilde: LOM_Pensum_2026_v4, v5 og v6 (v6: presentasjon, arbeidsbok og sammendrag der kapitlet finnes), speilet 23.12.2026 22:20. Lenkene er relative til index.html på GitHub Pages. */
 window.LOM = window.LOM || {};
 LOM.filer = {
  "ok01": [
@@ -20586,7 +20597,7 @@ window.LOM = window.LOM || {};
 LOM.oppsett = {
   tittel: "Teknisk kommunikasjon og ledelse (LØM)",
   undertittel: "Øve- og læringsapp · emne 10TE13I · Fagskolen Oslo, Avdeling Elkraft",
-  versjon: "2.42.0 · 20. desember 2026",   // 2.42.0: siden «Studieøkt» (#/studieokt, motor/pomodoro.js) med fire steg: mål, fokus med nedtelling, gjenkalling med lukket bok mot kapitlets læringsmål, og pause; en liten nedtelling følger med rundt i appen, og siden foreslår hva som er verdt å repetere. 2.41.2: tittellysbildet i alle 90 presentasjonene har fast skriftstørrelse, så lange titler ikke legger seg over spørsmålet i PowerPoint; kakediagrammet i OK09 økt 1 viser 56 %; HMS skrevet ut i OL12 og OL19; tittel rettet i OK08 økt 3. 2.41.1: arbeidsbøkene v13 (oppgavene og fasiten fra presentasjonene) for alle 30 kapitler; DB skrevet ut i MA05, MA08, MA09 og MA10. 2.41.0: de 90 presentasjonene etter «dokumentet først» (v13) i filboksene, med norsk tallformat i PDF-ene.
+  versjon: "2.42.1 · 23. desember 2026",   // 2.42.1: figurene tegnes i den bredden de får, så teksten er lesbar på mobil og nettbrett; aksene har runde verdier med 0; tall under negative søyler treffer ikke lenger navnet; fargene har kontrast på minst 4,5 i lyst og mørkt oppsett; topplinja og fanene får plass på mobil; figurene har tekstbeskrivelse for skjermleser. 2.42.0: siden «Studieøkt» (#/studieokt, motor/pomodoro.js) med fire steg: mål, fokus med nedtelling, gjenkalling med lukket bok mot kapitlets læringsmål, og pause; en liten nedtelling følger med rundt i appen, og siden foreslår hva som er verdt å repetere. 2.41.2: tittellysbildet i alle 90 presentasjonene har fast skriftstørrelse, så lange titler ikke legger seg over spørsmålet i PowerPoint; kakediagrammet i OK09 økt 1 viser 56 %; HMS skrevet ut i OL12 og OL19; tittel rettet i OK08 økt 3. 2.41.1: arbeidsbøkene v13 (oppgavene og fasiten fra presentasjonene) for alle 30 kapitler; DB skrevet ut i MA05, MA08, MA09 og MA10. 2.41.0: de 90 presentasjonene etter «dokumentet først» (v13) i filboksene, med norsk tallformat i PDF-ene.
   // forrige:   // 2.40.1: «Installer appen» viser bruksanvisning tilpasset nettleseren (Edge, Chrome, Comet og andre Chrome-baserte, Safari, Firefox, Android), sier om nettleseren har tilbudt installering, og har «Kopier adressen»; 2.40.0: korte økter (pilot i kapittel 8 Nullpunktsanalyse, tre økter etter okter12.json) og siden «Start her» med plan, ved siden av Les og Øv; 2.39.0: timepriskalkulatoren bygget om med to spor (bokas sats og tilleggssats, bransjens fullkost i kr per time), målpris, trapp i kr per time fra 0 og kakediagram i prosent; glidebryterne viser riktig posisjon for verdier over 100; 2.38.0: flere figurer i timepriskalkulatoren (kapittel 5), likviditetsbudsjettet og sosiale kostnader (kapittel 9), og figurer på grunnkortene i kapittel 5 og 9; 2.37.0: nullpunktsdiagram og nullpunktstabell i investeringskalkulatoren og kraftverkskalkulatoren (kapittel 10), flere figurer i nullpunktskalkulatoren (kapittel 8) og nøkkeltallskalkulatoren (kapittel 4), figurer på grunnkortene i kapittel 4 og 8, og nullpunkt i arbeidsboka til Prosjekt Kraftverk; 2.36.0: kapittel 10 er mer grafisk og interaktivt: Se og regn har fire kalkulatorer (pengenes tidsverdi, investeringskalkulatoren med tre eksempler og fem figurer, ny kraftverkskalkulator og den avanserte), med kakediagram, følsomhetsdiagram, nåverdiprofil og varmekart; grunnkortene, flervalgene og regneoppgavene har fått figurer; arbeidsboka til Prosjekt Kraftverk har fått diagrammer; 2.35.1: kapittel 10 har temaet «Prosjekt Kraftverk (2EKA og 2EKB): investeringsanalysen» med arbeidsbok og KI-veileder; 2.35.0: OK01-temaet «Starte egen elektrobedrift» følger Fjell Elektro AS med tallene fra kapittel 5, 6, 8 og 9 (resultatbudsjett, kapitalbehov, direkte og indirekte kostnader, kr per fakturert time), og bokas begreper er rettet i regneark, veiledning, forretningsplanmal og presentasjon; 2.34.2: arbeidsbøker for alle 30 kapitler, presentasjonenes delkapittelområder rettet i OK03, OK07, OK09, OL14, OL15 og OL16 (nye filnavn), og henvisninger til boka rettet i presentasjonene; 2.34.1: presentasjonene viser ikke lenger interne kildekoder (S1, P5, K3), og MA05 skiller byggherrer og totalentreprenører fra næringskunder; 2.34.0: V12-materiellet har ny, samordnet struktur og navngiving (mapper og filer følger bokas kapitteltittel og underkapitler), nye og mer grafiske sammendrag, og V12-arbeidsbøker for OK05, MA05 og MA06; 2.33.1: oppgavelysbildene i V12-presentasjonene peker på riktig arbeidsboksfane (M1 Midt, M1 Slutt osv.) i stedet for oppgave 1A–3C; 2.33.0: layoutretting i alle V12-presentasjoner (tall-, visste- og saken-lysbilder flyter ikke lenger over bunntekst og logo) og V12-sammendrag for 29 kapitler; 2.32.0: V12-presentasjoner for økt 1–3 i alle 30 kapitler (Nordlys Elektro AS, tall med opphav, én tanke per lysbilde, Dagens spørsmål og fremdriftslinje); arbeidsbøker og sammendrag er foreløpig uendret utenom kapittel 5; 2.31.0: kapittel 5 har V12-presentasjoner for økt 1–3 (Nordlys, tall med opphav, én tanke per lysbilde), arbeidsbok med Nordlys-fanene og nytt sammendrag; 2.30.1: lagnavn i Breakout velges fra en fast liste pluss nummer, så ingen personnavn kan havne på lagtavla; 2.30.0: ny øvelse «Breakout», seks rom med låser på tvers av fagene, fra montør til konserndirektør, bygd for lag på tre rundt én skjerm, med lagkonkurranse på klassekode (motor/breakout.js, tabellen lom_breakout); 2.29.0: Ukens drift har en sjette sak, hasteoppdraget fra kapittel 7, med en kort video laget med Google Genie 4 (forsøk); 2.28.1: kapittel 7 regner prisdifferensiering og rabatt med bokas selvkost per time, 797 kr (Økonomistyring 5.2.1), så 890 kr gir 93 kr over selvkost; 2.28.0: «Se og lytt» øverst i hvert kapittel med videospilleliste og podkast; videoene kodet om til yuv420p så de spilles i nettleseren; 2.27.13: serielån og annuitetslån sagt likt i app, lysbilder, øktark og sammendrag; tallforklaringer i hele setninger; 2.27.12: kapittel 6 økt 1, lysbilde 10 regnet i fire steg; 2.27.11: kapittel 6 økt 1 og 2 forklarer hvert tall i regnestykkene på lysbildet; 2.27.10: kapittel 4 viser hvor hvert tall i regnestykkene kommer fra, bransjetallet fra NHO Elektro er tatt ut; 2.27.9: kapittel 6 økt 1, lysbilde 14–15 viser hvor hvert tall kommer fra; 2.27.8: øvingshefte og regneark i kapittel 6 med Fjell Elektro som eksempel; 2.27.7: kapittel 6 med Fjell Elektro som eksempel overalt, rettede sammendrag; 2.27.6: hjelpeteksten på videoknappen uten «prøveversjon»; 2.27.5: videosiden uten prøvemerket; 2.27.4: videoer OK01, OK02, MA01, MA02, OL11 og OL12; 2.27.3: videoer OK10, MA09, OL19 og OL20; 2.27.2: samme innhold som 2.27.1, publisert på nytt fordi GitHub Pages-utrullingen av 2.27.1 ble stående i kø; 2.27.1: videoer OK08, OK09, MA08 og OL15; 2.27.0: Ukens drift (#/drift, motor/drift.js), en ukentlig driftssimulator med fem saker fra OK04, OK05, OK07, OL17 og MA06, nye merker og spillkroner; videoer MA03, MA06 og MA07; 2.26.4: videoene flyttet til eget repo lom-video (GitHub Pages), service worker lar dem strømme; 2.26.3: videoer OL17 og OL18; 2.26.2: videoer OK04, OK06 og OL16; 2.26.1: videoer OK03 og OK07 (hele kapitlet), studieplanene synket fra planleggeren 13.11 med fulle boknavn; 2.26.0: Video-knapp i topplinja og på forsiden, videoside #/video (prøveversjon) med Glenns tre OK05-videoer; 2.25.5: podkast OK04 økt 3 med 36,4 %; 2.25.4: bransjens egenkapitalandel 36,4 % (ok04, OK04 M3, faktaarket), OL20-regnearket og -heftet med tariffens overtid, OL15 1B, MA06/MA09 v6-arbeidsbøker arkivert; 2.25.3: podkasten komplett (91), 11 episoder fra v10-øktarkene; 2.25.0: kø 12.11 (OK06/OK01 materialandel, OK05 økt 1–2, bunntekst, hefter, pensumkart) og fire funn: ok09 varekostnad og skattetrekk, ma07 direkte materialkostnad, ok07 sats 640 forklart; 2.23.1: kvalitetssikring, sju rettinger i kap. 4, 11, 14, 18, 19; 2.23.0: OK05 arbeidstimer 2026/2027, ferie med og uten tariffavtale og fra 60 år, ny kalkulator Arbeidstimer; 2.22.2: fasit MA06 A3 c (50 600), OK07 B2 e (20 ladere), OL13 (13,1 %), MA08 (tredje P); OK02-vedleggene rettet; 2.22.1: OK02 språk- og konsistensretting, læringsmålsoverskrift, forfatterinitialer; 2.22.0: Innspill-knapp (meld feil, tilbakemelding, forslag) til lom_innspill;   // 2.20.0: appinnhold versjon 10 i 29 kapitler (bokas mål og begreper) og kalkulatoren i kap. 5 etter augustløsningen; 2.19.1: MA04 tro mot boka
   nettadresse: "https://truthseeker1968.github.io/lom-app/",   // nettutgaven (GitHub Pages) — brukes i lenker fra nedlastet fil
 
@@ -20602,7 +20613,7 @@ LOM.deler = [
     id: "okonomi",
     navn: "Økonomistyring",
     bok: "Hjertnes/Skorpen, «Økonomistyring for LØM-emnet»",
-    farge: "#2a78d6",
+    farge: "var(--ok)",
     kapitler: [
       { id: "ok01", kap: 1,  tittel: "Etablering og oppstart av egen bedrift" },
       { id: "ok02", kap: 2,  tittel: "Viktige bedriftsøkonomiske begreper" },
@@ -20620,7 +20631,7 @@ LOM.deler = [
     id: "marked",
     navn: "Markedsføring",
     bok: "Hjertnes, «Markedsføring, organisasjon og ledelse for LØM-emnet», kap. 1–10",
-    farge: "#eb6834",
+    farge: "var(--ma)",
     kapitler: [
       { id: "ma01", kap: 1,  tittel: "Hva er markedsføring?" },
       { id: "ma02", kap: 2,  tittel: "Kjøpsatferd" },
@@ -20638,7 +20649,7 @@ LOM.deler = [
     id: "orgled",
     navn: "Organisasjon og ledelse",
     bok: "Hjertnes, «Markedsføring, organisasjon og ledelse for LØM-emnet», kap. 11–20",
-    farge: "#1baf7a",
+    farge: "var(--ol)",
     kapitler: [
       { id: "ol11", kap: 11, tittel: "Hva er en organisasjon?" },
       { id: "ol12", kap: 12, tittel: "Organisasjonens interne rammebetingelser" },
@@ -60020,6 +60031,35 @@ LOM.h = (function () {
   const nf0 = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 0 });
   const kort = (v) => Math.abs(v) >= 1e6 ? (v / 1e6).toLocaleString("nb-NO", { maximumFractionDigits: 1 }) + " mill." : Math.abs(v) >= 1e4 ? nf0.format(Math.round(v / 1000)) + " k" : nf0.format(v);
 
+  /* 2.42.1: på smal skjerm tegnes figurene i skjermens egen bredde, så teksten ikke krympes. */
+  const SMAL = 460;
+  const bredde = (std) => window.innerWidth < 600 ? Math.min(std || 640, Math.max(256, window.innerWidth - 96)) : (std || 640);
+  /* tegn(W) lager figuren for bredden W. Får figuren en annen plass på siden, tegnes den om, så skriften holder størrelsen. */
+  function tilpass(tegn, std) {
+    std = std || 640; let W = bredde(std), s = tegn(W);
+    if (typeof ResizeObserver === "undefined") return s;
+    const ro = new ResizeObserver((e) => {
+      const w = Math.round(e[e.length - 1].contentRect.width); if (!w) return;
+      const ny = Math.max(256, Math.min(std, w)); if (Math.abs(ny - W) <= W * .05) return;
+      W = ny; const n = tegn(W); n.style.cssText = s.style.cssText; ro.unobserve(s); s.replaceWith(n); s = n; ro.observe(s);
+    });
+    ro.observe(s); return s;
+  }
+  /* Runde akseverdier som alltid tar med 0. Gir liste fra laveste til høyeste. */
+  function akseverdier(lav, hoy, antall) {
+    if (hoy === lav) hoy = lav + 1;
+    const raa = (hoy - lav) / (antall || 4), mag = Math.pow(10, Math.floor(Math.log10(raa)));
+    const trinn = [1, 2, 2.5, 5, 10].map(x => x * mag).find(x => x >= raa * 0.999);
+    const ut = []; for (let i = Math.floor(lav / trinn + 1e-9); i <= Math.ceil(hoy / trinn - 1e-9); i++) ut.push(+(i * trinn).toPrecision(12));
+    return ut;
+  }
+  /* Holder en tekst innenfor figuren: gir x og text-anchor. */
+  function innenfor(x, anker, tekst, W, px) {
+    const b = String(tekst).length * (px || 6.5); let v = anker === "end" ? x - b : anker === "middle" ? x - b / 2 : x;
+    v = Math.max(4, Math.min(W - b - 4, v)); return anker === "end" ? v + b : anker === "middle" ? v + b / 2 : v;
+  }
+  const beskriv = (rader, f) => rader.map(r => `${r.navn}: ${f(r.verdi)}`).join(", ");
+
   /* Tall med tusenskilletegn: 480000 vises som «480 000», desimaler med komma. */
   const nfTall = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 4 });
   const formatTall = (v) => (v === null || v === undefined || v === "" || isNaN(+v)) ? "" : nfTall.format(+v);
@@ -60049,20 +60089,22 @@ LOM.h = (function () {
   }
 
   /* serier: [{navn, farge, punkter:[{x,y}], strek?:"dash"}], valg: {xNavn, yFormat, xFormat, W,H, nullLinje, markorer:[{x,y,tekst}], omraade:[{x1,x2,farge}]} */
-  function linjegraf(serier, valg) {
+  const linjegraf = (serier, valg) => tilpass(W => linjegrafW(serier, valg, W), valg && valg.W);
+  function linjegrafW(serier, valg, W) {
     valg = valg || {};
-    const W = valg.W || 640, H = valg.H || 340, m = { t: 22, r: 20, b: 44, l: 74 };
+    const smal = W < SMAL, H = valg.H || 340, m = { t: 22, r: smal ? 12 : 20, b: 44, l: smal ? 62 : 74 };
     const alle = serier.flatMap(s => s.punkter);
     const xs = alle.map(p => p.x), ys = alle.map(p => p.y);
     const xmin = valg.xmin != null ? valg.xmin : Math.min(...xs), xmax = valg.xmax != null ? valg.xmax : Math.max(...xs);
     let ymin = Math.min(0, ...ys), ymax = Math.max(0, ...ys); if (ymax === ymin) ymax = ymin + 1;
-    const pad = (ymax - ymin) * 0.06; ymin -= ymin < 0 ? pad : 0; ymax += pad;
+    const pad = (ymax - ymin) * 0.06; const yv = akseverdier(ymin - (ymin < 0 ? pad : 0), ymax + pad, 5); ymin = yv[0]; ymax = yv[yv.length - 1];
     const X = (x) => m.l + (x - xmin) / (xmax - xmin || 1) * (W - m.l - m.r), Y = (y) => H - m.b - (y - ymin) / (ymax - ymin) * (H - m.t - m.b);
-    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "graf", role: "img" });
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "graf", role: "img", "aria-label": "Linjegraf. " + serier.map(s => { const f = valg.yTip || valg.yFormat || kort, a = s.punkter[0], b = s.punkter[s.punkter.length - 1]; return `${s.navn}: fra ${f(a.y)} til ${f(b.y)}`; }).join(". ") });
     const yF = valg.yFormat || kort, xF = valg.xFormat || ((x) => x);
-    for (let i = 0; i <= 5; i++) { const y = ymin + (ymax - ymin) * i / 5; svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: Y(y), y2: Y(y), class: "rute" }), sv("text", { x: m.l - 8, y: Y(y) + 4, "text-anchor": "end" }, yF(y))); }
-    const xsteg = valg.xsteg || Math.max(1, Math.round((xmax - xmin) / 8));
-    for (let x = xmin; x <= xmax + 1e-9; x += xsteg) svg.append(sv("text", { x: X(x), y: H - m.b + 18, "text-anchor": "middle" }, xF(x)));
+    for (const y of yv) { svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: Y(y), y2: Y(y), class: "rute" }), sv("text", { x: m.l - 8, y: Y(y) + 4, "text-anchor": "end" }, yF(y))); }
+    let xsteg = valg.xsteg || Math.max(1, Math.round((xmax - xmin) / 8));
+    if (smal) { const plass = Math.max(26, String(xF(xmax)).length * 7 + 8); while (xsteg * (W - m.l - m.r) / (xmax - xmin || 1) < plass && xsteg < xmax - xmin) xsteg *= 2; }
+    for (let x = xmin; x <= xmax + 1e-9; x += xsteg) svg.append(sv("text", { x: innenfor(X(x), "middle", xF(x), W), y: H - m.b + 18, "text-anchor": "middle" }, xF(x)));
     if (ymin < 0) svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), class: "akse", "stroke-width": 1.5 }));
     svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: "akse" }), sv("line", { x1: m.l, x2: m.l, y1: m.t, y2: H - m.b, class: "akse" }));
     if (valg.xNavn) svg.append(sv("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }, valg.xNavn));
@@ -60073,8 +60115,8 @@ LOM.h = (function () {
       svg.append(sv("path", { d, fill: "none", stroke: s.farge, "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": s.strek === "dash" ? "6 5" : null, class: "anim-strek" }));
       if (s.punkter.length <= 14) s.punkter.forEach(p => svg.append(sv("circle", { cx: X(p.x), cy: Y(p.y), r: 4, fill: "var(--flate)", stroke: s.farge, "stroke-width": 2 })));
     });
-    (valg.markorer || []).forEach(mk => { svg.append(sv("circle", { cx: X(mk.x), cy: Y(mk.y), r: 6, fill: "var(--flate)", stroke: "var(--tekst)", "stroke-width": 2 })); svg.append(sv("text", { x: X(mk.x) + (mk.x > (xmin + xmax) / 2 ? -10 : 10), y: Y(mk.y) - 12, "text-anchor": mk.x > (xmin + xmax) / 2 ? "end" : "start", style: "font-weight:650;fill:var(--tekst)" }, mk.tekst)); });
-    (valg.vlinjer || []).forEach(v => { svg.append(sv("line", { x1: X(v.x), x2: X(v.x), y1: m.t, y2: H - m.b, stroke: "var(--tekst2)", "stroke-dasharray": "3 3" })); if (v.tekst) svg.append(sv("text", { x: X(v.x) + 5, y: m.t + 12, style: "font-weight:600;fill:var(--tekst)" }, v.tekst)); });
+    (valg.markorer || []).forEach(mk => { svg.append(sv("circle", { cx: X(mk.x), cy: Y(mk.y), r: 6, fill: "var(--flate)", stroke: "var(--tekst)", "stroke-width": 2 })); svg.append(sv("text", { x: innenfor(X(mk.x) + (mk.x > (xmin + xmax) / 2 ? -10 : 10), mk.x > (xmin + xmax) / 2 ? "end" : "start", mk.tekst, W, 7), y: Y(mk.y) - 12, "text-anchor": mk.x > (xmin + xmax) / 2 ? "end" : "start", style: "font-weight:650;fill:var(--tekst)" }, mk.tekst)); });
+    (valg.vlinjer || []).forEach(v => { svg.append(sv("line", { x1: X(v.x), x2: X(v.x), y1: m.t, y2: H - m.b, stroke: "var(--tekst2)", "stroke-dasharray": "3 3" })); if (v.tekst) svg.append(sv("text", { x: innenfor(X(v.x) + 5, "start", v.tekst, W, 6.8), y: m.t + 12, style: "font-weight:600;fill:var(--tekst)" }, v.tekst)); });
     // svevetekst
     const hl = sv("line", { y1: m.t, y2: H - m.b, stroke: "var(--tekst)", opacity: 0 }); svg.append(hl);
     const boks = sv("rect", { width: 200, height: 18 + serier.length * 15, rx: 6, fill: "var(--flate)", stroke: "var(--linje)", opacity: 0 }); svg.append(boks);
@@ -60085,7 +60127,7 @@ LOM.h = (function () {
       const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
       const x = xmin + (p.x - m.l) / (W - m.l - m.r) * (xmax - xmin);
       const p0 = naermest(serier[0], x); hl.setAttribute("x1", X(p0.x)); hl.setAttribute("x2", X(p0.x)); hl.setAttribute("opacity", .5);
-      const bx = X(p0.x) > W / 2 ? X(p0.x) - 210 : X(p0.x) + 10, by = m.t + 6;
+      const bx = Math.max(2, Math.min(W - 202, X(p0.x) > W / 2 ? X(p0.x) - 210 : X(p0.x) + 10)), by = m.t + 6;
       boks.setAttribute("x", bx); boks.setAttribute("y", by); boks.setAttribute("opacity", .97);
       tt[0].setAttribute("x", bx + 10); tt[0].setAttribute("y", by + 14); tt[0].textContent = (valg.xNavn ? "" : "") + xF(p0.x); tt[0].setAttribute("opacity", 1);
       serier.forEach((s, i) => { const q = naermest(s, x); tt[i + 1].setAttribute("x", bx + 10); tt[i + 1].setAttribute("y", by + 29 + i * 15); tt[i + 1].textContent = `${s.navn}: ${(valg.yTip || yF)(q.y)}`; tt[i + 1].setAttribute("opacity", 1); tt[i + 1].setAttribute("style", `fill:${s.farge};font-weight:600`); });
@@ -60096,28 +60138,63 @@ LOM.h = (function () {
 
   /* soyler: [{navn, verdi, farge?}], valg {yFormat, H, W, nullLinje} */
   /* Del en etikett i inntil to linjer som passer bredden (ca. 6,5 px per tegn ved 12 px skrift). */
-  function delEtikett(tekst, maksTegn) {
+  function delEtikett(tekst, maksTegn, maksLinjer) {
     tekst = String(tekst); if (tekst.length <= maksTegn) return [tekst];
     const ord = tekst.split(" "); const linjer = [""];
     for (const o of ord) { const l = linjer[linjer.length - 1]; if ((l + " " + o).trim().length <= maksTegn || !l) linjer[linjer.length - 1] = (l + " " + o).trim(); else linjer.push(o); }
-    if (linjer.length > 2) { const rest = linjer.slice(1).join(" "); return [linjer[0], rest.length > maksTegn ? rest.slice(0, maksTegn - 1) + "…" : rest]; }
+    if (linjer.length > (maksLinjer || 2)) { const rest = linjer.slice(1).join(" "); return [linjer[0], rest.length > maksTegn ? rest.slice(0, maksTegn - 1) + "…" : rest]; }
     return linjer;
+  }
+
+  const delOpp = (t, n) => { const ut = [""]; for (const o of t.split(" ")) { const s = (ut[ut.length - 1] + " " + o).trim(); if (s.length <= n || !ut[ut.length - 1]) ut[ut.length - 1] = s; else ut.push(o); } return ut; };
+  const soyletekst = (grupper, yF) => "Søylediagram. " + grupper.map(g => g.verdier.length > 1 ? `${g.navn}: ${beskriv(g.verdier, yF)}` : beskriv([{ navn: g.navn, verdi: g.verdier[0].verdi }], yF)).join(". ");
+  function svevetekst(svg, staver, W) {
+    // svevetekst (i tillegg til <title>, som er treg og ikke finnes på mobil)
+    const boks = sv("g", { opacity: 0, style: "pointer-events:none" }); const bg = sv("rect", { rx: 6, fill: "var(--tekst)", opacity: .95 }); const tx = sv("text", { style: "fill:var(--flate);font-size:11px" }); boks.append(bg, tx); svg.append(boks);
+    staver.forEach(({ r, tittel }) => {
+      const vis = () => { const linjer = tittel.split("\n").flatMap(l => delOpp(l, Math.floor((W - 40) / 6.4))); tx.replaceChildren(...linjer.map((l, i) => sv("tspan", { x: 0, dy: i ? 14 : 0 }, l))); const bredde = Math.min(W - 20, Math.max(...linjer.map(l => l.length)) * 6.4 + 16); const hx = Math.min(W - bredde - 4, Math.max(4, +r.getAttribute("x") - bredde / 2 + +r.getAttribute("width") / 2)); const hy = Math.max(4, +r.getAttribute("y") - 14 * linjer.length - 14); bg.setAttribute("x", hx); bg.setAttribute("y", hy); bg.setAttribute("width", bredde); bg.setAttribute("height", 14 * linjer.length + 10); tx.setAttribute("transform", `translate(${hx + 8},${hy + 15})`); tx.querySelectorAll("tspan").forEach(t => t.setAttribute("x", 0)); boks.setAttribute("opacity", 1); };
+      const skjul = () => boks.setAttribute("opacity", 0);
+      r.addEventListener("mouseenter", vis); r.addEventListener("mouseleave", skjul); r.addEventListener("click", (ev) => { ev.stopPropagation(); +boks.getAttribute("opacity") ? skjul() : vis(); });
+    });
+  }
+  /* Vannrette søyler for mobil: navnet over, tallet til høyre for søylen. */
+  function liggende(grupper, valg, W, yF, xmin, xmax) {
+    const l = 8, vb = Math.max(...grupper.flatMap(g => g.verdier.map(v => yF(v.verdi).length))) * 6.6 + 10, maks = Math.floor((W - 2 * l) / 6.3);
+    const X = (v) => l + (v - xmin) / (xmax - xmin) * (W - 2 * l - vb); let y = 6; const biter = [], staver = [];
+    grupper.forEach(g => {
+      delOpp(String(g.navn), maks).forEach(t => { biter.push(sv("text", { x: l, y: y + 12, style: "font-size:12px;fill:var(--tekst)" }, t)); y += 15; }); y += 3;
+      g.verdier.forEach(d => {
+        const a = X(Math.min(0, d.verdi)), b2 = X(Math.max(0, d.verdi));
+        const r = sv("rect", { x: a, y, width: Math.max(1, b2 - a), height: 16, rx: 3, fill: d.farge || (d.verdi < 0 ? "var(--rod)" : "var(--serie1)"), class: "anim-soyle" });
+        const tittel = (g.verdier.length > 1 ? `${g.navn} — ${d.navn}` : g.navn) + `: ${yF(d.verdi)}` + (d.forklaring || g.forklaring ? `\n${d.forklaring || g.forklaring}` : "");
+        r.append(sv("title", null, tittel)); biter.push(r, sv("line", { x1: X(0), x2: X(0), y1: y - 1, y2: y + 17, stroke: "var(--tekst2)", "stroke-width": 1 })); staver.push({ r, tittel });
+        biter.push(sv("text", { x: b2 + 6, y: y + 12, style: "font-size:12px;font-weight:650;fill:var(--tekst)" }, yF(d.verdi))); y += 19;
+      }); y += 7;
+    });
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${y}`, class: "graf", role: "img", "aria-label": soyletekst(grupper, yF) });
+    svg.append(...biter);
+    svevetekst(svg, staver, W); return svg;
   }
 
   /* data: [{navn, verdi, farge?, forklaring?}]  eller grupper: [{navn, forklaring?, verdier:[{navn, verdi, farge?}]}]
      valg: {W, H, yFormat, verdier:false, grupper:true, serier:[{navn,farge}] (legende)} */
-  function soyler(data, valg) {
-    valg = valg || {}; const W = valg.W || 640, H = valg.H || 300, m = { t: 26, r: 16, b: valg.grupper ? 62 : 56, l: 70 };
+  const soyler = (data, valg) => tilpass(W => soylerW(data, valg, W), valg && valg.W);
+  function soylerW(data, valg, W) {
+    valg = valg || {}; const trang = W < SMAL; let H = valg.H || 300; const m = { t: 26, r: trang ? 8 : 16, b: valg.grupper ? 62 : 56, l: trang ? 60 : 70 };
     const grupper = valg.grupper ? data : data.map(d => ({ navn: d.navn, forklaring: d.forklaring, verdier: [d] }));
     const alle = grupper.flatMap(g => g.verdier.map(v => v.verdi));
     let ymin = Math.min(0, ...alle), ymax = Math.max(0, ...alle); if (ymax === ymin) ymax = ymin + 1;
-    ymax += (ymax - ymin) * .12; if (ymin < 0) ymin -= (ymax - ymin) * .05;
+    let gw = (W - m.l - m.r) / grupper.length; const yF = (v) => String((valg.yFormat || kort)(v));
+    const maksTegn = Math.max(trang ? 2 : 6, Math.floor(gw / 6.8)); const liten = grupper.length > 7;
+    /* Lange navn får ikke plass under søylene på mobil: da legges søylene vannrett med navnet over. */
+    if (trang && grupper.some(g => String(g.navn).split(" ").some(o => o.length > maksTegn + 1) || delEtikett(g.navn, maksTegn, 9).length > 3)) return liggende(grupper, valg, W, yF, ymin, ymax);
+    const yv = akseverdier(ymin, ymax + (ymax - ymin) * .04, 4); ymin = yv[0]; ymax = yv[yv.length - 1];
+    const ned = ymin < 0 ? 14 : 0; if (trang) { const b0 = m.b; m.b = 12 + 13 * Math.max(...grupper.map(g => delEtikett(g.navn, maksTegn, 3).length)); H += m.b - b0; } m.b += ned; H += ned; m.l = Math.max(trang ? 34 : m.l, Math.max(...yv.map(v => yF(v).length)) * 6.7 + 14); gw = (W - m.l - m.r) / grupper.length;   /* plass til tallet under en negativ søyle, så det ikke treffer navnet */
     const Y = (y) => H - m.b - (y - ymin) / (ymax - ymin) * (H - m.t - m.b);
-    const gw = (W - m.l - m.r) / grupper.length, yF = valg.yFormat || kort;
-    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "graf", role: "img" });
-    for (let i = 0; i <= 4; i++) { const y = ymin + (ymax - ymin) * i / 4; svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: Y(y), y2: Y(y), class: "rute" }), sv("text", { x: m.l - 8, y: Y(y) + 4, "text-anchor": "end" }, yF(y))); }
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "graf", role: "img", "aria-label": soyletekst(grupper, yF) });
+    for (const y of yv) { svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: Y(y), y2: Y(y), class: "rute" }), sv("text", { x: m.l - 8, y: Y(y) + 4, "text-anchor": "end" }, yF(y))); }
     svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), class: "akse", "stroke-width": 1.5 }));
-    const maksTegn = Math.max(6, Math.floor(gw / 6.8)); const liten = grupper.length > 7;
+    const visTall = valg.verdier !== false && !(trang && grupper.some(g => g.verdier.some(v => yF(v.verdi).length * 5.6 > gw * (g.verdier.length > 1 ? .72 / g.verdier.length : 1) + 2)));
     const staver = [];
     grupper.forEach((g, gi) => {
       const n = g.verdier.length, pad = gw * .14, bw = (gw - 2 * pad) / n, gap = n > 1 ? bw * .12 : 0;
@@ -60126,19 +60203,13 @@ LOM.h = (function () {
         const r = sv("rect", { x, y: Math.min(y0, y1), width: w, height: Math.max(1, Math.abs(y1 - y0)), rx: 4, fill: d.farge || (d.verdi < 0 ? "var(--rod)" : "var(--serie1)"), class: "anim-soyle" }); svg.append(r);
         const tittel = (n > 1 ? `${g.navn} — ${d.navn}` : g.navn) + `: ${yF(d.verdi)}` + (d.forklaring || g.forklaring ? `\n${d.forklaring || g.forklaring}` : "");
         r.append(sv("title", null, tittel)); staver.push({ r, tittel });
-        if (valg.verdier !== false) svg.append(sv("text", { x: x + w / 2, y: (d.verdi < 0 ? y1 + 13 : y1 - 5), "text-anchor": "middle", style: `font-size:${liten ? 10 : 11}px;fill:var(--tekst)` }, yF(d.verdi)));
+        if (visTall) svg.append(sv("text", { x: x + w / 2, y: (d.verdi < 0 ? y1 + 13 : y1 - 5), "text-anchor": "middle", style: `font-size:${liten ? 10 : 11}px;fill:var(--tekst)` }, yF(d.verdi)));
       });
-      const linjer = delEtikett(g.navn, maksTegn); const cx = m.l + gi * gw + gw / 2;
-      const lengst = Math.max(...linjer.map(l => l.length)); const fs = Math.max(8.5, Math.min(liten ? 10.5 : 12, (liten ? 10.5 : 12) * maksTegn / Math.max(lengst, 1)));
-      linjer.forEach((l, li) => svg.append(sv("text", { x: cx, y: H - m.b + 15 + li * 13, "text-anchor": "middle", style: `font-size:${fs.toFixed(1)}px` }, l)));
+      const linjer = delEtikett(g.navn, maksTegn, trang ? 3 : 2); const cx = m.l + gi * gw + gw / 2;
+      const lengst = Math.max(...linjer.map(l => l.length)); const fs = Math.max(trang ? 10 : 8.5, Math.min(liten ? 10.5 : 12, (liten ? 10.5 : 12) * maksTegn / Math.max(lengst, 1)));
+      linjer.forEach((l, li) => svg.append(sv("text", { x: cx, y: H - m.b + 15 + ned + li * 13, "text-anchor": "middle", style: `font-size:${fs.toFixed(1)}px` }, l)));
     });
-    // svevetekst (i tillegg til <title>, som er treg og ikke finnes på mobil)
-    const boks = sv("g", { opacity: 0, style: "pointer-events:none" }); const bg = sv("rect", { rx: 6, fill: "var(--tekst)", opacity: .95 }); const tx = sv("text", { style: "fill:var(--flate);font-size:11px" }); boks.append(bg, tx); svg.append(boks);
-    staver.forEach(({ r, tittel }) => {
-      const vis = () => { const linjer = tittel.split("\n"); tx.replaceChildren(...linjer.map((l, i) => sv("tspan", { x: 0, dy: i ? 14 : 0 }, l))); const bredde = Math.min(W - 20, Math.max(...linjer.map(l => l.length)) * 6.4 + 16); const hx = Math.min(W - bredde - 4, Math.max(4, +r.getAttribute("x") - bredde / 2 + +r.getAttribute("width") / 2)); const hy = Math.max(4, +r.getAttribute("y") - 14 * linjer.length - 14); bg.setAttribute("x", hx); bg.setAttribute("y", hy); bg.setAttribute("width", bredde); bg.setAttribute("height", 14 * linjer.length + 10); tx.setAttribute("transform", `translate(${hx + 8},${hy + 15})`); tx.querySelectorAll("tspan").forEach(t => t.setAttribute("x", 0)); boks.setAttribute("opacity", 1); };
-      const skjul = () => boks.setAttribute("opacity", 0);
-      r.addEventListener("mouseenter", vis); r.addEventListener("mouseleave", skjul); r.addEventListener("click", (ev) => { ev.stopPropagation(); +boks.getAttribute("opacity") ? skjul() : vis(); });
-    });
+    svevetekst(svg, staver, W);
     return svg;
   }
 
@@ -60155,7 +60226,7 @@ LOM.h = (function () {
     tegn(); return wrap;
   }
 
-  return { felt, tallfelt, formatTall, lesTall, linjegraf, soyler, tab, sv, kort };
+  return { felt, tallfelt, formatTall, lesTall, linjegraf, soyler, tab, sv, kort, SMAL, bredde, tilpass, akseverdier, innenfor };
 })();
 
 /* ---------- Tolker: fritekst → tall (ingen KI, bare mønstre) ---------- */
@@ -61085,18 +61156,19 @@ LOM.kalkulatorer.nullpunkt = function (el, f) {
     figurer.oppdater();
     spakTab.replaceChildren(spaker(DB, DG, NPMr));
 
-    function graf() {
-      const W = 640, H = 360, m = { t: 20, r: 20, b: 44, l: 78 };
+    function graf() { return LOM.h.tilpass(tegnGraf); }
+    function tegnGraf(W) {
+      const smal = W < LOM.h.SMAL, H = smal ? 320 : 360, m = { t: 20, r: smal ? 10 : 20, b: 44, l: smal ? 58 : 78 };
       const xmax = Math.max(50, Math.ceil(Math.max(s.M * 1.25, isFinite(NPM) ? NPM * 1.5 : 0, 100) / 50) * 50);
-      const ymax = Math.max(s.P * xmax, s.FTK + s.VEK * xmax, 1) * 1.05;
+      const yv = LOM.h.akseverdier(0, Math.max(s.P * xmax, s.FTK + s.VEK * xmax, 1) * 1.02, 5), ymax = yv[yv.length - 1];
       const X = (x) => m.l + x / xmax * (W - m.l - m.r), Y = (y) => H - m.b - y / ymax * (H - m.t - m.b);
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("class", "graf"); svg.setAttribute("role", "img");
       svg.setAttribute("aria-label", "Nullpunktsdiagram: salgsinntekt og totale kostnader som funksjon av antall oppdrag");
       const n = (tag, a, t) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.append(e); return e; };
       // rutenett og akser
-      for (let i = 0; i <= 5; i++) { const y = ymax * i / 5; n("line", { x1: m.l, x2: W - m.r, y1: Y(y), y2: Y(y), class: "rute" }); n("text", { x: m.l - 8, y: Y(y) + 4, "text-anchor": "end" }, (y / 1e6).toLocaleString("nb-NO", { maximumFractionDigits: 1 }) + " mill."); }
-      const xsteg = xmax <= 200 ? 25 : xmax <= 500 ? 50 : 100;
+      for (const y of yv) { n("line", { x1: m.l, x2: W - m.r, y1: Y(y), y2: Y(y), class: "rute" }); n("text", { x: m.l - 8, y: Y(y) + 4, "text-anchor": "end" }, (y / 1e6).toLocaleString("nb-NO", { maximumFractionDigits: 1 }) + " mill."); }
+      let xsteg = xmax <= 200 ? 25 : xmax <= 500 ? 50 : 100; while (xsteg / xmax * (W - m.l - m.r) < 30) xsteg *= 2;
       for (let x = 0; x <= xmax; x += xsteg) n("text", { x: X(x), y: H - m.b + 18, "text-anchor": "middle" }, x);
       n("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), class: "akse" }); n("line", { x1: m.l, x2: m.l, y1: m.t, y2: Y(0), class: "akse" });
       n("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }, "Antall oppdrag i året");
@@ -61111,12 +61183,12 @@ LOM.kalkulatorer.nullpunkt = function (el, f) {
       n("line", { x1: X(0), y1: Y(0), x2: X(xmax), y2: Y(s.P * xmax), stroke: "var(--serie1)", "stroke-width": 2.5, "stroke-linecap": "round" });
       // planlagt volum
       n("line", { x1: X(s.M), x2: X(s.M), y1: m.t, y2: Y(0), stroke: "var(--tekst2)", "stroke-width": 1, "stroke-dasharray": "3 3" });
-      n("text", { x: X(s.M) + 5, y: m.t + 12, style: "font-weight:600;fill:var(--tekst)" }, `Planlagt: ${s.M}`);
+      n("text", { x: LOM.h.innenfor(X(s.M) + 5, "start", `Planlagt: ${s.M}`, W, 6.8), y: m.t + 12, style: "font-weight:600;fill:var(--tekst)" }, `Planlagt: ${s.M}`);
       // nullpunkt
       if (isFinite(NPM) && NPM <= xmax) {
         n("circle", { cx: X(NPM), cy: Y(NPM * s.P), r: 6, fill: "var(--flate)", stroke: "var(--tekst)", "stroke-width": 2 });
-        const tx = X(NPM) + (NPM > xmax * 0.7 ? -10 : 10);
-        n("text", { x: tx, y: Y(NPM * s.P) - 12, "text-anchor": NPM > xmax * 0.7 ? "end" : "start", style: "font-weight:650;fill:var(--tekst)" }, `Nullpunkt: ${NPMr} oppdrag`);
+        const tx = LOM.h.innenfor(X(NPM) + (NPM > xmax * (smal ? .5 : .7) ? -10 : 10), NPM > xmax * (smal ? .5 : .7) ? "end" : "start", `Nullpunkt: ${NPMr} oppdrag`, W, 7);
+        n("text", { x: tx, y: Y(NPM * s.P) - 12, "text-anchor": NPM > xmax * (smal ? .5 : .7) ? "end" : "start", style: "font-weight:650;fill:var(--tekst)" }, `Nullpunkt: ${NPMr} oppdrag`);
       }
       // svevetekst (crosshair)
       const hl = n("line", { x1: 0, x2: 0, y1: m.t, y2: Y(0), stroke: "var(--tekst)", "stroke-width": 1, opacity: 0 });
@@ -61128,7 +61200,7 @@ LOM.kalkulatorer.nullpunkt = function (el, f) {
         const x = Math.max(0, Math.min(xmax, Math.round((p.x - m.l) / (W - m.l - m.r) * xmax)));
         const inn = x * s.P, kost = s.FTK + x * s.VEK, resx = inn - kost;
         hl.setAttribute("x1", X(x)); hl.setAttribute("x2", X(x)); hl.setAttribute("opacity", .6);
-        const bx = X(x) > W / 2 ? X(x) - 200 : X(x) + 10, by = m.t + 30;
+        const bx = Math.max(2, Math.min(W - 192, X(x) > W / 2 ? X(x) - 200 : X(x) + 10)), by = m.t + 30;
         boks.setAttribute("x", bx); boks.setAttribute("y", by); boks.setAttribute("opacity", .97);
         [[t1, `${x} oppdrag`], [t2, `Inntekt: ${f.kr(inn)}`], [t3, `Kostnader: ${f.kr(kost)}`], [t4, `Resultat: ${f.kr(resx)}`]].forEach(([t, s2], i) => { t.setAttribute("x", bx + 10); t.setAttribute("y", by + 16 + i * 15); t.textContent = s2; t.setAttribute("opacity", 1); });
         t4.setAttribute("style", `fill:${resx < 0 ? "var(--rod)" : "var(--gronn)"};font-weight:600`);
@@ -61309,8 +61381,16 @@ LOM.kalkulatorer.tilbud = function (el, f) {
     // stablet søyle: hvor går kundens krone
     const deler = [["Materiell", b.dMat, "var(--serie2)"], ["Lønn", b.dLonn, "var(--serie1)"], ["Indirekte", b.indirekte, "var(--serie3)"], ["Fortjeneste", Math.max(0, b.fortjeneste), "var(--gronn)"]];
     const tot = deler.reduce((a, d) => a + d[1], 0) || 1;
-    const svgNS = "http://www.w3.org/2000/svg", svg = document.createElementNS(svgNS, "svg"); svg.setAttribute("viewBox", "0 0 600 70"); svg.setAttribute("class", "graf"); svg.style.marginTop = "12px";
-    let x = 0; deler.forEach(([n, v, c]) => { const w = v / tot * 600; if (w <= 0) return; const r = document.createElementNS(svgNS, "rect"); r.setAttribute("x", x + 1); r.setAttribute("y", 8); r.setAttribute("width", Math.max(0, w - 2)); r.setAttribute("height", 30); r.setAttribute("rx", 4); r.setAttribute("fill", c); svg.append(r); if (w > 70) { const t = document.createElementNS(svgNS, "text"); t.setAttribute("x", x + w / 2); t.setAttribute("y", 60); t.setAttribute("text-anchor", "middle"); t.textContent = `${n} ${Math.round(v / tot * 100)} %`; svg.append(t); } x += w; });
+    const svg = LOM.h.tilpass((W) => {
+      const sv = LOM.h.sv, d = deler.filter(x => x[1] > 0), pst = (v) => Math.round(v / tot * 100) + " %", trang = W < LOM.h.SMAL;
+      const g = sv("svg", { viewBox: `0 0 ${W} ${trang ? 46 + d.length * 20 : 70}`, class: "graf", role: "img", "aria-label": "Tilbudssummen fordelt: " + d.map(x => `${x[0]} ${pst(x[1])}`).join(", ") });
+      let x = 0; d.forEach(([n, v, c], i) => {
+        const w = v / tot * W; g.append(sv("rect", { x: x + 1, y: 8, width: Math.max(0, w - 2), height: 30, rx: 4, fill: c }));
+        if (trang) g.append(sv("rect", { x: 4, y: 48 + i * 20, width: 12, height: 12, rx: 3, fill: c }), sv("text", { x: 22, y: 58 + i * 20 }, `${n} ${pst(v)}`));
+        else if (w > 70) g.append(sv("text", { x: x + w / 2, y: 60, "text-anchor": "middle" }, `${n} ${pst(v)}`));
+        x += w;
+      }); return g;
+    }, 600); svg.style.marginTop = "12px";
     grafBoks.replaceChildren(...[el("div", { class: "kilder", style: "margin-top:12px" }, "Slik fordeler tilbudssummen seg:"), svg, b.fortjeneste < 0 ? el("div", { class: "tilbake feil" }, "Tilbudet dekker ikke selvkost. Øk timepris eller påslag, eller reduser timer.") : null].filter(Boolean));
   }
   tegn();
@@ -61526,7 +61606,7 @@ LOM.kalkulatorer.timepris = function (el, f) {
     visning.trapp = () => el("div", null,
       el("div", { class: "kilder" }, `Timen bygget opp fra 0 kr. Hver søyle legger til én post, og de grå søylene er summene. Den stiplede linja er målprisen på ${k2(s.maal)}.`),
       el("div", { style: "overflow-x:auto" }, (() => { const g = H().trapp([...deler.map(d => Object.assign({ type: "del" }, d)), { type: "sum", navn: bok ? "= Selvkost" : "= Fullkost", verdi: a.selv }, Object.assign({ type: "del" }, fort), { type: "sum", navn: "= Timepris", verdi: a.pris, farge: "var(--aksent)" }],
-        { maal: s.maal, maalTekst: `Målpris ${f.kr(s.maal)}`, fmt: (v) => f.nf.format(Math.round(v)) }); g.style.minWidth = "540px"; return g; })()));
+        { maal: s.maal, maalTekst: `Målpris ${f.kr(s.maal)}`, fmt: (v) => f.nf.format(Math.round(v)) }); g.style.minWidth = window.innerWidth < 600 ? "640px" : "540px"; return g; })()));
     visning.kake = () => el("div", null,
       el("div", { class: "kilder" }, `Hvor stor del av timeprisen på ${k2(a.pris)} hver post utgjør. Pek på en del for kroner og prosent.`),
       H().kake([...deler, fort], { fmt: k2, H: 260, midt: ["Timepris", f.kr(a.pris)] }),
@@ -61675,13 +61755,15 @@ LOM.kalkulatorer.likviditet = function (el, f) {
 /* ---------- Grafhjelpere for kapittel 10 (2.36.0): kakediagram, følsomhetsdiagram, grafvalg og regnefunksjoner ---------- */
 /* kake(data:[{navn, verdi, farge?}], valg {H, fmt, midt:[linje1, linje2]}): smultringdiagram med forklaring til høyre.
    Pek på eller trykk på en del for å se beløp og andel i midten. Deler med verdi 0 eller mindre tegnes ikke. */
-LOM.h.kake = function (data, valg) {
-  valg = valg || {}; const sv = LOM.h.sv; const W = 640, H = valg.H || 250;
+LOM.h.kake = (data, valg) => LOM.h.tilpass(W => LOM.h.kakeW(data, valg, W));
+LOM.h.kakeW = function (data, valg, W) {
+  valg = valg || {}; const sv = LOM.h.sv; const smal = W < LOM.h.SMAL, H = smal ? Math.min(200, valg.H || 200) : valg.H || 250;   /* smal skjerm: kaka øverst og forklaringen under */
   const FARGER = ["var(--serie1)", "var(--serie2)", "var(--gronn)", "#7b5ea7", "#1f9d9a", "var(--gul)", "var(--serie3)", "#b0477a"];
   const d = data.filter(x => x.verdi > 0); const sum = d.reduce((a, x) => a + x.verdi, 0) || 1;
   const fmt = valg.fmt || LOM.h.kort; const pst = (v) => (v / sum * 100).toLocaleString("nb-NO", { maximumFractionDigits: 1 }) + " %";
-  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "graf", role: "img" });
-  const cx = H / 2 + 4, cy = H / 2, R = H / 2 - 12, r = R * 0.58;
+  const vtF = (x) => `${fmt(x.verdi)} · ${pst(x.verdi)}`; const toLinjer = smal && d.some(x => x.navn.length * 6.4 + vtF(x).length * 6.9 + 40 > W); const radS = toLinjer ? 38 : 25;
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${smal ? H + 8 + d.length * radS : H}`, class: "graf", role: "img", "aria-label": "Kakediagram. " + d.map(x => `${x.navn}: ${vtF(x)}`).join(". ") });
+  const cx = smal ? W / 2 : H / 2 + 4, cy = H / 2, R = H / 2 - 12, r = R * 0.58;
   const P = (a, rad) => [(cx + rad * Math.cos(a)).toFixed(2), (cy + rad * Math.sin(a)).toFixed(2)];
   const midt = valg.midt || ["Sum", fmt(sum)];
   const m1 = sv("text", { x: cx, y: cy - 4, "text-anchor": "middle", style: "font-size:12px" }, midt[0]);
@@ -61694,11 +61776,11 @@ LOM.h.kake = function (data, valg) {
     const sti = sv("path", { d: `M${p0[0]} ${p0[1]} A${R} ${R} 0 ${stor} 1 ${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]} A${r} ${r} 0 ${stor} 0 ${p3[0]} ${p3[1]} Z`, fill: farge, stroke: "var(--flate)", "stroke-width": 2, class: "kake-del", tabindex: 0 });
     sti.append(sv("title", null, `${x.navn}: ${fmt(x.verdi)} (${pst(x.verdi)})`)); svg.append(sti);
     if (andel >= 0.07) { const pm = P((a0 + a1) / 2, (R + r) / 2); svg.append(sv("text", { x: pm[0], y: +pm[1] + 4, "text-anchor": "middle", style: "fill:#fff;font-size:11px;font-weight:700;pointer-events:none" }, Math.round(andel * 100) + " %")); }
-    const ly = y0 + i * radH + radH / 2; const lx = H + 26;
+    const ly = smal ? H + 4 + i * radS + 13 : y0 + i * radH + radH / 2; const lx = smal ? 6 : H + 26;
     const g = sv("g", { class: "kake-del", tabindex: 0 });
-    const vt = `${fmt(x.verdi)} · ${pst(x.verdi)}`; const plass = Math.max(8, Math.floor((W - 6 - (lx + 22) - vt.length * 6.7 - 8) / 6.1)); const kortNavn = x.navn.length > plass ? x.navn.slice(0, plass - 1).trimEnd() + "…" : x.navn;
+    const vt = `${fmt(x.verdi)} · ${pst(x.verdi)}`; const plass = Math.max(8, Math.floor((W - 6 - (lx + 22) - (toLinjer ? 0 : vt.length * 6.7) - 8) / (smal ? 6.4 : 6.1))); const kortNavn = x.navn.length > plass ? x.navn.slice(0, plass - 1).trimEnd() + "…" : x.navn;
     const nt = sv("text", { x: lx + 22, y: ly + 4, style: "font-size:12.5px;fill:var(--tekst)" }, kortNavn); nt.append(sv("title", null, x.navn));
-    g.append(sv("rect", { x: lx, y: ly - 7, width: 14, height: 14, rx: 3, fill: farge }), nt, sv("text", { x: W - 6, y: ly + 4, "text-anchor": "end", style: "font-size:12.5px;font-weight:650;fill:var(--tekst)" }, vt));
+    g.append(sv("rect", { x: lx, y: ly - 7, width: 14, height: 14, rx: 3, fill: farge }), nt, sv("text", { x: toLinjer ? lx + 22 : W - 6, y: ly + (toLinjer ? 19 : 4), "text-anchor": toLinjer ? "start" : "end", style: "font-size:12.5px;font-weight:650;fill:var(--tekst)" }, vt));
     svg.append(g);
     const vis = () => { deler.forEach(o => o.setAttribute("opacity", o === sti ? 1 : .35)); settMidt(x.navn.length > 22 ? x.navn.slice(0, 21) + "…" : x.navn, `${fmt(x.verdi)} · ${pst(x.verdi)}`); };
     const skjul = () => { deler.forEach(o => o.setAttribute("opacity", 1)); settMidt(midt[0], midt[1]); };
@@ -61739,26 +61821,27 @@ LOM.h.trapp = function (steg, valg) {
 
 /* tornado(rader:[{navn, lav, hoy, lavTekst, hoyTekst}], basis, valg {fmt, basisTekst}): vannrette stolper rundt basisverdien.
    Lengst stolpe øverst: den forutsetningen betyr mest. Rød del er svar under basis, grønn del er svar over. */
-LOM.h.tornado = function (rader, basis, valg) {
+LOM.h.tornado = (rader, basis, valg) => LOM.h.tilpass(W => LOM.h.tornadoW(rader, basis, valg, W));
+LOM.h.tornadoW = function (rader, basis, valg, W) {
   valg = valg || {}; const sv = LOM.h.sv; const fmt = valg.fmt || LOM.h.kort;
   const r = rader.slice().sort((a, b) => Math.abs(b.hoy - b.lav) - Math.abs(a.hoy - a.lav));
-  const W = 640, radH = 36, m = { t: 34, r: 16, b: 30, l: 132 }, H = m.t + m.b + radH * r.length;
+  const smal = W < LOM.h.SMAL, radH = smal ? 54 : 36, m = smal ? { t: 34, r: 8, b: 30, l: 8 } : { t: 34, r: 16, b: 30, l: 132 }, H = m.t + m.b + radH * r.length;
   const alle = r.flatMap(x => [x.lav, x.hoy]).concat([basis, 0]); let xmin = Math.min(...alle), xmax = Math.max(...alle); if (xmax === xmin) xmax = xmin + 1;
-  const pad = (xmax - xmin) * .22; xmin -= pad; xmax += pad;
+  const pad = (xmax - xmin) * (smal ? .5 : .22); xmin -= pad; xmax += pad;
   const X = (v) => m.l + (v - xmin) / (xmax - xmin) * (W - m.l - m.r);
-  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "graf", role: "img" });
-  for (let i = 0; i <= 4; i++) { const v = xmin + (xmax - xmin) * i / 4; svg.append(sv("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, class: "rute" }), sv("text", { x: X(v), y: H - m.b + 16, "text-anchor": "middle" }, LOM.h.kort(v))); }
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "graf", role: "img", "aria-label": "Følsomhetsdiagram. " + r.map(x => `${x.navn}: fra ${fmt(x.lav)} til ${fmt(x.hoy)}`).join(". ") });
+  for (const v of LOM.h.akseverdier(xmin, xmax, smal ? 3 : 4).filter(v => v >= xmin && v <= xmax)) { svg.append(sv("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, class: "rute" }), sv("text", { x: LOM.h.innenfor(X(v), "middle", LOM.h.kort(v), W), y: H - m.b + 16, "text-anchor": "middle" }, LOM.h.kort(v))); }
   r.forEach((x, i) => {
-    const y = m.t + i * radH + 6, h = radH - 12;
+    const y = m.t + i * radH + (smal ? 22 : 6), h = smal ? 22 : radH - 12;
     [[x.lav, x.lavTekst], [x.hoy, x.hoyTekst]].forEach(([v, tekst]) => {
       const x0 = X(basis), x1 = X(v); const rect = sv("rect", { x: Math.min(x0, x1), y, width: Math.max(1, Math.abs(x1 - x0)), height: h, rx: 3, fill: v < basis ? "var(--rod)" : "var(--gronn)", opacity: .85, class: "anim-soyle" });
       rect.append(sv("title", null, `${x.navn}, ${tekst}: ${fmt(v)}`)); svg.append(rect);
-      svg.append(sv("text", { x: x1 + (v < basis ? -5 : 5), y: y + h / 2 + 4, "text-anchor": v < basis ? "end" : "start", style: "font-size:10.5px" }, `${tekst}: ${LOM.h.kort(v)}`));
+      svg.append(sv("text", { x: LOM.h.innenfor(x1 + (v < basis ? -5 : 5), v < basis ? "end" : "start", `${tekst}: ${LOM.h.kort(v)}`, W, 5.8), y: y + h / 2 + 4, "text-anchor": v < basis ? "end" : "start", style: "font-size:10.5px" }, `${tekst}: ${LOM.h.kort(v)}`));
     });
-    svg.append(sv("text", { x: m.l - 8, y: y + h / 2 + 4, "text-anchor": "end", style: "font-size:12.5px;fill:var(--tekst);font-weight:600" }, x.navn));
+    svg.append(sv("text", { x: smal ? m.l : m.l - 8, y: smal ? y - 5 : y + h / 2 + 4, "text-anchor": smal ? "start" : "end", style: "font-size:12.5px;fill:var(--tekst);font-weight:600" }, x.navn));
   });
   if (xmin < 0 && xmax > 0) { svg.append(sv("line", { x1: X(0), x2: X(0), y1: m.t - 4, y2: H - m.b, stroke: "var(--rod)", "stroke-dasharray": "4 3", "stroke-width": 1.5 }), sv("text", { x: X(0), y: m.t - 20, "text-anchor": "middle", style: "font-size:11px;fill:var(--rod);font-weight:650" }, "Nåverdi 0")); }
-  svg.append(sv("line", { x1: X(basis), x2: X(basis), y1: m.t - 4, y2: H - m.b, stroke: "var(--tekst)", "stroke-width": 1.5 }), sv("text", { x: X(basis), y: m.t - 8, "text-anchor": "middle", style: "font-size:11px;fill:var(--tekst);font-weight:650" }, valg.basisTekst || ("I dag: " + fmt(basis))));
+  svg.append(sv("line", { x1: X(basis), x2: X(basis), y1: m.t - 4, y2: H - m.b, stroke: "var(--tekst)", "stroke-width": 1.5 }), sv("text", { x: LOM.h.innenfor(X(basis), "middle", valg.basisTekst || ("I dag: " + fmt(basis)), W), y: m.t - 8, "text-anchor": "middle", style: "font-size:11px;fill:var(--tekst);font-weight:650" }, valg.basisTekst || ("I dag: " + fmt(basis))));
   return svg;
 };
 
@@ -63789,7 +63872,7 @@ LOM.pomodoro = (function () {
 .pm-brikke{position:fixed;left:12px;bottom:84px;z-index:45;display:none;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:2px solid var(--aksent);background:var(--flate);color:var(--tekst);font:600 .92rem var(--font);box-shadow:var(--skygge);cursor:pointer}
 .pm-brikke.vis{display:inline-flex}
 .pm-brikke b{font-family:var(--mono);font-size:1rem}
-.pm-brikke.ferdig{background:var(--aksent);color:#fff}
+.pm-brikke.ferdig{background:var(--aksent);color:var(--paa-aksent)}
 .pm-ur{font:700 clamp(3rem,16vw,5.5rem)/1 var(--mono);text-align:center;margin:18px 0 6px;letter-spacing:.02em}
 .pm-fase{text-align:center;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.8rem;color:var(--aksent)}
 .pm-steg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
@@ -63797,7 +63880,7 @@ LOM.pomodoro = (function () {
 .pm-steg b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--aksent)}
 .pm-steg div.naa{border-color:var(--aksent);box-shadow:0 0 0 2px var(--aksent-lys)}
 .pm-rad{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
-.pm-rad .knapp.aktiv{background:var(--aksent);border-color:var(--aksent);color:#fff}
+.pm-rad .knapp.aktiv{background:var(--aksent);border-color:var(--aksent);color:var(--paa-aksent)}
 .pm-felt{width:100%;min-height:150px;border:1px solid var(--linje);border-radius:8px;padding:10px 12px;background:var(--flate);color:var(--tekst);font:1rem/1.5 var(--font)}
 .pm-velg{width:100%;max-width:520px;padding:9px 10px;border:1px solid var(--linje);border-radius:8px;background:var(--flate);color:var(--tekst);font-size:1rem}
 .pm-midt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
@@ -66187,7 +66270,7 @@ LOM.pwa = (function () {
   }
   function visPodkast(filter) {
     sti.replaceChildren(el("span", { onclick: () => gaaTil("/") }, "Forside"), " › ", "Podkast");
-    document.documentElement.style.setProperty("--aksent", "#7a5af0");
+    document.documentElement.style.setProperty("--aksent", "var(--pod)");
     const sum = PK.episoder.reduce((s, e) => s + (e.sek || 0), 0);
     const boker = [["alle", "Alle"], ...[...new Set(PK.episoder.map(e => e.bok))].map(b => [b, b])];
     const valgt = boker.some(([k]) => k === filter) ? filter : "alle";
@@ -66227,7 +66310,7 @@ LOM.pwa = (function () {
   const VD = LOM.video || { base: "", videoer: [] };
   function visVideo(filter) {
     sti.replaceChildren(el("span", { onclick: () => gaaTil("/") }, "Forside"), " › ", "Video");
-    document.documentElement.style.setProperty("--aksent", "#2a7b90");
+    document.documentElement.style.setProperty("--aksent", "var(--vid)");
     const sum = VD.videoer.reduce((s, v) => s + (v.sek || 0), 0);
     const pauseAndre = (ev) => { document.querySelectorAll("video, audio").forEach(m => { if (m !== ev.target && !m.paused) m.pause(); }); };
     const kapitler = alleKap().filter(x => VD.videoer.some(v => v.kap === x.kap.id));
@@ -66253,7 +66336,7 @@ LOM.pwa = (function () {
   (function pkGjenopprett() { const e = pkSiste(); if (e && pkPos(e.fil)) { const l = pkFor(e.kap); pkSpill(l, l.indexOf(e), true); } })();
 
   /* ---------- oppstart ---------- */
-  $("#topp-tittel").textContent = O.tittel;
+  $("#topp-tittel").replaceChildren(el("span", { class: "tt-lang" }, O.tittel), el("span", { class: "tt-kort", title: O.tittel }, "LØM"));
   oppdaterTopp(); oppdaterSpillknapp(); oppdaterTemaknapp(); oppdaterKrMerke();
   rute();
 })();
